@@ -5,7 +5,14 @@
     ['#/mapa', 'map-view'],
     ['#/metricas', 'dashboard-view'],
     ['#/informacion', 'info-view'],
-    ['#/credencial', 'credencial-view']
+    ['#perfil', 'credencial-view']
+  ]);
+
+  // Los enlaces antiguos y la credencial de Mi Movida abren el mismo perfil.
+  const ROUTE_ALIASES = new Map([
+    ['#/credencial', '#perfil'],
+    ['#credencial', '#perfil'],
+    ['#/perfil', '#perfil']
   ]);
 
   const TAB_TO_ROUTE = new Map(
@@ -17,7 +24,8 @@
   let lastAppliedRoute = null;
 
   function normalizeRoute(hash = window.location.hash) {
-    const route = String(hash || '').trim().toLowerCase();
+    const requested = String(hash || '').trim().toLowerCase();
+    const route = ROUTE_ALIASES.get(requested) || requested;
     return ROUTE_TO_TAB.has(route) ? route : '#/mapa';
   }
 
@@ -31,7 +39,7 @@
     const requested = String(window.location.hash || '').trim().toLowerCase();
     const route = normalizeRoute(requested);
 
-    if (replaceInvalid && requested !== route) {
+    if (replaceInvalid && window.location.hash !== route) {
       window.history.replaceState({ movidaRoute: route }, '', routeUrl(route));
     }
 
@@ -79,7 +87,7 @@
 
     window.addEventListener('hashchange', () => {
       const route = normalizeRoute();
-      if (route === lastAppliedRoute) return;
+      if (route === lastAppliedRoute && window.location.hash === route) return;
       lastAppliedRoute = null;
       applyRouteFromLocation({ replaceInvalid: true });
     });
@@ -93,3 +101,4 @@
     setTimeout(installRouter, 0);
   }
 })();
+
