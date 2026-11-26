@@ -2580,43 +2580,49 @@
 
     <!-- VISTA CREDENCIALES Y VALIDACIÓN -->
     <main id="credencial-view" class="view-hidden absolute inset-0 z-20 overflow-y-auto pb-[120px] pt-[85px] px-2 bg-slate-50">
-        <div class="w-full max-w-lg md:max-w-2xl lg:max-w-4xl mx-auto flex-grow flex flex-col justify-center transition-all duration-300">
+        <div class="member-access-shell w-full mx-auto">
             
-            <div class="bg-white p-5 md:p-8 lg:p-10 relative overflow-hidden rounded-3xl border border-slate-200 shadow-sm w-full">
+            <div class="member-access-surface w-full">
                 
                 <section id="view-home" class="w-full transition-opacity duration-300 ease-in-out transform">
-                    <header class="text-center mb-8">
-                        <h1 class="text-2xl font-extrabold text-movida-blue tracking-tight leading-tight">Hub Movida SST Plus</h1>
-                        <p class="text-xs font-bold text-movida-teal uppercase tracking-widest mt-1">Gestión de Credenciales</p>
-                    </header>
-
-                    <div class="flex flex-col sm:flex-row justify-center items-center gap-2 mb-8 bg-slate-100 p-1.5 rounded-xl w-full sm:w-fit mx-auto shadow-inner border border-slate-200">
-                        <button id="btn-tab-portal" class="px-6 py-3 sm:py-2.5 rounded-lg text-sm font-bold transition-all shadow-sm bg-white text-movida-teal w-full sm:w-auto text-center flex items-center justify-center gap-2 border border-slate-200/50">
-                            <i class="fa-solid fa-id-badge"></i> Mi credencial
-                        </button>
-                        <button id="btn-tab-validator" class="px-6 py-3 sm:py-2.5 rounded-lg text-sm font-bold transition-all text-slate-500 hover:text-slate-800 w-full sm:w-auto text-center flex items-center justify-center gap-2 border border-transparent">
-                            <i class="fa-solid fa-shield-halved"></i> Validador
-                        </button>
+                    <div class="member-access-topbar">
+                        <div class="member-access-signature"><span>MI ESPACIO PROFESIONAL</span><p>Directorio de La Movida de SST+</p></div>
+                        <div class="member-access-tabs" role="group" aria-label="Elige qué deseas hacer">
+                            <button id="btn-tab-portal" type="button" aria-pressed="true" aria-controls="tab-portal"><i class="fa-solid fa-user-pen" aria-hidden="true"></i> Mi perfil y servicios</button>
+                            <button id="btn-tab-validator" type="button" aria-pressed="false" aria-controls="tab-validator"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Verificar credencial</button>
+                        </div>
                     </div>
 
-                    <div id="tab-portal" class="max-w-md mx-auto w-full transition-all duration-300">
-                        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 lg:p-8 shadow-sm hover:shadow-md transition-shadow">
-                            <div class="text-center mb-6">
-                                <h2 class="text-xl font-bold text-slate-800">Acceso a Integrantes</h2>
-                                <p class="text-xs text-slate-500 mt-1">Descarga y actualiza tu credencial oficial</p>
+                    <div id="tab-portal" class="member-access-portal" aria-labelledby="btn-tab-portal">
+                        <section class="member-access-story" aria-labelledby="member-access-title">
+                            <span class="member-access-new"><span aria-hidden="true"></span> Tu perfil y tus servicios, en un solo lugar</span>
+                            <h1 id="member-access-title">Que te conozcan.<br><em>Que encuentren tus servicios.</em></h1>
+                            <p class="member-access-intro">Ingresa aquí para actualizar tu información y mostrar lo que ofreces en el Directorio de Profesionales y Servicios de SST.</p>
+                            <p class="member-access-can">¿Qué puedes hacer al ingresar?</p>
+                            <div class="member-access-benefits">
+                                <article><span class="member-access-icon"><i class="fa-solid fa-user-pen" aria-hidden="true"></i></span><h2>Actualizar tu perfil</h2><p>Formación, ubicación y datos de contacto.</p></article>
+                                <article><span class="member-access-icon is-gold"><i class="fa-solid fa-briefcase" aria-hidden="true"></i></span><h2>Publicar tus servicios</h2><p>Categorías, descripción, modalidad y zona de atención.</p></article>
+                                <article><span class="member-access-icon"><i class="fa-solid fa-camera" aria-hidden="true"></i></span><h2>Renovar tu foto</h2><p>Sube o actualiza tu imagen de perfil.</p></article>
+                                <article><span class="member-access-icon"><i class="fa-solid fa-id-card" aria-hidden="true"></i></span><h2>Consultar tu credencial</h2><p>Visualízala y descárgala cuando la necesites.</p></article>
                             </div>
-                            
+                            <p class="member-access-privacy"><i class="fa-solid fa-toggle-on" aria-hidden="true"></i> Tú eliges si tus servicios se muestran en el Directorio.</p>
+                            <button type="button" class="member-access-jump" onclick="document.getElementById('member-access-form').scrollIntoView({behavior:'smooth',block:'start'});document.getElementById('portal-dni').focus({preventScroll:true})">Ingresar y actualizar <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></button>
+                        </section>
+                        <div id="member-access-form" class="member-access-form">
+                            <div class="member-access-form-heading"><span class="member-access-form-icon"><i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i></span><div><h2>Ingresa a tu espacio</h2><p>Usa tu documento y código de integrante.</p></div></div>
+                            <p class="member-access-form-note">Desde aquí actualizas tu perfil, foto y servicios.</p>
+
                             <div class="space-y-4">
                                 <div>
-                                    <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">País</label>
+                                    <label for="portal-country" class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">País de tu registro</label>
                                     <select id="portal-country" class="w-full bg-white border border-slate-300 rounded-xl p-3.5 text-slate-700 outline-none focus:border-movida-teal"><option value="VE">🇻🇪 Venezuela</option></select>
                                 </div>
                                 <div>
-                                    <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">Documento de identidad</label>
+                                    <label for="portal-dni" class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">Documento de identidad</label>
                                     <input type="text" id="portal-dni" placeholder="Ej: 12345678" inputmode="numeric" maxlength="32" pattern="[0-9]+" class="w-full bg-white border border-slate-300 rounded-xl p-3.5 font-mono text-slate-700 outline-none focus:border-movida-teal focus:ring-4 focus:ring-movida-teal/10 transition-all" oninput="this.value = this.value.replace(/\D/g, '')">
                                 </div>
                                 <div>
-                                    <label for="portal-code" class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">Código de Registro</label>
+                                    <label for="portal-code" class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">Código de integrante</label>
                                     <div class="relative">
                                         <input
                                             type="password"
@@ -2641,12 +2647,12 @@
                                             <i class="fa-solid fa-eye" aria-hidden="true"></i>
                                         </button>
                                     </div>
-                                    <p id="portal-code-help" class="text-[10px] text-slate-400 mt-1.5"><i class="fa-solid fa-lock mr-1"></i>Este es tu código de integrante del directorio. No corresponde a la recuperación de contraseña de Moodle.</p>
+                                    <p id="portal-code-help" class="text-[10px] text-slate-400 mt-1.5"><i class="fa-solid fa-lock mr-1"></i>Son los 5 caracteres de tu código del Directorio. Es diferente de tu contraseña de la Academia.</p>
                                 </div>
                             </div>
                             
                             <button id="btn-portal-submit" class="mt-6 w-full bg-movida-teal text-white font-bold py-3.5 px-6 rounded-xl hover:bg-teal-700 focus:ring-4 focus:ring-teal-200 transition-all duration-200 shadow-lg shadow-teal-600/20 active:scale-[0.98] flex items-center justify-center gap-2 relative disabled:opacity-70 h-[52px]">
-                                <span class="btn-text transition-opacity flex items-center gap-2"><i class="fa-solid fa-right-to-bracket"></i> Ingresar Seguro</span>
+                                <span class="btn-text transition-opacity flex items-center gap-2"><i class="fa-solid fa-right-to-bracket"></i> Ingresar y actualizar</span>
                             </button>
 
                             <button
@@ -2655,17 +2661,18 @@
                                 class="mt-3 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-bold text-movida-blue transition-all hover:border-movida-teal hover:bg-teal-50 hover:text-movida-teal focus:outline-none focus-visible:ring-4 focus-visible:ring-movida-teal/15"
                             >
                                 <i class="fa-solid fa-envelope-open-text mr-1.5"></i>
-                                ¿Olvidaste tu código del directorio?
+                                ¿Olvidaste tu código?
                             </button>
 
-                            <p id="portal-error" class="text-rose-600 text-center text-sm mt-3 font-medium min-h-[1rem]"></p>
+                            <p id="portal-error" role="alert" class="text-rose-600 text-center text-sm mt-3 font-medium min-h-[1rem]"></p>
+                            <p class="member-access-register">¿Aún no eres integrante? <a href="https://registro.movidasst.com/">Regístrate en La Movida <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></p>
                         </div>
                     </div>
 
-                    <div id="tab-validator" class="max-w-md mx-auto w-full hidden transition-all duration-300">
+                    <div id="tab-validator" class="member-access-validator hidden" aria-labelledby="btn-tab-validator">
                         <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 lg:p-8 shadow-sm hover:shadow-md transition-shadow">
                             <div class="text-center mb-6">
-                                <h2 class="text-xl font-bold text-slate-800">Verificador Oficial</h2>
+                                <h2 class="text-xl font-bold text-slate-800">Verifica una credencial</h2>
                                 <p class="text-xs text-slate-500 mt-1">Confirma la autenticidad de un integrante</p>
                             </div>
                             
@@ -2702,7 +2709,7 @@
                     <div class="w-full flex flex-col items-center">
                         <div class="flex items-center justify-between w-full max-w-2xl mb-6">
                             <button class="btn-volver text-slate-400 hover:text-slate-700 transition-colors w-10 h-10 flex items-center justify-center rounded-full hover:bg-slate-100"><i class="fa-solid fa-arrow-left text-lg"></i></button>
-                            <h2 class="text-xl md:text-2xl font-bold text-slate-800 tracking-tight">Mi Credencial de Integrante</h2>
+                            <h2 class="text-xl md:text-2xl font-bold text-slate-800 tracking-tight">Mi perfil, servicios y credencial</h2>
                             <div class="w-10"></div>
                         </div>
                         
@@ -5610,6 +5617,8 @@
             };
 
             const switchHubTab = (tab) => {
+                tabs.btnPortal.setAttribute('aria-pressed', String(tab === 'portal'));
+                tabs.btnValidador.setAttribute('aria-pressed', String(tab !== 'portal'));
                 const activeCls = "px-6 py-3 sm:py-2.5 rounded-lg text-sm font-bold transition-all shadow-sm bg-white text-movida-teal w-full sm:w-auto text-center flex items-center justify-center gap-2 border border-slate-200/50";
                 const inactiveCls = "px-6 py-3 sm:py-2.5 rounded-lg text-sm font-bold transition-all text-slate-500 hover:text-slate-800 w-full sm:w-auto text-center flex items-center justify-center gap-2 border border-transparent";
                 if(tab === 'portal') { tabs.btnPortal.className = activeCls; tabs.btnValidador.className = inactiveCls; tabs.contentValidador.classList.add('hidden'); tabs.contentPortal.classList.remove('hidden'); } 
