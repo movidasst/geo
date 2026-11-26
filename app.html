@@ -2066,6 +2066,39 @@
         @media(hover:hover){#profile-sheet-content .member-contact-feature a.profile-contact-btn:hover{transform:translateY(-2px);background:#eaf9f6!important}}
         @media(max-width:520px){#profile-sheet-content .member-contact-panel.member-contact-feature{padding:22px 17px 18px;border-radius:21px;margin-top:20px}#profile-sheet-content .member-contact-feature .member-contact-heading{gap:12px;margin-bottom:18px}#profile-sheet-content .member-contact-feature .member-contact-icon{flex-basis:49px;height:49px;font-size:22px;border-radius:15px}#profile-sheet-content .member-contact-feature .member-contact-heading h3{font-size:27px!important}#profile-sheet-content .member-contact-feature .member-contact-heading p{font-size:11px!important}#profile-sheet-content .member-contact-feature .profile-contact-btn{padding:10px!important;font-size:12px!important}}
         @media(prefers-reduced-motion:reduce){#profile-sheet-content .member-contact-feature .profile-contact-btn{transition:none!important}}
+        /* Barra de búsqueda: sólo Servicios, País y Personas. */
+        #map-view #directory-filter-bar{position:absolute!important;top:83px!important;left:12px!important;right:12px!important;box-sizing:border-box;width:calc(100% - 24px)!important;max-width:650px;z-index:400!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px!important;margin:0;padding:5px!important;border:1px solid #d5e7e5;border-radius:18px;background:#ffffffed;box-shadow:0 5px 20px #00205b12;overflow:visible!important;backdrop-filter:blur(10px)}
+        #directory-filter-bar .directory-filter-button{display:flex;flex-direction:column;align-items:stretch;justify-content:center;min-width:0;min-height:52px;padding:8px 11px;border:1px solid transparent;border-radius:12px;background:transparent;color:#00205b;text-align:left;cursor:pointer;transition:background .15s ease,border-color .15s ease}
+        #directory-filter-bar .directory-filter-label{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:800;line-height:1.3;white-space:nowrap}
+        #directory-filter-bar .directory-filter-label>i:first-child{color:#007b85;font-size:13px}
+        #directory-filter-bar .directory-filter-chevron{margin-left:auto;font-size:8px;color:#8ca2ac}
+        #directory-filter-bar .directory-filter-value{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:4px;font-size:10px;font-weight:500;line-height:1.3;color:#68808f}
+        #directory-filter-bar .directory-filter-button.has-filter{background:#eaf7f4;border-color:#c5e5dd}
+        #directory-filter-bar .directory-filter-button.has-filter .directory-filter-value{color:#006b70;font-weight:700}
+        #directory-filter-bar .directory-filter-button[aria-expanded=true]{background:#eaf7f4;border-color:#007b85}
+        #directory-filter-bar button:focus-visible,#advanced-filters-sheet.directory-filter-sheet :focus-visible{outline:3px solid #ffb600;outline-offset:2px}
+        #advanced-filters-sheet.directory-filter-sheet{left:12px;right:12px;bottom:0;width:auto;max-width:560px;max-height:min(78dvh,680px);margin:0 auto;padding:12px 22px calc(env(safe-area-inset-bottom) + 20px);border:1px solid #d4e5e5;border-bottom:0;border-radius:25px 25px 0 0;background:#fff!important;box-shadow:0 -14px 65px #00205b24;overflow:hidden}
+        .directory-filter-handle{width:38px;height:5px;flex-shrink:0;margin:0 auto 19px;border-radius:8px;background:#dce8e9}
+        .directory-filter-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-shrink:0}
+        .directory-filter-heading>div>span{display:block;font-size:9px;font-weight:800;letter-spacing:.13em;color:#007b85}
+        #directory-filter-title{margin:4px 0 0;font-size:24px;font-weight:800;line-height:1.2;color:#00205b}
+        .directory-filter-heading button{display:grid;place-items:center;flex:0 0 38px;height:38px;border:1px solid #e1eaee;border-radius:12px;background:#f6fafb;color:#607b89;font-size:17px;cursor:pointer}
+        #directory-filter-description{flex-shrink:0;margin:13px 0 20px;font-size:13px;line-height:1.6;color:#617c8b}
+        .directory-filter-body{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:3px 3px 8px;margin:0 -3px}
+        .directory-filter-group[hidden]{display:none!important}.directory-filter-group>div+div{margin-top:18px}
+        #advanced-filters-sheet.directory-filter-sheet label{display:block;margin-bottom:8px;font-size:11px!important;color:#4b6776!important;font-weight:700}
+        #advanced-filters-sheet.directory-filter-sheet input,#advanced-filters-sheet.directory-filter-sheet select{box-sizing:border-box;min-height:48px;border:1px solid #cbdedf!important;border-radius:12px;background:#fbfdfd;font-size:16px!important;color:#17324d}
+        #advanced-filters-sheet.directory-filter-sheet #filtro-nombre{padding-left:39px}
+        #advanced-filters-sheet.directory-filter-sheet #resultados-nombre{position:relative!important;top:auto!important;z-index:1;max-height:230px;margin-top:9px;box-shadow:none}
+        .directory-person-more{margin-top:22px;border-top:1px solid #e5edef;padding-top:15px}.directory-person-more summary{font-size:12px;font-weight:700;color:#54717f;cursor:pointer}.directory-person-more>div{display:grid;gap:20px;margin-top:19px}
+        .directory-filter-footer{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:10px;flex-shrink:0;margin-top:16px;padding-top:16px;border-top:1px solid #e7eef0}
+        .directory-filter-footer button{min-height:48px;padding:11px 13px;border:0;border-radius:13px;background:#edf4f5;color:#54717e;font-size:13px;font-weight:700;cursor:pointer}
+        .directory-filter-footer button:last-child{display:flex;align-items:center;justify-content:center;gap:9px;background:#007b85;color:#fff;box-shadow:0 5px 14px #007b851c}
+        @media(hover:hover){#directory-filter-bar .directory-filter-button:hover{background:#edf8f6}}
+        @media(max-width:1023px){#map-view #directory-filter-bar{top:calc(93px + env(safe-area-inset-top,0px))!important;left:10px!important;right:10px!important;width:calc(100% - 20px)!important;max-width:600px}body:has(#map-view.view-active) #toast-notification{top:calc(163px + env(safe-area-inset-top,0px))!important}}
+        @media(max-width:520px){#directory-filter-bar .directory-filter-button{min-height:48px;padding:7px 8px}#directory-filter-bar .directory-filter-label{gap:5px;font-size:12px}#directory-filter-bar .directory-filter-label>i:first-child{font-size:12px}#directory-filter-bar .directory-filter-value{font-size:9px}#advanced-filters-sheet.directory-filter-sheet{left:8px;right:8px;padding-left:18px;padding-right:18px}}
+        @media(min-width:1024px){#map-view #map-tools-capsule,#map-view #map-legend-panel{top:156px!important}}
+        @media(prefers-reduced-motion:reduce){#directory-filter-bar .directory-filter-button{transition:none}}
     </style>
 </head>
 <body class="text-slate-600 antialiased selection:bg-movida-teal selection:text-white">
@@ -2111,25 +2144,12 @@
 
     <!-- VISTA DEL MAPA -->
     <main id="map-view" class="view-active absolute inset-0 z-10">
-        <!-- Píldoras de Filtro Rápido -->
-        <div class="absolute top-[80px] left-0 w-full z-[400] px-3 py-2 overflow-x-auto hide-scroll flex gap-2">
-            <button onclick="setFiltroPildora('todos', this)" class="filter-pill active bg-movida-navy text-white border border-movida-navy px-4 py-1.5 rounded-full text-xs font-bold shadow-sm">Todos</button>
-            <button onclick="setFiltroPildora('asesores', this)" class="filter-pill bg-white text-slate-500 border border-slate-200 px-4 py-1.5 rounded-full text-xs font-bold shadow-sm">Asesores SST</button>
-            <button onclick="setFiltroPildora('buscando', this)" class="filter-pill bg-white text-slate-500 border border-slate-200 px-4 py-1.5 rounded-full text-xs font-bold shadow-sm">Buscando oportunidades</button>
-            <button onclick="abrirFiltrosAvanzados()" class="filter-pill bg-movida-teal text-white border border-movida-teal px-4 py-1.5 rounded-full text-xs font-bold shadow-sm flex items-center gap-1 shrink-0">
-                <i class="fa-solid fa-sliders"></i> Filtros y Búsqueda
-            </button>
-        </div>
+        <nav id="directory-filter-bar" aria-label="Buscar profesionales por servicio, país o persona">
+            <button id="directory-filter-servicios" type="button" class="directory-filter-button" onclick="abrirFiltroDirectorio('servicios')" aria-controls="advanced-filters-sheet" aria-expanded="false"><span class="directory-filter-label"><i class="fa-solid fa-briefcase" aria-hidden="true"></i> Servicios <i class="fa-solid fa-chevron-down directory-filter-chevron" aria-hidden="true"></i></span><span class="directory-filter-value">Cualquier servicio</span></button>
+            <button id="directory-filter-pais" type="button" class="directory-filter-button" onclick="abrirFiltroDirectorio('pais')" aria-controls="advanced-filters-sheet" aria-expanded="false"><span class="directory-filter-label"><i class="fa-solid fa-earth-americas" aria-hidden="true"></i> País <i class="fa-solid fa-chevron-down directory-filter-chevron" aria-hidden="true"></i></span><span class="directory-filter-value">Todos los países</span></button>
+            <button id="directory-filter-personas" type="button" class="directory-filter-button" onclick="abrirFiltroDirectorio('personas')" aria-controls="advanced-filters-sheet" aria-expanded="false"><span class="directory-filter-label"><i class="fa-solid fa-user" aria-hidden="true"></i> Personas <i class="fa-solid fa-chevron-down directory-filter-chevron" aria-hidden="true"></i></span><span class="directory-filter-value">Nombre o apellido</span></button>
+        </nav>
 
-        <div id="map-region-bar" class="absolute top-[126px] left-0 w-full z-[400] px-3 py-1 overflow-x-auto flex gap-1.5" aria-label="Filtrar por región">
-            <button class="map-region-chip active" data-region="todos" onclick="setFiltroContinente('todos', this)">🌐 Mundo</button>
-            <button class="map-region-chip" data-region="sudamerica" onclick="setFiltroContinente('sudamerica', this)">Sudamérica</button>
-            <button class="map-region-chip" data-region="centro-caribe" onclick="setFiltroContinente('centro-caribe', this)">Centroamérica y Caribe</button>
-            <button class="map-region-chip" data-region="norteamerica" onclick="setFiltroContinente('norteamerica', this)">Norteamérica</button>
-            <button class="map-region-chip" data-region="europa" onclick="setFiltroContinente('europa', this)">Europa</button>
-            <button class="map-region-chip" data-region="otros" onclick="setFiltroContinente('otros', this)">África, Asia y Oceanía</button>
-        </div>
-        
         <!-- Botones Flotantes (GPS y Heatmap) -->
         <div id="map-tools-capsule" class="absolute top-[171px] right-3 z-[400] flex flex-col gap-1">
             <button id="btn-locate" onclick="localizarUsuario()" class="w-11 h-11 bg-white rounded-full shadow-glass text-movida-navy border border-slate-100 flex items-center justify-center text-lg active:scale-95 transition-transform">
@@ -2173,33 +2193,46 @@
     <div id="ui-backdrop" onclick="cerrarTodosLosPaneles()" class="fixed inset-0 z-[10000] bg-movida-navy/40 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300"></div>
     
     <!-- PANEL DE FILTROS AVANZADOS Y BUSCADOR -->
-    <div id="advanced-filters-sheet" class="fixed inset-x-0 bottom-0 z-[10001] bg-white rounded-t-3xl shadow-[0_-10px_40px_rgba(0,0,0,0.1)] transform translate-y-full transition-transform duration-300 px-6 py-6 flex flex-col max-h-[85vh] overflow-y-auto pb-[calc(env(safe-area-inset-bottom)+24px)]">
-        <div class="w-12 h-1.5 bg-slate-200 rounded-full mx-auto mb-5 shrink-0"></div>
-        <div class="flex justify-between items-center mb-4 shrink-0">
-            <h3 class="text-movida-navy font-black text-lg"><i class="fa-solid fa-filter text-movida-teal mr-2"></i> Filtros y Búsqueda</h3>
-            <button onclick="cerrarTodosLosPaneles()" class="w-8 h-8 bg-slate-100 text-slate-500 rounded-full flex items-center justify-center active:scale-95"><i class="fa-solid fa-times"></i></button>
-        </div>
-        
-        <div class="space-y-5 overflow-y-auto hide-scroll pb-2 relative">
-            
-            <div class="relative z-50">
-                <label class="block text-xs font-bold text-slate-500 uppercase tracking-wide mb-2">Buscar Profesional por Nombre</label>
-                <div class="relative">
-                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 transform -translate-y-1/2 text-slate-400"></i>
-                    <input type="text" id="filtro-nombre" oninput="buscarNombreLive(this.value)" autocomplete="off" placeholder="Ej. Carlos, Maria Perez..." class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-4 py-3 text-sm font-medium text-movida-navy focus:outline-none focus:border-movida-teal transition-colors">
-                    <div id="resultados-nombre" class="absolute top-full left-0 right-0 mt-1 bg-white border border-slate-200 rounded-xl shadow-lg hidden max-h-48 overflow-y-auto hide-scroll"></div>
-                </div>
-            </div>
-
-            <div>
+    <div id="advanced-filters-sheet" class="directory-filter-sheet fixed inset-x-0 bottom-0 z-[10001] bg-white transform translate-y-full transition-transform duration-300 flex flex-col" role="dialog" aria-labelledby="directory-filter-title">
+        <div class="directory-filter-handle" aria-hidden="true"></div>
+        <div class="directory-filter-heading"><div><span>DIRECTORIO DE SST</span><h3 id="directory-filter-title">Servicios</h3></div><button type="button" onclick="cerrarTodosLosPaneles()" aria-label="Cerrar búsqueda"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div>
+        <p id="directory-filter-description">Elige un servicio para encontrar profesionales que lo hayan publicado.</p>
+        <div class="directory-filter-body">
+            <section class="directory-filter-group" data-directory-filter="servicios"><div>
                 <label for="filtro-servicio" class="block text-xs font-bold text-slate-500 uppercase tracking-wide mb-2">Servicio profesional</label>
                 <select id="filtro-servicio" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-3 text-sm text-movida-navy">
                     <option value="todos">Todos los profesionales</option>
                     <option value="__ofrece">Con servicios publicados</option>
                 </select>
                 <p class="text-xs text-slate-500 mt-2">Combina el servicio con el país y la ubicación del profesional.</p>
+            </div></section>
+            <section class="directory-filter-group" data-directory-filter="pais" hidden><div>
+                <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wide mb-1.5 ml-1" for="filtro-pais">País</label>
+                <select id="filtro-pais" onchange="actualizarVisibilidadFiltrosTerritoriales()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-3 text-sm font-medium text-movida-navy"><option value="todos">Todos los países</option></select>
             </div>
-            <div>
+<div id="filtros-venezuela" class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wide mb-1.5 ml-1" for="filtro-estado">Estado</label>
+                    <select id="filtro-estado" onchange="actualizarMunicipios()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-3 text-sm font-medium text-movida-navy focus:outline-none focus:border-movida-teal shadow-sm appearance-none">
+                        <option value="todos">Todos los estados</option>
+                        <option value="Amazonas">Amazonas</option><option value="Anzoátegui">Anzoátegui</option><option value="Apure">Apure</option><option value="Aragua">Aragua</option><option value="Barinas">Barinas</option><option value="Bolívar">Bolívar</option><option value="Carabobo">Carabobo</option><option value="Cojedes">Cojedes</option><option value="Delta Amacuro">Delta Amacuro</option><option value="Distrito Capital">Distrito Capital</option><option value="Falcón">Falcón</option><option value="Guárico">Guárico</option><option value="Lara">Lara</option><option value="La Guaira">La Guaira</option><option value="Mérida">Mérida</option><option value="Miranda">Miranda</option><option value="Monagas">Monagas</option><option value="Nueva Esparta">Nueva Esparta</option><option value="Portuguesa">Portuguesa</option><option value="Sucre">Sucre</option><option value="Táchira">Táchira</option><option value="Trujillo">Trujillo</option><option value="Yaracuy">Yaracuy</option><option value="Zulia">Zulia</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wide mb-1.5 ml-1" for="filtro-municipio">Municipio</label>
+                    <select id="filtro-municipio" disabled="" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-3 text-sm font-medium text-slate-400 focus:outline-none focus:border-movida-teal cursor-not-allowed shadow-sm appearance-none">
+                        <option value="todos">Todos</option>
+                    </select>
+                </div>
+            </div></section>
+            <section class="directory-filter-group" data-directory-filter="personas" hidden><div class="relative z-50">
+                <label class="block text-xs font-bold text-slate-500 uppercase tracking-wide mb-2" for="filtro-nombre">Nombre o apellido</label>
+                <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 transform -translate-y-1/2 text-slate-400"></i>
+                    <input type="text" id="filtro-nombre" oninput="buscarNombreLive(this.value)" autocomplete="off" placeholder="Ej.: María Pérez" class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-4 py-3 text-sm font-medium text-movida-navy focus:outline-none focus:border-movida-teal transition-colors">
+                    <div id="resultados-nombre" class="absolute top-full left-0 right-0 mt-1 bg-white border border-slate-200 rounded-xl shadow-lg hidden max-h-48 overflow-y-auto hide-scroll"></div>
+                </div>
+            </div><details class="directory-person-more"><summary>Más opciones de personas</summary><div><div>
                 <label class="block text-xs font-bold text-slate-500 uppercase tracking-wide mb-2">Nivel Académico</label>
                 <div class="flex flex-wrap gap-2" id="chip-group-academico">
                     <button onclick="selectChip('academico', 'todos')" class="chip-academico bg-movida-navy text-white px-4 py-2 rounded-xl text-xs font-bold border border-movida-navy transition-colors">Todos</button>
@@ -2209,8 +2242,7 @@
                     <button onclick="selectChip('academico', 'T.S.U.')" class="chip-academico bg-slate-50 text-slate-500 px-4 py-2 rounded-xl text-xs font-bold border border-slate-200 transition-colors">T.S.U.</button>
                 </div>
             </div>
-
-            <div>
+<div>
                 <label class="block text-xs font-bold text-slate-500 uppercase tracking-wide mb-2">Estatus Laboral</label>
                 <div class="flex flex-wrap gap-2" id="chip-group-laboral">
                     <button onclick="selectChip('laboral', 'todos')" class="chip-laboral bg-movida-navy text-white px-4 py-2 rounded-xl text-xs font-bold border border-movida-navy transition-colors">Todos</button>
@@ -2219,42 +2251,16 @@
                     <button onclick="selectChip('laboral', 'Buscando')" class="chip-laboral bg-slate-50 text-slate-500 px-4 py-2 rounded-xl text-xs font-bold border border-slate-200 transition-colors">Buscando</button>
                 </div>
             </div>
-
-            <div>
+<div>
                 <label class="block text-xs font-bold text-slate-500 uppercase tracking-wide mb-2">Género</label>
                 <div class="flex flex-wrap gap-2" id="chip-group-genero">
                     <button onclick="selectChip('genero', 'todos')" class="chip-genero bg-movida-navy text-white px-4 py-2 rounded-xl text-xs font-bold border border-movida-navy transition-colors">Ambos</button>
                     <button onclick="selectChip('genero', 'Femenino')" class="chip-genero bg-slate-50 text-slate-500 px-4 py-2 rounded-xl text-xs font-bold border border-slate-200 transition-colors">Femenino</button>
                     <button onclick="selectChip('genero', 'Masculino')" class="chip-genero bg-slate-50 text-slate-500 px-4 py-2 rounded-xl text-xs font-bold border border-slate-200 transition-colors">Masculino</button>
                 </div>
-            </div>
-
-            <!-- SELECTORES INTERNACIONALES -->
-            <div>
-                <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wide mb-1.5 ml-1">País</label>
-                <select id="filtro-pais" onchange="actualizarVisibilidadFiltrosTerritoriales()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-3 text-sm font-medium text-movida-navy"><option value="todos">Todos los países</option></select>
-            </div>
-            <div id="filtros-venezuela" class="grid grid-cols-2 gap-3">
-                <div>
-                    <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wide mb-1.5 ml-1">Estado</label>
-                    <select id="filtro-estado" onchange="actualizarMunicipios()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-3 text-sm font-medium text-movida-navy focus:outline-none focus:border-movida-teal shadow-sm appearance-none">
-                        <option value="todos">Todos los estados</option>
-                        <option value="Amazonas">Amazonas</option><option value="Anzoátegui">Anzoátegui</option><option value="Apure">Apure</option><option value="Aragua">Aragua</option><option value="Barinas">Barinas</option><option value="Bolívar">Bolívar</option><option value="Carabobo">Carabobo</option><option value="Cojedes">Cojedes</option><option value="Delta Amacuro">Delta Amacuro</option><option value="Distrito Capital">Distrito Capital</option><option value="Falcón">Falcón</option><option value="Guárico">Guárico</option><option value="Lara">Lara</option><option value="La Guaira">La Guaira</option><option value="Mérida">Mérida</option><option value="Miranda">Miranda</option><option value="Monagas">Monagas</option><option value="Nueva Esparta">Nueva Esparta</option><option value="Portuguesa">Portuguesa</option><option value="Sucre">Sucre</option><option value="Táchira">Táchira</option><option value="Trujillo">Trujillo</option><option value="Yaracuy">Yaracuy</option><option value="Zulia">Zulia</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wide mb-1.5 ml-1">Municipio</label>
-                    <select id="filtro-municipio" disabled class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-3 text-sm font-medium text-slate-400 focus:outline-none focus:border-movida-teal cursor-not-allowed shadow-sm appearance-none">
-                        <option value="todos">Todos</option>
-                    </select>
-                </div>
-            </div>
-
-            <div class="flex gap-3 pt-4 shrink-0 mt-2">
-                <button onclick="limpiarFiltrosAvanzados()" class="flex-1 bg-slate-100 text-slate-600 font-bold py-3 rounded-xl active:scale-95 transition-transform">Limpiar</button>
-                <button onclick="aplicarFiltrosGlobales({ ajustarResultados: true }); cerrarTodosLosPaneles()" class="flex-[2] bg-movida-teal text-white font-bold py-3 rounded-xl shadow-md active:scale-95 transition-transform">Aplicar Filtros</button>
-            </div>
+            </div></div></details></section>
         </div>
+        <div class="directory-filter-footer"><button id="directory-filter-clear" type="button" onclick="limpiarFiltroDirectorioActivo()">Limpiar servicio</button><button type="button" onclick="aplicarFiltrosGlobales({ ajustarResultados: true }); cerrarTodosLosPaneles()">Ver resultados <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></div>
     </div>
 
     <!-- TARJETA VIP DE PROFESIONAL (BOTTOM SHEET) -->
@@ -3416,7 +3422,8 @@
         let globalData = []; 
         let datosGeograficosGlobal = {};
         let mapaEncuadradoInicial = false;
-        let stateFiltros = { pais: 'todos', continente: 'todos', academico: 'todos', estado: 'todos', municipio: 'todos', laboral: 'todos', genero: 'todos', nombreBusqueda: '', modoHeatmap: false };
+        let filtroDirectorioActivo = 'servicios';
+        let stateFiltros = { servicio: 'todos', pais: 'todos', continente: 'todos', academico: 'todos', estado: 'todos', municipio: 'todos', laboral: 'todos', genero: 'todos', nombreBusqueda: '', modoHeatmap: false };
 
         const REGIONES_ISO = {
             sudamerica: new Set(['AR','BO','BR','CL','CO','EC','FK','GF','GY','PE','PY','SR','UY','VE']),
@@ -4514,9 +4521,9 @@
 
         function buscarNombreLive(texto) {
             const container = document.getElementById('resultados-nombre');
-            const term = texto.trim().toLowerCase();
+            const term = normalizarTextoMetrica(texto);
             if (term.length < 2) { container.classList.add('hidden'); return; }
-            const filtrados = globalData.filter(item => (item._nombre_completo || "").toLowerCase().includes(term)).slice(0, 5);
+            const filtrados = globalData.filter(item => cumpleFiltrosDirectorio(item, { omitirNombre: true }) && normalizarTextoMetrica(item._nombre_completo).includes(term)).slice(0, 5);
             
             if (filtrados.length === 0) {
                 container.innerHTML = '<div class="p-4 text-xs text-slate-500 font-medium text-center">No se encontraron profesionales...</div>';
@@ -4548,12 +4555,78 @@
             aplicarFiltrosGlobales(); cerrarTodosLosPaneles(); setTimeout(() => { abrirPerfil(itemStr); }, 400); 
         }
 
-        function abrirFiltrosAvanzados() {
+        function leerFiltrosDirectorio() {
+            stateFiltros.pais = document.getElementById('filtro-pais')?.value || 'todos';
+            stateFiltros.estado = document.getElementById('filtro-estado')?.value || 'todos';
+            stateFiltros.municipio = document.getElementById('filtro-municipio')?.value || 'todos';
+            stateFiltros.servicio = document.getElementById('filtro-servicio')?.value || 'todos';
+            stateFiltros.nombreBusqueda = normalizarTextoMetrica(document.getElementById('filtro-nombre')?.value || '');
+        }
+
+        function actualizarResumenFiltrosDirectorio() {
+            const textoSeleccion = id => document.getElementById(id)?.selectedOptions?.[0]?.textContent?.trim() || '';
+            const nombre = document.getElementById('filtro-nombre')?.value.trim() || '';
+            const otrosPersonas = ['academico','laboral','genero'].some(key => stateFiltros[key] !== 'todos');
+            const paisActivo = stateFiltros.pais !== 'todos' || stateFiltros.estado !== 'todos' || stateFiltros.municipio !== 'todos';
+            const pais = [stateFiltros.pais !== 'todos' ? textoSeleccion('filtro-pais') : 'Todos los países', stateFiltros.estado !== 'todos' ? stateFiltros.estado : '', stateFiltros.municipio !== 'todos' ? stateFiltros.municipio : ''].filter(Boolean).join(' · ');
+            const datos = {
+                servicios: { activo: stateFiltros.servicio !== 'todos', texto: stateFiltros.servicio !== 'todos' ? textoSeleccion('filtro-servicio') : 'Cualquier servicio' },
+                pais: { activo: paisActivo, texto: pais },
+                personas: { activo: Boolean(nombre || otrosPersonas), texto: nombre || (otrosPersonas ? 'Opciones activas' : 'Nombre o apellido') }
+            };
+            Object.entries(datos).forEach(([key,value]) => {
+                const button = document.getElementById('directory-filter-'+key);
+                if (!button) return;
+                button.classList.toggle('has-filter', value.activo);
+                button.querySelector('.directory-filter-value').textContent = value.texto;
+                button.title = value.texto;
+            });
+        }
+
+        function abrirFiltroDirectorio(grupo = 'servicios') {
+            const datos = {
+                servicios: ['Servicios','Elige un servicio para encontrar profesionales que lo hayan publicado.','Limpiar servicio','filtro-servicio'],
+                pais: ['País','Busca por país. Para Venezuela también puedes elegir estado y municipio.','Limpiar país','filtro-pais'],
+                personas: ['Personas','Busca por nombre o apellido. Puedes combinar esta búsqueda con servicio y país.','Limpiar búsqueda','filtro-nombre']
+            };
+            filtroDirectorioActivo = datos[grupo] ? grupo : 'servicios';
+            const [titulo,descripcion,limpiar,target] = datos[filtroDirectorioActivo];
+            document.querySelectorAll('[data-directory-filter]').forEach(section => { section.hidden = section.dataset.directoryFilter !== filtroDirectorioActivo; });
+            document.getElementById('directory-filter-title').textContent = titulo;
+            document.getElementById('directory-filter-description').textContent = descripcion;
+            document.getElementById('directory-filter-clear').textContent = limpiar;
+            document.querySelectorAll('.directory-filter-button').forEach(button => button.setAttribute('aria-expanded',String(button.id === 'directory-filter-'+filtroDirectorioActivo)));
             document.getElementById('ui-backdrop').classList.remove('hidden');
-            setTimeout(() => { document.getElementById('ui-backdrop').classList.remove('opacity-0'); document.getElementById('advanced-filters-sheet').classList.remove('translate-y-full'); }, 10);
+            setTimeout(() => {
+                document.getElementById('ui-backdrop').classList.remove('opacity-0');
+                document.getElementById('advanced-filters-sheet').classList.remove('translate-y-full');
+                document.getElementById(target)?.focus({preventScroll:true});
+            }, 10);
+        }
+
+        function limpiarFiltroDirectorioActivo() {
+            if (filtroDirectorioActivo === 'servicios') {
+                document.getElementById('filtro-servicio').value = 'todos';
+            } else if (filtroDirectorioActivo === 'pais') {
+                document.getElementById('filtro-pais').value = 'todos';
+                document.getElementById('filtro-estado').value = 'todos';
+                stateFiltros.continente = 'todos';
+                actualizarMunicipios();
+                actualizarVisibilidadFiltrosTerritoriales();
+            } else {
+                document.getElementById('filtro-nombre').value = '';
+                document.getElementById('resultados-nombre').classList.add('hidden');
+                selectChip('academico','todos'); selectChip('laboral','todos'); selectChip('genero','todos');
+            }
+            aplicarFiltrosGlobales({ ajustarResultados: true });
+        }
+
+        function abrirFiltrosAvanzados() {
+            abrirFiltroDirectorio('servicios');
         }
 
         function cerrarTodosLosPaneles() {
+            document.querySelectorAll('.directory-filter-button').forEach(button => button.setAttribute('aria-expanded','false'));
             document.getElementById('advanced-filters-sheet').classList.add('translate-y-full');
             document.getElementById('profile-sheet').classList.add('translate-y-full');
             document.getElementById('ui-backdrop').classList.add('opacity-0');
@@ -4848,19 +4921,32 @@
             return Boolean(pais && (pais !== 'VE' || String(item.estado || '').trim()));
         }
 
+        function cumpleFiltrosDirectorio(item, { omitirNombre = false } = {}) {
+            if (!esRegistroBaseValido(item)) return false;
+            if (stateFiltros.pais !== 'todos' && item.pais_iso2 !== stateFiltros.pais) return false;
+            if (!perteneceARegion(item.pais_iso2, stateFiltros.continente)) return false;
+            if (stateFiltros.academico !== 'todos' && item._nivel_acad !== stateFiltros.academico) return false;
+            if (stateFiltros.estado !== 'todos' && claveTerritorial(item.estado) !== claveTerritorial(stateFiltros.estado)) return false;
+            if (stateFiltros.municipio !== 'todos' && claveTerritorial(item.municipio) !== claveTerritorial(stateFiltros.municipio)) return false;
+            if (stateFiltros.laboral !== 'todos' && item._laboral_clean !== stateFiltros.laboral) return false;
+            if (stateFiltros.genero !== 'todos' && item.genero !== stateFiltros.genero) return false;
+            if (window.MovidaServices && !window.MovidaServices.matches(item,stateFiltros.servicio)) return false;
+            if (!omitirNombre && stateFiltros.nombreBusqueda && !normalizarTextoMetrica(item._nombre_completo).includes(stateFiltros.nombreBusqueda)) return false;
+            return true;
+        }
+
         function aplicarFiltrosGlobales(opciones = {}) {
-            const estadoSelect = document.getElementById('filtro-estado');
-            const municipioSelect = document.getElementById('filtro-municipio');
-            const paisSelect = document.getElementById('filtro-pais');
-            const nombreInput = document.getElementById('filtro-nombre');
-            stateFiltros.estado = estadoSelect ? estadoSelect.value : 'todos';
-            stateFiltros.municipio = municipioSelect ? municipioSelect.value : 'todos';
-            stateFiltros.pais = paisSelect ? paisSelect.value : 'todos';
-            stateFiltros.nombreBusqueda = nombreInput ? nombreInput.value.trim().toLowerCase() : '';
+            leerFiltrosDirectorio();
+            actualizarResumenFiltrosDirectorio();
+            const registrosBaseFiltrados = globalData.filter(item => cumpleFiltrosDirectorio(item));
 
             if (!map || !markersCluster) {
                 const countEl = document.getElementById('map-visible-count');
-                if (countEl) countEl.innerText = globalData.length;
+                if (countEl) countEl.textContent = String(registrosBaseFiltrados.length);
+                const paisesEl = document.getElementById('map-visible-countries');
+                const internacionalesEl = document.getElementById('map-visible-international');
+                if (paisesEl) paisesEl.textContent = String(new Set(registrosBaseFiltrados.map(item => item.pais_iso2)).size);
+                if (internacionalesEl) internacionalesEl.textContent = String(registrosBaseFiltrados.filter(item => item.pais_iso2 !== 'VE').length);
                 return;
             }
 
@@ -4874,20 +4960,7 @@
             const paisesVisibles = new Set();
             let internacionalesVisibles = 0;
 
-            const claveEstado = claveTerritorial(stateFiltros.estado);
-            const claveMunicipio = claveTerritorial(stateFiltros.municipio);
-            globalData.forEach(item => {
-                if (!esRegistroBaseValido(item)) return;
-                if (stateFiltros.pais !== 'todos' && item.pais_iso2 !== stateFiltros.pais) return;
-                if (!perteneceARegion(item.pais_iso2, stateFiltros.continente)) return;
-                if (stateFiltros.academico !== 'todos' && item._nivel_acad !== stateFiltros.academico) return;
-                if (stateFiltros.estado !== 'todos' && claveTerritorial(item.estado) !== claveEstado) return;
-                if (stateFiltros.municipio !== 'todos' && claveTerritorial(item.municipio) !== claveMunicipio) return;
-                if (stateFiltros.laboral !== 'todos' && item._laboral_clean !== stateFiltros.laboral) return;
-                if (stateFiltros.genero !== 'todos' && item.genero !== stateFiltros.genero) return;
-                if (window.MovidaServices && !window.MovidaServices.matches(item, document.getElementById('filtro-servicio')?.value)) return;
-                if (stateFiltros.nombreBusqueda !== "" && !(item._nombre_completo || "").toLowerCase().includes(stateFiltros.nombreBusqueda)) return;
-
+            registrosBaseFiltrados.forEach(item => {
                 const baseCoords = coordenadasIntegrante(item);
                 if (!baseCoords) {
                     console.warn('País sin coordenadas; se omite del mapa:', item.pais_iso2, item.codigo_integrante || item.id);
