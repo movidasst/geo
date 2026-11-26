@@ -2044,6 +2044,28 @@
             }
         }
 
+        /* El contacto viaja con su contenido para conservar su presentación al actualizar. */
+        #profile-sheet-content .member-contact-panel.member-contact-feature{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;width:100%;max-width:920px;margin:24px auto 18px;padding:25px 23px 23px;border:1px solid #ffffff20;border-radius:24px;background:radial-gradient(ellipse at 100% 0%,#087d86 0,transparent 65%),linear-gradient(125deg,#00205b,#07365b);box-shadow:0 14px 30px #00205b20;color:#fff}
+        #profile-sheet-content .member-contact-feature:before{content:"";position:absolute;z-index:-1;right:-42px;top:-64px;width:220px;height:220px;border:1px solid #ffffff17;border-radius:50%;pointer-events:none}
+        #profile-sheet-content .member-contact-feature:after{content:"";position:absolute;left:23px;top:0;width:64px;height:4px;border-radius:0 0 8px 8px;background:#ffb600;pointer-events:none}
+        #profile-sheet-content .member-contact-feature .member-contact-heading{display:flex;align-items:center;gap:15px;margin:0 0 22px;min-width:0}
+        #profile-sheet-content .member-contact-feature .member-contact-icon{display:grid;place-items:center;flex:0 0 58px;height:58px;border:1px solid #8cddd854;border-radius:18px;background:#ffffff10;color:#b5f1e8;box-shadow:inset 0 1px 0 #ffffff14;font-size:25px}
+        #profile-sheet-content .member-contact-feature .member-contact-heading>div{flex:1;min-width:0}
+        #profile-sheet-content .member-contact-feature .member-contact-overline{display:block;margin:0 0 5px;color:#ffcf56;font:800 9px/1.4 Outfit,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+        #profile-sheet-content .member-contact-feature .member-contact-heading h3{display:block;margin:0 0 5px;color:#fff!important;font-size:30px!important;font-weight:900;line-height:1.1;letter-spacing:-.035em}
+        #profile-sheet-content .member-contact-feature .member-contact-heading p{margin:0!important;color:#d2e7ef!important;font-size:12px!important;font-weight:400;line-height:1.55!important}
+        #profile-sheet-content .member-contact-feature .profile-contact-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(125px,1fr))!important;gap:10px!important;width:100%;margin:0}
+        #profile-sheet-content .member-contact-feature .profile-contact-btn{box-sizing:border-box;min-width:0;min-height:56px!important;border:1px solid #ffffff40!important;border-radius:14px!important;padding:12px 14px!important;background:#fff!important;box-shadow:0 5px 12px #00112d16!important;color:#00205b!important;font-size:13px!important;font-weight:800;line-height:1.2;gap:9px;transition:transform .15s ease,background .15s ease}
+        #profile-sheet-content .member-contact-feature .profile-contact-btn>i{display:grid;place-items:center;flex:0 0 29px;width:29px;height:29px;border-radius:9px;background:#e9f3f7;font-size:17px!important;color:#005879!important}
+        #profile-sheet-content .member-contact-feature .profile-contact-whatsapp>i{color:#168b52!important;background:#e8f8ed}
+        #profile-sheet-content .member-contact-feature .profile-contact-linkedin>i{color:#0a66c2!important;background:#eaf2fd}
+        #profile-sheet-content .member-contact-feature .profile-contact-disabled{background:#ffffff0c!important;border-color:#ffffff20!important;color:#b7cbd8!important;box-shadow:none!important}
+        #profile-sheet-content .member-contact-feature .profile-contact-disabled>i{background:#ffffff0b;color:#a9c3d1!important}
+        #profile-sheet-content .member-contact-feature #profile-whatsapp-username{background:#ffffff12!important;border-color:#ffffff25!important;color:#e0fff3!important;font-size:12px!important}
+        #profile-sheet-content .member-contact-feature a:focus-visible,#profile-sheet-content .member-contact-feature button:focus-visible{outline:3px solid #ffb600;outline-offset:3px}
+        @media(hover:hover){#profile-sheet-content .member-contact-feature a.profile-contact-btn:hover{transform:translateY(-2px);background:#eaf9f6!important}}
+        @media(max-width:520px){#profile-sheet-content .member-contact-panel.member-contact-feature{padding:22px 17px 18px;border-radius:21px;margin-top:20px}#profile-sheet-content .member-contact-feature .member-contact-heading{gap:12px;margin-bottom:18px}#profile-sheet-content .member-contact-feature .member-contact-icon{flex-basis:49px;height:49px;font-size:22px;border-radius:15px}#profile-sheet-content .member-contact-feature .member-contact-heading h3{font-size:27px!important}#profile-sheet-content .member-contact-feature .member-contact-heading p{font-size:11px!important}#profile-sheet-content .member-contact-feature .profile-contact-btn{padding:10px!important;font-size:12px!important}}
+        @media(prefers-reduced-motion:reduce){#profile-sheet-content .member-contact-feature .profile-contact-btn{transition:none!important}}
     </style>
 </head>
 <body class="text-slate-600 antialiased selection:bg-movida-teal selection:text-white">
@@ -4754,11 +4776,10 @@
                         : ''
                     }
 
-                    <section class="member-contact-panel" aria-labelledby="member-contact-title">
+                    <section class="member-contact-panel member-contact-feature" aria-labelledby="member-contact-title">
                         <div class="member-contact-heading">
                             <span class="member-contact-icon"><i class="fa-solid fa-comments" aria-hidden="true"></i></span>
-                            <div><h3 id="member-contact-title">Contáctame</h3><p>Elige cómo quieres comunicarte conmigo.</p></div>
-                            <span class="member-contact-accent" aria-hidden="true"></span>
+                            <div><span class="member-contact-overline">Contacto profesional</span><h3 id="member-contact-title">Contáctame</h3><p>Elige cómo quieres comunicarte conmigo.</p></div>
                         </div>
 
                     ${item.whatsapp_username
