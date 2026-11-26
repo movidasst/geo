@@ -2099,6 +2099,13 @@
         @media(max-width:520px){#directory-filter-bar .directory-filter-button{min-height:48px;padding:7px 8px}#directory-filter-bar .directory-filter-label{gap:5px;font-size:12px}#directory-filter-bar .directory-filter-label>i:first-child{font-size:12px}#directory-filter-bar .directory-filter-value{font-size:9px}#advanced-filters-sheet.directory-filter-sheet{left:8px;right:8px;padding-left:18px;padding-right:18px}}
         @media(min-width:1024px){#map-view #map-tools-capsule,#map-view #map-legend-panel{top:156px!important}}
         @media(prefers-reduced-motion:reduce){#directory-filter-bar .directory-filter-button{transition:none}}
+        #member-access-form .member-access-register.member-access-signup{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;box-sizing:border-box;margin:0 0 22px;padding:15px;border:1px solid #eedda1;border-radius:14px;background:#fffaf0;text-align:left;line-height:1.4}
+        #member-access-form .member-access-signup>div{flex:1;min-width:160px}
+        #member-access-form .member-access-signup strong{display:block;margin:0 0 4px;color:#00205b;font-size:13px;font-weight:800}
+        #member-access-form .member-access-signup span{display:block;color:#6a756c;font-size:11px;line-height:1.5}
+        #member-access-form .member-access-signup a{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:10px 14px;border:1px solid #e8a900;border-radius:11px;background:#ffb600;color:#00205b;font-size:12px;font-weight:800;text-decoration:none;white-space:nowrap;box-shadow:0 4px 10px #ffb60018}
+        #member-access-form .member-access-signup a i{font-size:12px;margin:0}
+        @media(max-width:600px){#member-access-form .member-access-signup a{width:100%}}
     </style>
 </head>
 <body class="text-slate-600 antialiased selection:bg-movida-teal selection:text-white">
@@ -2640,6 +2647,11 @@
                             <div class="member-access-form-heading"><span class="member-access-form-icon"><i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i></span><div><h2>Ingresa a tu espacio</h2><p>Usa tu documento y código de integrante.</p></div></div>
                             <p class="member-access-form-note">Desde aquí actualizas tu perfil, foto y servicios.</p>
 
+                            <aside class="member-access-register member-access-signup" aria-label="Registro de nuevos integrantes">
+                                <div><strong>¿Aún no te has registrado?</strong><span>Crea tu perfil en el Directorio.</span></div>
+                                <a href="https://registro.movidasst.com/">Regístrate aquí <i class="fa-solid fa-user-plus" aria-hidden="true"></i></a>
+                            </aside>
+
                             <div class="space-y-4">
                                 <div>
                                     <label for="portal-country" class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">País de tu registro</label>
@@ -2693,7 +2705,6 @@
                             </button>
 
                             <p id="portal-error" role="alert" class="text-rose-600 text-center text-sm mt-3 font-medium min-h-[1rem]"></p>
-                            <p class="member-access-register">¿Aún no eres integrante? <a href="https://registro.movidasst.com/">Regístrate en La Movida <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></p>
                         </div>
                     </div>
 
