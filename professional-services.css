@@ -13,3 +13,12 @@
 .geo-directory-name{font-size:11px;line-height:1.35;white-space:normal;max-width:320px;margin-top:2px}@media(max-width:520px){.geo-directory-name{font-size:9px;max-width:195px}}
 
 .geo-mobile-directory-title{display:none}@media(max-width:639px){body>header .geo-mobile-directory-title{display:block;position:absolute;top:100%;left:0;right:0;box-sizing:border-box;padding:2px 12px;min-height:18px;font-size:10px;font-weight:700;line-height:14px;text-align:center;background:#f1fbfa;color:#007b85;border-bottom:1px solid #d3e9e3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+
+#profile-sheet-content .member-contact-panel{position:relative;box-sizing:border-box;width:100%;margin:20px 0 12px;padding:17px 15px 15px;border:1px solid #c9e5e2;border-radius:20px;background:linear-gradient(135deg,#eaf8f5,#fff 74%);box-shadow:0 8px 22px #007b850a}
+#profile-sheet-content .member-contact-heading{display:flex;align-items:center;gap:11px;margin-bottom:17px;min-width:0}
+#profile-sheet-content .member-contact-icon{display:grid;place-items:center;flex:0 0 43px;height:43px;border-radius:14px;color:#fff;background:linear-gradient(145deg,#007b85,#005e69);box-shadow:0 5px 12px #007b8520;font-size:19px}
+#profile-sheet-content .member-contact-heading>div{min-width:0;flex:1}
+#profile-sheet-content .member-contact-heading h3{margin:0 0 3px;color:#00205b;font-size:21px;font-weight:900;line-height:1.2;letter-spacing:-.025em}
+#profile-sheet-content .member-contact-heading p{margin:0!important;color:#55727b!important;font-size:11px!important;line-height:1.5!important;font-weight:500}
+#profile-sheet-content .member-contact-accent{flex:0 0 5px;width:5px;height:30px;border-radius:8px;background:#ffb600}
+#profile-sheet-content .member-contact-panel .profile-contact-grid{margin:0}
