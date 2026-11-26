@@ -11,3 +11,5 @@
 @media(max-width:520px){.sst-services-checks{grid-template-columns:1fr}.sst-services-panel{padding:16px}.sst-services-save{width:100%}}
 
 .geo-directory-name{font-size:11px;line-height:1.35;white-space:normal;max-width:320px;margin-top:2px}@media(max-width:520px){.geo-directory-name{font-size:9px;max-width:195px}}
+
+.geo-mobile-directory-title{display:none}@media(max-width:639px){body>header .geo-mobile-directory-title{display:block;position:absolute;top:100%;left:0;right:0;box-sizing:border-box;padding:2px 12px;min-height:18px;font-size:10px;font-weight:700;line-height:14px;text-align:center;background:#f1fbfa;color:#007b85;border-bottom:1px solid #d3e9e3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
