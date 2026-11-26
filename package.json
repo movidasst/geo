@@ -2,7 +2,7 @@
   "name": "directorio-profesionales-servicios-sst",
   "private": true,
   "scripts": {
-    "test": "node test-mi-movida-embed.mjs && node tests/services-dom.mjs && node tests/profile-router.mjs && node tests/directory-filters.mjs"
+    "test": "node test-mi-movida-embed.mjs && node tests/services-dom.mjs && node tests/profile-router.mjs && node tests/directory-filters.mjs && node tests/website.mjs"
   },
   "devDependencies": {
     "happy-dom": "20.0.11"

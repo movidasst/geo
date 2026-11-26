@@ -2862,7 +2862,7 @@
                                 <div class="member-data-heading-icon"><i class="fa-solid fa-user-pen"></i></div>
                                 <div>
                                     <h3>Actualizar mis datos</h3>
-                                    <p>Actualiza tu situación laboral, datos de contacto, país, privacidad de WhatsApp, LinkedIn y formación. Los cambios se reflejarán en tu perfil, el mapa mundial, la credencial y las métricas.</p>
+                                    <p>Actualiza tu situación laboral, datos de contacto, país, privacidad de WhatsApp, LinkedIn, sitio web y formación. Los cambios se reflejarán en tu perfil, el mapa mundial, la credencial y las métricas.</p>
                                 </div>
                             </div>
 
@@ -2873,7 +2873,7 @@
                                     <div class="member-profile-privacy-grid">
                                         <div class="member-profile-privacy-item">
                                             <strong><i class="fa-solid fa-eye" aria-hidden="true"></i> Información visible</strong>
-                                            <p>Nombre y apellidos, fotografía, profesión, formación, ubicación general y LinkedIn si lo proporcionaste. <strong>Actualmente también se muestra tu correo electrónico para contacto profesional.</strong></p>
+                                            <p>Nombre y apellidos, fotografía, profesión, formación, ubicación general, LinkedIn y sitio web si los proporcionaste. <strong>Actualmente también se muestra tu correo electrónico para contacto profesional.</strong></p>
                                         </div>
                                         <div class="member-profile-privacy-item">
                                             <strong><i class="fa-solid fa-lock" aria-hidden="true"></i> Información restringida</strong>
@@ -3009,6 +3009,12 @@
                                     <label for="member-linkedin">Perfil de LinkedIn</label>
                                     <input id="member-linkedin" name="linkedin" type="url" inputmode="url" autocomplete="url" maxlength="300" placeholder="https://www.linkedin.com/in/tu-perfil" aria-describedby="member-linkedin-help">
                                     <p id="member-linkedin-help" class="member-data-help"><i class="fa-brands fa-linkedin"></i> Opcional. Pega el enlace completo de tu perfil personal de LinkedIn.</p>
+                                </div>
+
+                                <div class="member-data-field member-data-wide">
+                                    <label for="member-website">Sitio web</label>
+                                    <input id="member-website" name="sitio_web" type="text" inputmode="url" autocomplete="url" maxlength="500" placeholder="www.tusitioweb.com" aria-describedby="member-website-help">
+                                    <p id="member-website-help" class="member-data-help"><i class="fa-solid fa-globe" aria-hidden="true"></i> Opcional. Tu página o portafolio se mostrará en el perfil público.</p>
                                 </div>
 
                                 <div class="member-data-field">
@@ -4062,6 +4068,18 @@
         }
 
 
+        function normalizarSitioWeb(valor) {
+            const texto = String(valor ?? '').trim();
+            if (!texto) return '';
+            if (texto.length > 500 || /[\s\x00-\x1f\x7f<>"\\]/.test(texto)) return null;
+            try {
+                const url = new URL(/^[a-z][a-z0-9+.-]*:/i.test(texto) ? texto : `https://${texto}`);
+                const dominio = /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i;
+                if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password || !dominio.test(url.hostname) || url.hostname.length > 253 || url.href.length > 500) return null;
+                return url.href;
+            } catch { return null; }
+        }
+
         function normalizarGenero(valor) {
             const v = normalizarTextoMetrica(valor);
             if (['femenino', 'mujer', 'female', 'f'].includes(v)) return 'Femenino';
@@ -4875,6 +4893,7 @@
                         ${(() => {
                             let phone = item.telefono_e164 || item.wasap || item.Wasap || item.WASAP || item.whatsapp || item.WhatsApp || item.telefono || item.Telefono || item.celular || item.Celular || '';
                             let linkLd = item.linkedin || item.Linkedin || item.LINKEDIN || item.LinkedIn || '';
+                            const sitioWeb = normalizarSitioWeb(item.sitio_web);
                             let btns = '';
                             if (email) btns += `<a href="mailto:${email}" class="flex-1 flex items-center justify-center gap-1.5 bg-movida-navy hover:bg-movida-teal text-white font-bold py-3 rounded-xl shadow-md transition-colors active:scale-95 text-[11px] sm:text-xs profile-contact-btn profile-contact-email"><i class="fa-solid fa-envelope text-base"></i> Correo</a>`;
                             if (phone) {
@@ -4887,6 +4906,7 @@
                             } else {
                                 btns += `<div class="flex-1 flex items-center justify-center gap-1.5 bg-slate-50 text-slate-400 font-bold py-3 rounded-xl border border-slate-200 text-[11px] sm:text-xs shadow-sm cursor-not-allowed profile-contact-btn profile-contact-disabled"><i class="fa-brands fa-linkedin-in text-base text-slate-300"></i> LinkedIn</div>`;
                             }
+                            if (sitioWeb) btns += `<a href="${escapeHTML(sitioWeb)}" target="_blank" rel="noopener noreferrer nofollow" class="flex-1 flex items-center justify-center gap-1.5 font-bold py-3 rounded-xl text-[11px] sm:text-xs profile-contact-btn profile-contact-website"><i class="fa-solid fa-globe text-base" aria-hidden="true"></i> Sitio web</a>`;
                             return btns;
                         })()}
                     </div>
@@ -5621,6 +5641,7 @@
                 whatsappVisibility: document.getElementById('member-show-whatsapp'),
                 whatsappVisibilityStatus: document.getElementById('member-show-whatsapp-status'),
                 linkedin: document.getElementById('member-linkedin'),
+                website: document.getElementById('member-website'),
                 degree: document.getElementById('member-degree'),
                 career: document.getElementById('member-career'),
                 careerOther: document.getElementById('member-career-other'),
@@ -5971,6 +5992,8 @@
 
                 editor.email.value = (data.correo || data.Correo || data.CORREO || '').toString().trim();
                 editor.linkedin.value = (data.linkedin || data.Linkedin || data.LINKEDIN || data.LinkedIn || '').toString().trim();
+                editor.website.value = (data.sitio_web || '').toString().trim();
+                editor.website.setCustomValidity('');
                 editor.linkedin.setCustomValidity('');
 
                 const wasapActual = data.wasap || data.Wasap || data.WASAP || data.whatsapp || data.WhatsApp || '';
@@ -6794,6 +6817,7 @@
                 const mostrarWhatsappUsername = Boolean(editor.whatsappUsernameVisibility?.checked);
                 const linkedinIngresado = editor.linkedin.value.trim();
                 const linkedin = normalizarLinkedIn(linkedinIngresado);
+                const sitioWeb = normalizarSitioWeb(editor.website.value);
                 const grado = editor.degree.value.trim();
                 const carreraSeleccionada = editor.career.value.trim();
       const carrera = carreraSeleccionada === 'Otra'
@@ -6863,6 +6887,15 @@
                     return;
                 }
 
+                editor.website.setCustomValidity('');
+                if (sitioWeb === null) {
+                    editor.website.setCustomValidity('Ingresa una página válida, por ejemplo: www.tusitioweb.com');
+                    setEditorStatus('Revisa el enlace de tu sitio web.', 'error');
+                    editor.website.focus();
+                    editor.website.reportValidity();
+                    return;
+                }
+
                 if (!grado) {
                     setEditorStatus('Selecciona el grado de instrucción.', 'error');
                     editor.degree.focus();
@@ -6893,6 +6926,7 @@
                         whatsapp_username: whatsappUsername,
                         mostrar_whatsapp_username: mostrarWhatsappUsername,
                         linkedin: linkedin || null,
+                        sitio_web: sitioWeb || null,
                         grado,
                         carrera,
                         postgrado: postgrado || null,
@@ -7772,6 +7806,7 @@
           if (usarOtra) editor.careerOther.focus();
       });
   }
+  editor.website?.addEventListener('input', () => editor.website.setCustomValidity(''));
   if (editor.form) editor.form.addEventListener('submit', guardarDatosPerfil);
             if (codeChange.form) codeChange.form.addEventListener('submit', cambiarCodigoIntegrante);
 
