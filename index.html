@@ -4,27 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#007B85">
-  <meta name="description" content="Directorio internacional La Movida de SST+: descubre profesionales de Seguridad y Salud en el Trabajo, credenciales, ranking e insignias y conecta con la comunidad.">
+  <meta name="description" content="Encuentra profesionales y servicios de SST: capacitación, asesoría, salud ocupacional, gestión preventiva y más. Conecta con La Movida de SST+.">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://directorio.movidasst.com/">
   <meta property="og:site_name" content="La Movida de SST+">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_VE">
   <meta property="og:url" content="https://directorio.movidasst.com/">
-  <meta property="og:title" content="Directorio La Movida de SST+ | Conecta con la comunidad">
-  <meta property="og:description" content="Explora perfiles profesionales de SST, credenciales, ranking e insignias. Conecta con la comunidad internacional de La Movida de SST+.">
+  <meta property="og:title" content="Directorio de Profesionales y Servicios de SST | La Movida SST+">
+  <meta property="og:description" content="Encuentra profesionales y servicios de SST. Filtra por servicio, país y ubicación y conecta con la comunidad de La Movida de SST+.">
   <meta property="og:image" content="https://directorio.movidasst.com/og-directorio-sst-20261021.jpg">
   <meta property="og:image:secure_url" content="https://directorio.movidasst.com/og-directorio-sst-20261021.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Directorio La Movida de SST+: profesionales de SST conectados, credenciales, perfiles, ranking e insignias. De la Reacción a la Prevención.">
+  <meta property="og:image:alt" content="Directorio de Profesionales y Servicios de SST de La Movida de SST+. De la Reacción a la Prevención.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Directorio La Movida de SST+ | Conecta con la comunidad">
-  <meta name="twitter:description" content="Directorio internacional de profesionales SST: perfiles, credenciales, ranking e insignias.">
+  <meta name="twitter:title" content="Directorio de Profesionales y Servicios de SST | La Movida SST+">
+  <meta name="twitter:description" content="Encuentra profesionales y servicios de SST por especialidad y ubicación.">
   <meta name="twitter:image" content="https://directorio.movidasst.com/og-directorio-sst-20261021.jpg">
   <meta name="twitter:image:alt" content="Directorio de profesionales de SST de La Movida de SST+">
-  <title>Directorio Internacional de Profesionales de SST | La Movida SST Plus</title>
+  <title>Directorio de Profesionales y Servicios de SST | La Movida SST+</title>
   <style>
     html,body{margin:0;width:100%;height:100%;background:#f5f8fa;font-family:Arial,sans-serif}
     #boot{position:fixed;inset:0;display:grid;place-items:center;color:#00205b;background:linear-gradient(160deg,#fff,#eef8f8);font-weight:700}
@@ -66,10 +66,10 @@
           html = html.replace('</head>', embedBoot + '</head>');
         }
         if (!html.includes('</head>')) throw new Error('No se encontró la cabecera de la aplicación base.');
-        html = html.replace('</head>', '<link rel="stylesheet" href="./map-layout-responsive.css?v=20261021-mapa-v1"><link rel="stylesheet" href="./geo-pastel-brand.css?v=20261110-social1"><script defer src="https://www.movidasst.com/analytics.js?v=20261025-ga4com2"><\/script></head>');
+        html = html.replace('</head>', '<link rel="stylesheet" href="./professional-services.css?v=20261126-1"><script src="./professional-services.js?v=20261126-1"><\/script><link rel="stylesheet" href="./map-layout-responsive.css?v=20261021-mapa-v1"><link rel="stylesheet" href="./geo-pastel-brand.css?v=20261110-social1"><script defer src="https://www.movidasst.com/analytics.js?v=20261025-ga4com2"><\/script></head>');
 
         if (!html.includes('</body>')) throw new Error('No se encontró el cierre de la aplicación base.');
-        html = html.replace('</body>', '<script src="./geo335-patch.js?v=20260826-geo335-v1"><\/script><script src="./hash-router.js?v=20260829-router-v1"><\/script><script src="./competency-badges.js?v=20260920-finanzas-v7"><\/script><script src="./perfil-deeplink.js?v=20261025-ranking-v1"><\/script></body>');
+        html = html.replace('</body>', '<script src="./geo335-patch.js?v=20260826-geo335-v1"><\/script><script src="./hash-router.js?v=20260829-router-v1"><\/script><script src="./perfil-deeplink.js?v=20261025-ranking-v1"><\/script></body>');
 
         document.open();
         document.write(html);
@@ -82,3 +82,4 @@
   </script>
 </body>
 </html>
+

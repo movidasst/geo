@@ -1,0 +1,86 @@
+[
+  {
+    "codigo": "capacitacion",
+    "nombre": "Capacitación en SST",
+    "descripcion": "Cursos, talleres, charlas y formación práctica.",
+    "orden": 1
+  },
+  {
+    "codigo": "asesoria_tecnica",
+    "nombre": "Asesoría técnica en SST",
+    "descripcion": "Consultas, diagnósticos y acompañamiento preventivo.",
+    "orden": 2
+  },
+  {
+    "codigo": "gestion_sst",
+    "nombre": "Gestión de SST",
+    "descripcion": "Implementación, coordinación y seguimiento de la gestión preventiva.",
+    "orden": 3
+  },
+  {
+    "codigo": "psst",
+    "nombre": "Programas de Seguridad y Salud en el Trabajo",
+    "descripcion": "Elaboración, actualización y seguimiento de PSST.",
+    "orden": 4
+  },
+  {
+    "codigo": "evaluacion_riesgos",
+    "nombre": "Evaluación de riesgos laborales",
+    "descripcion": "Identificación de peligros, evaluación de riesgos y definición de controles.",
+    "orden": 5
+  },
+  {
+    "codigo": "higiene_ocupacional",
+    "nombre": "Higiene ocupacional",
+    "descripcion": "Evaluación y medición de exposición a ruido, sustancias químicas, calor y otros agentes.",
+    "orden": 6
+  },
+  {
+    "codigo": "ergonomia",
+    "nombre": "Ergonomía",
+    "descripcion": "Evaluación de puestos, manipulación de cargas y adaptación del trabajo.",
+    "orden": 7
+  },
+  {
+    "codigo": "psicosociales",
+    "nombre": "Factores psicosociales",
+    "descripcion": "Evaluación e intervención sobre factores de riesgo psicosocial en el trabajo.",
+    "orden": 8
+  },
+  {
+    "codigo": "medicina_ocupacional",
+    "nombre": "Asesoría médica ocupacional",
+    "descripcion": "Consultoría médica, evaluaciones de salud y vigilancia de la salud ocupacional.",
+    "orden": 9
+  },
+  {
+    "codigo": "investigacion_accidentes",
+    "nombre": "Investigación de accidentes",
+    "descripcion": "Investigación de sucesos, análisis causal y recomendaciones preventivas.",
+    "orden": 10
+  },
+  {
+    "codigo": "emergencias",
+    "nombre": "Emergencias y protección contra incendios",
+    "descripcion": "Planes de emergencia, evacuación, simulacros y organización de brigadas.",
+    "orden": 11
+  },
+  {
+    "codigo": "auditorias",
+    "nombre": "Auditorías de SST",
+    "descripcion": "Auditorías internas, revisión de cumplimiento y evaluación de sistemas de gestión.",
+    "orden": 12
+  },
+  {
+    "codigo": "contratistas",
+    "nombre": "Gestión de SST de contratistas",
+    "descripcion": "Evaluación, coordinación y seguimiento de empresas contratistas.",
+    "orden": 13
+  },
+  {
+    "codigo": "proteccion_radiologica",
+    "nombre": "Protección radiológica",
+    "descripcion": "Asesoría, evaluación y acompañamiento en seguridad y protección radiológica.",
+    "orden": 14
+  }
+]

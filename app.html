@@ -11,7 +11,7 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     
-    <title>Directorio Internacional de Profesionales de SST | La Movida SST Plus</title>
+    <title>Directorio de Profesionales y Servicios de SST | La Movida SST+</title>
     <!-- FIX 2026-08-08: Municipio convertido a SELECT dependiente de Estado -->
 
     <script>
@@ -37,20 +37,20 @@
     </script>
     
     <!-- Etiquetas Súper SEO y Open Graph para WhatsApp/Telegram -->
-    <meta property="og:title" content="Directorio Internacional de Profesionales de SST | La Movida SST Plus">
-    <meta property="og:description" content="Consulta y conecta con profesionales de Seguridad y Salud en el Trabajo de distintos países.">
+    <meta property="og:title" content="Directorio de Profesionales y Servicios de SST | La Movida SST+">
+    <meta property="og:description" content="Encuentra profesionales y servicios de SST por especialidad, país y ubicación.">
     <meta property="og:image" content="https://directorio.movidasst.com/logo-oficial-movida-sst-plus.png">
     <meta property="og:image:width" content="800">
     <meta property="og:image:height" content="800">
     <meta property="og:url" content="https://directorio.movidasst.com/">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="description" content="Directorio internacional de profesionales de Seguridad y Salud en el Trabajo de La Movida SST Plus.">
+    <meta name="description" content="Directorio de Profesionales y Servicios de SST: capacitación, asesoría y gestión preventiva. La Movida SST+.">
     <link rel="canonical" href="https://directorio.movidasst.com/">
     <meta property="og:site_name" content="La Movida SST Plus">
     <meta property="og:locale" content="es_VE">
-    <meta name="twitter:title" content="Directorio Internacional de Profesionales de SST">
-    <meta name="twitter:description" content="Consulta profesionales de SST por país, formación académica y situación laboral.">
+    <meta name="twitter:title" content="Directorio de Profesionales y Servicios de SST">
+    <meta name="twitter:description" content="Encuentra profesionales y servicios de SST por servicio, país y ubicación.">
 
     <!-- Fuentes y Tailwind -->
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -2066,7 +2066,7 @@
             <img src="/logo-oficial-movida-sst-plus.png" alt="Logo oficial La Movida de SST Plus" class="w-11 h-11 rounded-full bg-white object-contain shrink-0">
             <div class="truncate">
                 <h1 class="text-movida-navy font-extrabold text-[13px] leading-tight truncate">La Movida SST Plus <span class="font-semibold text-slate-500">| Red Internacional</span></h1>
-                <p class="text-movida-teal text-[9px] font-bold uppercase tracking-wider truncate">Red internacional de profesionales SST</p>
+                <p class="geo-directory-name text-movida-teal font-bold">Directorio de Profesionales y Servicios de SST</p>
             </div>
         </div>
         <div class="geo-header-actions flex items-center gap-1.5 shrink-0">
@@ -2165,6 +2165,14 @@
                 </div>
             </div>
 
+            <div>
+                <label for="filtro-servicio" class="block text-xs font-bold text-slate-500 uppercase tracking-wide mb-2">Servicio profesional</label>
+                <select id="filtro-servicio" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-3 text-sm text-movida-navy">
+                    <option value="todos">Todos los profesionales</option>
+                    <option value="__ofrece">Con servicios publicados</option>
+                </select>
+                <p class="text-xs text-slate-500 mt-2">Combina el servicio con el país y la ubicación del profesional.</p>
+            </div>
             <div>
                 <label class="block text-xs font-bold text-slate-500 uppercase tracking-wide mb-2">Nivel Académico</label>
                 <div class="flex flex-wrap gap-2" id="chip-group-academico">
@@ -2357,7 +2365,7 @@
                 <div class="mt-4 bg-slate-50 border border-slate-200 rounded-2xl p-4">
                     <p class="text-[10px] font-black uppercase tracking-widest text-slate-500 mb-2">Referencia bibliográfica</p>
                     <p id="apa-reference-display" class="text-sm text-slate-700 leading-7 break-words">
-                        Linares Brea, D. (s. f.). <em>Directorio internacional de profesionales de Seguridad y Salud en el Trabajo</em> [Directorio en línea]. La Movida SST Plus. Recuperado el <span id="apa-retrieval-date">día de consulta</span>, de https://directorio.movidasst.com
+                        Linares Brea, D. (s. f.). <em>Directorio de Profesionales y Servicios de SST</em> [Directorio en línea]. La Movida SST Plus. Recuperado el <span id="apa-retrieval-date">día de consulta</span>, de https://directorio.movidasst.com
                     </p>
                 </div>
 
@@ -2428,7 +2436,7 @@
                     </p>
 
                     <h2 class="registration-entry-title">
-                        Regístrate en el Directorio Internacional
+                        Regístrate en el Directorio de SST
                     </h2>
 
                     <p class="registration-entry-copy">
@@ -2796,6 +2804,8 @@
                             </div>
                             <p id="portal-upload-status" class="text-center text-sm mt-3 font-medium h-4"></p>
                         </div>
+
+                        <section id="member-services-editor" aria-label="Mis servicios profesionales"></section>
 
                         <form id="member-data-editor" novalidate>
                             <div class="member-data-heading">
@@ -4183,7 +4193,7 @@
 
         function construirReferenciaAPA() {
             const fecha = obtenerFechaRecuperacionAPA();
-            return `Linares Brea, D. (s. f.). Directorio internacional de profesionales de Seguridad y Salud en el Trabajo [Directorio en línea]. La Movida SST Plus. Recuperado el ${fecha}, de https://directorio.movidasst.com`;
+            return `Linares Brea, D. (s. f.). Directorio de Profesionales y Servicios de SST [Directorio en línea]. La Movida SST Plus. Recuperado el ${fecha}, de https://directorio.movidasst.com`;
         }
 
         function actualizarBloqueAPA() {
@@ -4327,6 +4337,7 @@
             retry?.classList.add('hidden');
             try {
                 if (!supabaseClient) throw new Error('El cliente de Supabase no está inicializado.');
+                window.MovidaServices?.initFilters((name, args) => supabaseClient.rpc(name, args));
 
                 /*
                  * La tabla integrantes está cerrada.
@@ -4480,7 +4491,7 @@
             }
             let html = '';
             filtrados.forEach(item => {
-                const itemStr = encodeURIComponent(JSON.stringify(item));
+                const itemStr = encodeURIComponent(JSON.stringify(item)).replace(/'/g, '%27');
                 let iconGen = item.genero === 'Femenino' ? 'fa-venus text-movida-green' : 'fa-mars text-movida-teal';
                 html += `
                 <div class="p-3 border-b border-slate-100 hover:bg-slate-50 active:bg-slate-100 cursor-pointer flex items-center gap-3 transition-colors" onclick="seleccionarProfesionalBuscado('${itemStr}')">
@@ -4527,6 +4538,7 @@
             if(document.getElementById('filtro-nombre')) document.getElementById('filtro-nombre').value = '';
             if(document.getElementById('resultados-nombre')) document.getElementById('resultados-nombre').classList.add('hidden');
             stateFiltros.nombreBusqueda = '';
+            if (document.getElementById('filtro-servicio')) document.getElementById('filtro-servicio').value = 'todos';
             stateFiltros.continente = 'todos';
             document.querySelectorAll('.map-region-chip').forEach(chip => chip.classList.toggle('active', chip.dataset.region === 'todos'));
             selectChip('academico', 'todos'); selectChip('laboral', 'todos'); selectChip('genero', 'todos');
@@ -4720,6 +4732,8 @@
                         </a>
                     </div>
 
+                    ${window.MovidaServices?.profileHTML(item) || ''}
+
                     ${formacionAvanzadaHTML
                         ? `
                             <div class="mb-5 grid grid-cols-1 gap-2">
@@ -4831,6 +4845,7 @@
                 if (stateFiltros.municipio !== 'todos' && claveTerritorial(item.municipio) !== claveMunicipio) return;
                 if (stateFiltros.laboral !== 'todos' && item._laboral_clean !== stateFiltros.laboral) return;
                 if (stateFiltros.genero !== 'todos' && item.genero !== stateFiltros.genero) return;
+                if (window.MovidaServices && !window.MovidaServices.matches(item, document.getElementById('filtro-servicio')?.value)) return;
                 if (stateFiltros.nombreBusqueda !== "" && !(item._nombre_completo || "").toLowerCase().includes(stateFiltros.nombreBusqueda)) return;
 
                 const baseCoords = coordenadasIntegrante(item);
@@ -4873,7 +4888,7 @@
                 else {
                     const pinColor = colorMarcadorIntegrante(item);
                     const marker = crearMarcadorActividad(item, lat, lng, pinColor);
-                    const itemStr = encodeURIComponent(JSON.stringify(item));
+                    const itemStr = encodeURIComponent(JSON.stringify(item)).replace(/'/g, '%27');
                     marker.on('click', () => abrirPerfil(itemStr));
                     marcadoresArray.push(marker);
                 }
@@ -5932,6 +5947,18 @@
             const refrescarDirectorioPublico = async () => {
                 await fetchYProcesarDatos();
             };
+            const servicesEditor = window.MovidaServices?.createEditor({
+                mount: document.getElementById('member-services-editor'),
+                rpc: async (name, args) => {
+                    if (!supabaseClient || !currentMemberDNI || !currentMemberCode) throw new Error('Ingresa nuevamente para actualizar tus servicios.');
+                    if (name === 'catalogo_servicios_sst') return supabaseClient.rpc(name, args);
+                    return supabaseClient.rpc(name, {
+                        ...args, p_pais_iso2: currentMemberData?.pais_iso2 || 'VE',
+                        p_documento: currentMemberDNI, p_codigo: currentMemberCode
+                    });
+                },
+                onSaved: refrescarDirectorioPublico
+            });
 
             const establecerVisibilidadCodigo = (mostrar) => {
                 if (!portal.code || !portal.codeToggle) return;
@@ -6264,6 +6291,7 @@
 
                     renderCredential(data);
                     changeView(views.portalResult);
+                    servicesEditor?.load();
 
                 } catch (error) {
                     console.error(
@@ -7519,6 +7547,7 @@
                     changeView(views.home);
                     portal.dni.value = ''; portal.code.value = ''; portal.error.textContent = ''; portal.uploadStatus.textContent = '';
                     currentMemberDNI = null; currentMemberCode = null; currentMemberData = null;
+                    servicesEditor?.reset();
                     if (editor.form) editor.form.reset();
                     setEditorStatus('');
                     if (codeChange.form) codeChange.form.reset();
@@ -7881,3 +7910,4 @@
     </script>
 </body>
 </html>
+
