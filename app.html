@@ -3420,7 +3420,6 @@
          * La Edge Function verifica al integrante y actualiza foto_url en Supabase.
          */
         const PHOTO_API_URL = SUPABASE_URL + '/functions/v1/drive-profile-photo-api';
-        const PHOTO_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxxxzaq_XLuRJm8Xd2agfbG4FAvvAN-1V1mF0dPfaSbMAb_GGzL3BuYFnQJ-aazx2sL/exec';
 
         /*
          * Sustituir después de implementar el Apps Script
@@ -7136,6 +7135,7 @@
                     true
                 );
 
+                portal.uploadStatus.style.color = '';
                 portal.uploadStatus.textContent =
                     'Preparando fotografía...';
 
