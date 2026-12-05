@@ -3425,8 +3425,7 @@
          * Sustituir después de implementar el Apps Script
          * exclusivo de recuperación de acceso.
          */
-        const RECOVERY_SCRIPT_URL =
-            'https://script.google.com/macros/s/AKfycbxiK3t5kxGLd1EODOy7ANAAw0P2DM2cWLFg_POWXxl5mynyJ88GAtzuiy8NoLC_N7aimw/exec';
+        const RECOVERY_API_URL = SUPABASE_URL + '/functions/v1/gmail-recovery-api';
         let supabaseClient = null;
 
         let map; let markersCluster; let countryLayer; let heatmapLayer = null;
@@ -6292,8 +6291,8 @@
                 }
 
                 if (
-                    !RECOVERY_SCRIPT_URL ||
-                    RECOVERY_SCRIPT_URL.includes(
+                    !RECOVERY_API_URL ||
+                    RECOVERY_API_URL.includes(
                         'PEGAR_AQUI'
                     )
                 ) {
@@ -6336,7 +6335,7 @@
 
                     const response =
                         await fetch(
-                            RECOVERY_SCRIPT_URL,
+                            RECOVERY_API_URL,
                             {
                                 method:
                                     'POST',
