@@ -18,7 +18,7 @@ async function authorizeDrive(){
  const refresh=await rpc("drive_photo_refresh_v1",{});
  if(!secret||typeof refresh!=="string"||!refresh)throw Error("oauth_not_configured");
  const r=await fetch("https://oauth2.googleapis.com/token",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({client_id:client,client_secret:secret,refresh_token:refresh,grant_type:"refresh_token"}),signal:AbortSignal.timeout(10000)});
- if(!r.ok)throw Error("oauth_failed");
+ if(!r.ok){const info=await r.json().catch(()=>({}));const allowed=["invalid_grant","invalid_client","unauthorized_client","invalid_scope","access_denied","temporarily_unavailable"];throw Error(allowed.includes(info.error)?"oauth_"+info.error:"oauth_failed");}
  const result=await r.json();
  if(typeof result.access_token!=="string")throw Error("oauth_failed");
  return {Authorization:"Bearer "+result.access_token};
@@ -78,7 +78,7 @@ Deno.serve(async(req:Request)=>{
    const d=await boundedJson(req);
    if(typeof d?.nonce!=="string"||!uuid.test(d.nonce)||await rpc("directory_cv_setup_claim_v1",{p_nonce:d.nonce})!==true)return reply({error:"No autorizado."},403);
    const result=await drive("setup");return reply(result);
-  }catch(e){const known=["oauth_not_configured","oauth_failed","folder_not_private","ambiguous_folder","folder_conflict","test_mismatch","test_not_removed","file_not_private"];const message=e instanceof Error?e.message:"";return reply({error:known.includes(message)||/^drive_http_[0-9]{3}$/.test(message)?message:"setup_failed"},503);}
+  }catch(e){const known=["oauth_not_configured","oauth_failed","oauth_invalid_grant","oauth_invalid_client","oauth_unauthorized_client","oauth_invalid_scope","oauth_access_denied","oauth_temporarily_unavailable","folder_not_private","ambiguous_folder","folder_conflict","test_mismatch","test_not_removed","file_not_private"];const message=e instanceof Error?e.message:"";return reply({error:known.includes(message)||/^drive_http_[0-9]{3}$/.test(message)?message:"setup_failed"},503);}
  }
  if(!origins.has(origin))return reply({error:"Origen no autorizado."},403);
  if(req.method==="OPTIONS")return new Response(null,{status:204,headers});
