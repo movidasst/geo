@@ -22,6 +22,7 @@
   }
   function matches(item, code) {
     if (!code || code === 'todos') return true;
+    if (code === '__cv') return !!item?.curriculum?.token;
     const categories = item?.servicios_profesionales?.categorias;
     return Array.isArray(categories) && categories.length > 0 && (code === '__ofrece' || categories.some(c=>c.codigo === code));
   }
@@ -30,7 +31,7 @@
     if (!select) return;
     try {
       const rows = await catalog(rpc), previous = select.value;
-      select.innerHTML = '<option value="todos">Todos los profesionales</option><option value="__ofrece">Con servicios publicados</option>'+rows.map(c=>'<option value="'+esc(c.codigo)+'">'+esc(c.nombre)+'</option>').join('');
+      select.innerHTML = '<option value="todos">Todos los profesionales</option><option value="__ofrece">Con servicios publicados</option><option value="__cv">Con currículum publicado</option>'+rows.map(c=>'<option value="'+esc(c.codigo)+'">'+esc(c.nombre)+'</option>').join('');
       if ([...select.options].some(o=>o.value===previous)) select.value = previous;
       select.removeAttribute('data-load-error');
     } catch { select.dataset.loadError = 'true'; }
