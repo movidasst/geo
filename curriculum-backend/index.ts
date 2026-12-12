@@ -58,7 +58,8 @@ Deno.serve(async(req:Request)=>{
   const token=new URL(req.url).searchParams.get("cv")||"";
   if(!uuid.test(token))return reply({error:"Documento no disponible."},404);
   try{
-   const item=await rpc("directory_cv_view_v1",{p_token:token});
+   const item=await rpc("directory_cv_open_v1",{p_token:token});
+   if(item?.limited)return reply({error:"Límite temporal de consultas. Inténtalo de nuevo en un minuto."},429);
    if(!item)return reply({error:"Documento no disponible."},404);
    if(item.source==="link"){
     const url=safeUrl(item.external_url);if(!url)return reply({error:"Enlace no disponible."},404);
