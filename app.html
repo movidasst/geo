@@ -2856,6 +2856,7 @@
                         </div>
 
                         <section id="member-services-editor" aria-label="Mis servicios profesionales"></section>
+                        <section id="member-cv-editor" aria-label="Mi currículum profesional"></section>
 
                         <form id="member-data-editor" novalidate>
                             <div class="member-data-heading">
@@ -4867,6 +4868,7 @@
                     </div>
 
                     ${window.MovidaServices?.profileHTML(item) || ''}
+                    ${window.MovidaCV?.profileHTML(item) || ''}
 
                     ${formacionAvanzadaHTML
                         ? `
@@ -6108,6 +6110,14 @@
                 onSaved: refrescarDirectorioPublico
             });
 
+            const cvEditor = window.MovidaCV?.createEditor({
+                mount: document.getElementById('member-cv-editor'),
+                identity: () => {
+                    if (!currentMemberDNI || !currentMemberCode) throw new Error('Ingresa nuevamente para actualizar tu CV.');
+                    return {country: currentMemberData?.pais_iso2 || 'VE', document: currentMemberDNI, code: currentMemberCode};
+                }, onSaved: refrescarDirectorioPublico
+            });
+
             const establecerVisibilidadCodigo = (mostrar) => {
                 if (!portal.code || !portal.codeToggle) return;
 
@@ -6440,6 +6450,7 @@
                     renderCredential(data);
                     changeView(views.portalResult);
                     servicesEditor?.load();
+                    cvEditor?.load();
 
                 } catch (error) {
                     console.error(
@@ -7706,6 +7717,7 @@
                     portal.dni.value = ''; portal.code.value = ''; portal.error.textContent = ''; portal.uploadStatus.textContent = '';
                     currentMemberDNI = null; currentMemberCode = null; currentMemberData = null;
                     servicesEditor?.reset();
+                    cvEditor?.reset();
                     if (editor.form) editor.form.reset();
                     setEditorStatus('');
                     if (codeChange.form) codeChange.form.reset();
