@@ -73,7 +73,13 @@ export function createDrive(rpc:Rpc,authorize:()=>Promise<Record<string,string>>
   const auth=await authorize();
   if(action==="setup"){
    const id=await provision(auth);
-   const payload=btoa("%PDF-1.4\n1 0 obj\n<< /Type /Catalog >>\nendobj\n%%EOF\n");
+   const stream="BT /F1 18 Tf 50 740 Td (Prueba tecnica - sin datos personales) Tj ET\n";
+   const objects=["<< /Type /Catalog /Pages 2 0 R >>","<< /Type /Pages /Kids [3 0 R] /Count 1 >>","<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>","<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>","<< /Length "+stream.length+" >>\nstream\n"+stream+"endstream"];
+   let pdf="%PDF-1.4\n";const offsets=[0];
+   for(let i=0;i<objects.length;i++){offsets.push(pdf.length);pdf+=(i+1)+" 0 obj\n"+objects[i]+"\nendobj\n";}
+   const xref=pdf.length;
+   pdf+="xref\n0 "+offsets.length+"\n0000000000 65535 f \n"+offsets.slice(1).map(n=>String(n).padStart(10,"0")+" 00000 n \n").join("")+"trailer\n<< /Size "+offsets.length+" /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF\n";
+   const payload=btoa(pdf);
    let testId:string|undefined;
    try{testId=await upload(payload,auth,id);const retrieved=await read(testId,auth,id);if(retrieved!==payload)throw Error("test_mismatch");await trash(testId,auth,id);const state=await metadata(testId,auth);if(!state.trashed)throw Error("test_not_removed");return {ok:true,folder_id:id,private:true,upload:true,read:true,trash:true};}
    finally{if(testId)try{const state=await metadata(testId,auth);if(!state.trashed)await trash(testId,auth,id);}catch{/* private test document only */}}
