@@ -26,7 +26,7 @@ function doPost(e) {
       const name='CV-'+Utilities.getUuid()+'.pdf';
       const file=folder.createFile(Utilities.newBlob(bytes,'application/pdf',name));
       try {
-        file.setSharing(DriveApp.Access.PRIVATE,DriveApp.Permission.NONE);
+        // New files inherit the private folder; verify before returning their IDs.
         if (file.getSharingAccess() !== DriveApp.Access.PRIVATE || file.getEditors().length || file.getViewers().length) throw new Error('privacy');
         return reply({ok:true,id:file.getId()});
       } catch (_) { file.setTrashed(true); return reply({ok:false,error:'privacy'}); }
