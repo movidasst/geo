@@ -1,5 +1,5 @@
-// Requires independent Apps Script CV bridge and the database schema.
-// Configure CV_BRIDGE_URL and CV_SHARED_SECRET in server-side secrets only.
+import {createDrive} from "./drive.ts";
+// Uses the existing server-side Google OAuth integration.
 const origins=new Set(["https://directorio.movidasst.com","https://registro.movidasst.com","https://movidasst.github.io"]);
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const fileId=/^[A-Za-z0-9_-]{10,200}$/;
@@ -11,15 +11,19 @@ async function rpc(name:string,args:object) {
  if(!r.ok)throw Error("database");
  return r.json();
 }
-async function drive(action:string,args:object={}) {
- const url=Deno.env.get("CV_BRIDGE_URL"),secret=Deno.env.get("CV_SHARED_SECRET");
- if(!url||!secret||secret.length<32||!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(url))throw Error("configuration");
- const r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,...args,secret}),signal:AbortSignal.timeout(30000)});
- if(!r.ok)throw Error("drive");
- const d=await r.json();
- if(!d.ok)throw Error("drive");
- return d;
+async function authorizeDrive(){
+ // Same server-side authorization as drive-profile-photo-api; no credentials returned to clients.
+ const client="517783961162-41hmah6jncbm718ad8nl9288rl3rk2t9.apps.googleusercontent.com";
+ const secret=Deno.env.get("DRIVE_PHOTO_CLIENT_SECRET");
+ const refresh=await rpc("drive_photo_refresh_v1",{});
+ if(!secret||typeof refresh!=="string"||!refresh)throw Error("oauth_not_configured");
+ const r=await fetch("https://oauth2.googleapis.com/token",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({client_id:client,client_secret:secret,refresh_token:refresh,grant_type:"refresh_token"}),signal:AbortSignal.timeout(10000)});
+ if(!r.ok)throw Error("oauth_failed");
+ const result=await r.json();
+ if(typeof result.access_token!=="string")throw Error("oauth_failed");
+ return {Authorization:"Bearer "+result.access_token};
 }
+const drive=createDrive(rpc,authorizeDrive);
 function safeUrl(raw:unknown) {
  if(typeof raw!=="string"||raw.length>1500)return null;
  try{const u=new URL(raw.trim());if(u.protocol!=="https:"||u.username||u.password||u.port)return null;
@@ -67,6 +71,14 @@ Deno.serve(async(req:Request)=>{
    if(!again||again.drive_id!==item.drive_id)return reply({error:"Documento no disponible."},404);
    return new Response(bytes,{headers:{...baseHeaders,"Content-Type":"application/pdf","Content-Disposition":'inline; filename="curriculum.pdf"',"Content-Security-Policy":"sandbox; default-src 'none'; frame-ancestors 'none'"}});
   }catch{return reply({error:"Documento temporalmente no disponible."},503);}
+ }
+ // One-time setup, authorized by an expiring database-generated challenge.
+ if(req.method==="POST"&&new URL(req.url).searchParams.get("setup")==="1"){
+  try{
+   const d=await boundedJson(req);
+   if(typeof d?.nonce!=="string"||!uuid.test(d.nonce)||await rpc("directory_cv_setup_claim_v1",{p_nonce:d.nonce})!==true)return reply({error:"No autorizado."},403);
+   const result=await drive("setup");return reply(result);
+  }catch(e){const known=["oauth_not_configured","oauth_failed","folder_not_private","ambiguous_folder","folder_conflict","test_mismatch","test_not_removed","file_not_private"];const message=e instanceof Error?e.message:"";return reply({error:known.includes(message)||/^drive_http_[0-9]{3}$/.test(message)?message:"setup_failed"},503);}
  }
  if(!origins.has(origin))return reply({error:"Origen no autorizado."},403);
  if(req.method==="OPTIONS")return new Response(null,{status:204,headers});
