@@ -31,3 +31,64 @@
 @media(max-width:850px){#credencial-view{padding:101px 16px 125px!important}.member-access-portal{grid-template-columns:minmax(0,1fr);gap:18px}.member-access-story{padding:26px}.member-access-benefits{grid-template-columns:repeat(4,minmax(0,1fr))}.member-access-topbar{align-items:flex-start}.member-access-signature p{font-size:11px}.member-access-form{width:100%;max-width:600px;margin:0 auto}.member-access-jump{display:flex;align-items:center;justify-content:center;gap:10px;min-height:46px;width:100%;max-width:340px;margin-top:20px;padding:11px 16px;background:#fff;color:#00205b;font-weight:800;font-size:13px;border:0;border-radius:12px;cursor:pointer}#view-portal-result{padding:18px}}
 @media(max-width:600px){#credencial-view{padding:103px 12px 118px!important}.member-access-topbar{display:block;margin-bottom:16px}.member-access-signature{margin:0 4px 13px}.member-access-signature p{display:none}.member-access-tabs{width:100%;box-sizing:border-box}.member-access-tabs button{flex:1;padding:10px 7px!important;font-size:11px!important;gap:6px}.member-access-story{padding:23px 20px;border-radius:22px}.member-access-new{font-size:9px}.member-access-benefits{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.member-access-benefits article{padding:12px 11px}.member-access-benefits h2{font-size:12px!important}.member-access-benefits p{font-size:11px}.member-access-icon{width:28px;height:28px;margin-bottom:8px;font-size:12px}#view-home .member-access-story h1{font-size:30px;margin:19px 0 13px}.member-access-intro{font-size:13px;line-height:1.65}.member-access-can{margin-top:21px}.member-access-privacy{font-size:10px}.member-access-form{padding:23px 20px;border-radius:22px}.member-access-form-heading h2{font-size:20px!important}.member-access-form-note{font-size:11px}.member-access-jump{max-width:none}.member-access-validator{margin-top:20px}.member-access-validator>div{padding:22px!important}#view-portal-result{padding:18px 12px;border-radius:22px}#view-portal-result>div>div:first-child h2{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.member-access-shell *{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* Mi perfil · edición diciembre 2026. Paleta clara, jerarquía CV y acceso móvil. */
+#credencial-view{background:radial-gradient(ellipse at 0% 0%,#dff3ed 0,transparent 45%),radial-gradient(ellipse at 100% 90%,#fff5df 0,transparent 40%),#f6faf8!important}
+#credencial-view .member-access-story{background:linear-gradient(140deg,#ffffff 8%,#f0f9f6 78%,#edf8f5);border:1px solid #d5e9e2;border-radius:25px;box-shadow:0 12px 32px #164e4a0b;color:#173b3d;padding:30px}
+#credencial-view .member-access-story:before{width:190px;height:190px;right:-108px;top:-100px;background:#d9f0e8;border:0;opacity:.65}
+#credencial-view .member-access-new{background:#e8f6ef;border:1px solid #c9e7db;color:#17685c;font-size:11px;font-weight:750;letter-spacing:.015em;padding:7px 11px;gap:7px}
+#credencial-view .member-access-new i{color:#007b85;font-size:12px}
+#credencial-view #view-home .member-access-story h1{color:#163b40;font-size:clamp(28px,3vw,39px);line-height:1.13;letter-spacing:-.035em;margin:17px 0 10px;font-weight:800}
+#credencial-view .member-access-story h1 em{color:#007b85;font-style:normal}
+#credencial-view .member-access-intro{font-size:14px;line-height:1.65;color:#506765;max-width:530px}
+#credencial-view .member-access-cv{display:grid;grid-template-columns:84px minmax(0,1fr);gap:15px;align-items:center;background:linear-gradient(115deg,#e4f5ee,#f8fdfb);border:1px solid #c3e4d7;border-radius:18px;padding:16px;margin-top:20px}
+#credencial-view .member-access-cv-art{display:flex;align-items:center;justify-content:center;width:84px}
+#credencial-view .member-access-cv-art svg{display:block;width:100%;height:auto;max-width:84px}
+#credencial-view .member-access-cv h2{font-size:17px!important;line-height:1.25;font-weight:800;color:#14665f!important;margin:0 0 5px}
+#credencial-view .member-access-cv p{font-size:12px;line-height:1.55;color:#385e57;margin:0}
+#credencial-view .member-access-cv-types{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+#credencial-view .member-access-cv-types span{display:inline-flex;align-items:center;gap:4px;background:#fff;border:1px solid #cfe5dc;color:#27665c;padding:4px 7px;border-radius:7px;font-size:10px;font-weight:650;line-height:1.2}
+#credencial-view .member-access-can{font-size:12px;letter-spacing:0;color:#365b57;font-weight:750;margin:20px 0 10px}
+#credencial-view .member-access-benefits{gap:9px}
+#credencial-view .member-access-benefits article{background:#fff;border:1px solid #dcebe5;border-radius:14px;padding:13px 12px;box-shadow:0 2px 9px #164e4a04}
+#credencial-view .member-access-icon{width:31px;height:31px;border-radius:9px;background:#def2ee;color:#007b85;margin-bottom:7px}
+#credencial-view .member-access-icon.is-gold{background:#fff1cc;color:#886000}
+#credencial-view .member-access-icon.is-green{background:#e9f3dc;color:#4c732d}
+#credencial-view .member-access-icon.is-lilac{background:#eeebf8;color:#6c5794}
+#credencial-view .member-access-benefits h2{font-size:13px!important;color:#224644!important;font-weight:750;line-height:1.35;margin:0 0 3px}
+#credencial-view .member-access-benefits p{font-size:12px;line-height:1.45;color:#61716e}
+#credencial-view .member-access-privacy{margin:15px 0 0;padding:11px 12px;background:#fff;border:1px solid #dcebe5;border-radius:12px;color:#47635e;line-height:1.5;font-size:11px}
+#credencial-view .member-access-privacy i{color:#007b85;font-size:13px}
+#credencial-view .member-access-tabs button[aria-pressed=true]{background:#007b85!important;color:#fff!important;box-shadow:0 4px 10px #007b851c!important}
+#credencial-view .member-access-form{border-color:#d5e9e2;box-shadow:0 12px 32px #164e4a0b}
+#credencial-view .member-access-form-heading h2{color:#224644!important}
+#credencial-view .member-access-form-note{background:#eef8f3;border-color:#dcece2;color:#42665b}
+@media(max-width:850px){
+ #credencial-view .member-access-story{padding:22px}
+ #credencial-view .member-access-jump{display:flex;justify-content:center;align-items:center;gap:9px;margin:15px 0 0;min-height:48px;width:100%;max-width:none;border:1px solid #006b73;border-radius:12px;background:#007b85;color:#fff;font-size:14px;font-weight:750;box-shadow:0 5px 12px #007b851c}
+ #credencial-view .member-access-jump .fa-arrow-down{margin-left:3px;font-size:12px}
+ #credencial-view .member-access-cv{margin-top:14px}
+ #credencial-view .member-access-benefits{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ #credencial-view .member-access-story{padding:19px 16px;border-radius:21px}
+ #credencial-view #view-home .member-access-story h1{font-size:clamp(24px,6.7vw,30px);margin:12px 0 9px;line-height:1.15}
+ #credencial-view .member-access-intro{font-size:13px;line-height:1.55}
+ #credencial-view .member-access-new{font-size:10px;padding:6px 9px}
+ #credencial-view .member-access-cv{grid-template-columns:58px minmax(0,1fr);padding:12px 10px;gap:9px;border-radius:14px}
+ #credencial-view .member-access-cv-art{width:58px}
+ #credencial-view .member-access-cv h2{font-size:15px!important}
+ #credencial-view .member-access-cv p{font-size:11.5px;line-height:1.5}
+ #credencial-view .member-access-cv-types span{font-size:9px;padding:3px 5px}
+ #credencial-view .member-access-can{margin:16px 0 9px}
+ #credencial-view .member-access-benefits article{padding:10px 9px}
+ #credencial-view .member-access-benefits h2{font-size:12px!important}
+ #credencial-view .member-access-benefits p{font-size:11px}
+ #credencial-view .member-access-icon{width:28px;height:28px;margin-bottom:5px}
+ #credencial-view .member-access-privacy{font-size:11px;margin-top:12px}
+}
+@media(max-width:350px){
+ #credencial-view .member-access-cv{grid-template-columns:1fr}
+ #credencial-view .member-access-cv-art{display:none}
+}
