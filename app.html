@@ -2623,29 +2623,39 @@
                     <div class="member-access-topbar">
                         <div class="member-access-signature"><span>MI ESPACIO PROFESIONAL</span><p>Directorio de La Movida de SST+</p></div>
                         <div class="member-access-tabs" role="group" aria-label="Elige qué deseas hacer">
-                            <button id="btn-tab-portal" type="button" aria-pressed="true" aria-controls="tab-portal"><i class="fa-solid fa-user-pen" aria-hidden="true"></i> Mi perfil y servicios</button>
+                            <button id="btn-tab-portal" type="button" aria-pressed="true" aria-controls="tab-portal"><i class="fa-solid fa-user-pen" aria-hidden="true"></i> Mi perfil y CV</button>
                             <button id="btn-tab-validator" type="button" aria-pressed="false" aria-controls="tab-validator"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Verificar credencial</button>
                         </div>
                     </div>
 
                     <div id="tab-portal" class="member-access-portal" aria-labelledby="btn-tab-portal">
                         <section class="member-access-story" aria-labelledby="member-access-title">
-                            <span class="member-access-new"><span aria-hidden="true"></span> Tu perfil y tus servicios, en un solo lugar</span>
-                            <h1 id="member-access-title">Que te conozcan.<br><em>Que encuentren tus servicios.</em></h1>
-                            <p class="member-access-intro">Ingresa aquí para actualizar tu información y mostrar lo que ofreces en el Directorio de Profesionales y Servicios de SST.</p>
-                            <p class="member-access-can">¿Qué puedes hacer al ingresar?</p>
+                            <span class="member-access-new"><i class="fa-solid fa-file-lines" aria-hidden="true"></i> NUEVO · Currículum profesional</span>
+                            <h1 id="member-access-title">Tu perfil profesional, <em>ahora con tu CV.</em></h1>
+                            <p class="member-access-intro">Mantén tu trayectoria actualizada y facilita que colegas y empresas conozcan tu experiencia, formación y servicios de SST.</p>
+                            <button type="button" class="member-access-jump" onclick="document.getElementById('member-access-form').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});document.getElementById('portal-dni').focus({preventScroll:true})"><i class="fa-solid fa-user-pen" aria-hidden="true"></i> Ingresar a mi perfil <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></button>
+                            <article class="member-access-cv">
+                                <div class="member-access-cv-art" aria-hidden="true">
+                                    <svg viewBox="0 0 86 92" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false"><rect x="10" y="6" width="58" height="76" rx="9" fill="#c9e9df" transform="rotate(-7 10 6)"/><rect x="19" y="7" width="56" height="75" rx="8" fill="white" stroke="#91c8ba" stroke-width="1.5"/><rect x="28" y="17" width="19" height="20" rx="5" fill="#d7f0e9"/><circle cx="37.5" cy="24" r="4" fill="#007B85"/><path d="M30.5 33c0-6 14-6 14 0" fill="#007B85"/><path d="M53 22h13M53 28h10M28 45h38M28 52h31M28 59h38M28 66h24" stroke="#85b4ab" stroke-width="2.7" stroke-linecap="round"/><circle cx="68" cy="72" r="15" fill="#007B85" stroke="#fff" stroke-width="3"/><path d="m62 72 4 4 8-9" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                </div>
+                                <div class="member-access-cv-copy">
+                                    <h2>Incorpora tu currículum</h2>
+                                    <p>Sube tu PDF de hasta 3 MB o comparte un enlace a tu CV. Si lo autorizas, se podrá visualizar desde tu ficha del Directorio.</p>
+                                    <div class="member-access-cv-types"><span><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> PDF</span><span><i class="fa-solid fa-link" aria-hidden="true"></i> Enlace</span><span><i class="fa-solid fa-rotate" aria-hidden="true"></i> Actualizable</span></div>
+                                </div>
+                            </article>
+                            <p class="member-access-can">Todo lo que puedes gestionar</p>
                             <div class="member-access-benefits">
-                                <article><span class="member-access-icon"><i class="fa-solid fa-user-pen" aria-hidden="true"></i></span><h2>Actualizar tu perfil</h2><p>Formación, ubicación y datos de contacto.</p></article>
-                                <article><span class="member-access-icon is-gold"><i class="fa-solid fa-briefcase" aria-hidden="true"></i></span><h2>Publicar tus servicios</h2><p>Categorías, descripción, modalidad y zona de atención.</p></article>
-                                <article><span class="member-access-icon"><i class="fa-solid fa-camera" aria-hidden="true"></i></span><h2>Renovar tu foto</h2><p>Sube o actualiza tu imagen de perfil.</p></article>
-                                <article><span class="member-access-icon"><i class="fa-solid fa-id-card" aria-hidden="true"></i></span><h2>Consultar tu credencial</h2><p>Visualízala y descárgala cuando la necesites.</p></article>
+                                <article><span class="member-access-icon"><i class="fa-solid fa-user-pen" aria-hidden="true"></i></span><h2>Mi perfil</h2><p>Formación, experiencia y contacto.</p></article>
+                                <article><span class="member-access-icon is-gold"><i class="fa-solid fa-briefcase" aria-hidden="true"></i></span><h2>Mis servicios</h2><p>Especialidades, modalidad y zona.</p></article>
+                                <article><span class="member-access-icon is-green"><i class="fa-solid fa-camera" aria-hidden="true"></i></span><h2>Mi fotografía</h2><p>Actualiza tu imagen de perfil.</p></article>
+                                <article><span class="member-access-icon is-lilac"><i class="fa-solid fa-id-card" aria-hidden="true"></i></span><h2>Mi credencial</h2><p>Visualízala y descárgala.</p></article>
                             </div>
-                            <p class="member-access-privacy"><i class="fa-solid fa-toggle-on" aria-hidden="true"></i> Tú eliges si tus servicios se muestran en el Directorio.</p>
-                            <button type="button" class="member-access-jump" onclick="document.getElementById('member-access-form').scrollIntoView({behavior:'smooth',block:'start'});document.getElementById('portal-dni').focus({preventScroll:true})">Ir al formulario <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></button>
+                            <p class="member-access-privacy"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Tú decides si publicas tus servicios y tu CV. Puedes ocultar o retirar el documento cuando quieras.</p>
                         </section>
                         <div id="member-access-form" class="member-access-form">
-                            <div class="member-access-form-heading"><span class="member-access-form-icon"><i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i></span><div><h2>Ingresa a tu espacio</h2><p>Usa tu documento y código de integrante.</p></div></div>
-                            <p class="member-access-form-note">Desde aquí actualizas tu perfil, foto y servicios.</p>
+                            <div class="member-access-form-heading"><span class="member-access-form-icon"><i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i></span><div><h2>Ingresa a tu perfil</h2><p>Usa tu documento y código de integrante.</p></div></div>
+                            <p class="member-access-form-note">Gestiona tu perfil, currículum, servicios, foto y credencial con tu acceso habitual.</p>
 
                             <aside class="member-access-register member-access-signup" aria-label="Registro de nuevos integrantes">
                                 <div><strong>¿Aún no te has registrado?</strong><span>Crea tu perfil en el Directorio.</span></div>
@@ -2748,7 +2758,7 @@
                     <div class="w-full flex flex-col items-center">
                         <div class="flex items-center justify-between w-full max-w-2xl mb-6">
                             <button class="btn-volver text-slate-400 hover:text-slate-700 transition-colors w-10 h-10 flex items-center justify-center rounded-full hover:bg-slate-100"><i class="fa-solid fa-arrow-left text-lg"></i></button>
-                            <h2 class="text-xl md:text-2xl font-bold text-slate-800 tracking-tight">Mi perfil, servicios y credencial</h2>
+                            <h2 class="text-xl md:text-2xl font-bold text-slate-800 tracking-tight">Mi perfil, currículum y servicios</h2>
                             <div class="w-10"></div>
                         </div>
                         
@@ -3397,7 +3407,7 @@
             </div>
             <span class="text-[10px] uppercase tracking-wider mt-1 font-medium">Registro</span>
         </button>
-        <button onclick="switchTab('credencial-view')" id="btn-credencial-view" aria-label="Mi perfil: datos, servicios, foto y credencial" class="nav-item text-slate-400 flex flex-col items-center p-2 w-[25%] transition-colors">
+        <button onclick="switchTab('credencial-view')" id="btn-credencial-view" aria-label="Mi perfil: datos, currículum, servicios, foto y credencial" class="nav-item text-slate-400 flex flex-col items-center p-2 w-[25%] transition-colors">
             <div class="icon-container w-10 h-10 flex items-center justify-center rounded-full transition-all duration-300"><i class="fa-solid fa-user text-xl" aria-hidden="true"></i></div>
             <span class="text-[10px] uppercase tracking-wider mt-1 font-medium">Mi perfil</span>
         </button>
