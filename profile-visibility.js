@@ -17,7 +17,8 @@ function mount(root,person,own=false){if(!root||!valid(person?.profile_slug))ret
  const count=document.createElement("span");count.className="font-bold text-sm text-slate-700";count.textContent="Cargando Me gusta…";row.append(count);
  const a=document.createElement("a");a.className="inline-flex items-center gap-2 rounded-xl border border-teal-200 px-3 py-2 text-xs font-bold text-movida-teal min-h-[44px]";a.href=own?"https://www.movidasst.com/mi-movida/#/visibilidad":"https://www.movidasst.com/mi-movida/?reaccion="+encodeURIComponent(slug)+"#/visibilidad";a.target="_blank";a.rel="noopener noreferrer";a.textContent=own?"Ver mis estadísticas":"♡ Me gusta / retirar";row.append(a);
  const p=document.createElement("p");p.className="mt-2 text-[11px] text-slate-500";p.textContent=own?"Consulta visitas, aperturas de CV y acciones de compartir en Mi Movida.":"Accede con tu identidad de integrante para reaccionar. No es una evaluación profesional ni genera XP.";section.append(p);root.append(section);
- rpc("profile_likes_v1",{p_slug:slug}).then(d=>{count.textContent=Number(d?.likes||0).toLocaleString("es")+" Me gusta";}).catch(()=>{count.textContent="Me gusta no disponibles";});
+ const refresh=()=>rpc("profile_likes_v1",{p_slug:slug}).then(d=>{if(section.isConnected)count.textContent=Number(d?.likes||0).toLocaleString("es")+" Me gusta";}).catch(()=>{if(section.isConnected)count.textContent="Me gusta no disponibles";});refresh();
+ a.addEventListener("click",()=>{window.addEventListener("focus",()=>{if(section.isConnected)refresh();},{once:true});});
  if(!own)setTimeout(()=>{if(section.isConnected&&document.visibilityState==="visible"&&section.getClientRects().length)event(slug,"visit");},1200);
 }
 window.MovidaVisibility=Object.freeze({mount,event});
