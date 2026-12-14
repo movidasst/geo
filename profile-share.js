@@ -20,10 +20,10 @@ function mount(root,person){
  const wa=document.createElement("a");wa.className="inline-flex items-center justify-center gap-2 rounded-xl px-3 py-2 min-h-[44px] text-xs font-bold bg-white border border-teal-200 text-movida-teal";wa.target="_blank";wa.rel="noopener noreferrer";const icon=document.createElement("i");icon.className="fa-brands fa-whatsapp";icon.setAttribute("aria-hidden","true");wa.append(icon,document.createTextNode("WhatsApp"));const message=name+" · "+profession+"\nPerfil profesional en La Movida de SST+";wa.href="https://wa.me/?text="+encodeURIComponent(message+"\n"+url);row.append(wa);
  const status=document.createElement("p");status.className="text-xs mt-2";status.setAttribute("role","status");card.append(status);
  const input=document.createElement("input");input.type="url";input.readOnly=true;input.value=url;input.hidden=false;input.className="w-full mt-2 rounded-lg border border-teal-200 p-2 text-xs";input.setAttribute("aria-label","Enlace público del perfil");card.append(input);
- async function copyLink(){try{await navigator.clipboard.writeText(url);status.textContent="Enlace copiado.";}catch{input.hidden=false;input.focus();input.select();status.textContent="Copia el enlace seleccionado.";}}
+ async function copyLink(){try{await navigator.clipboard.writeText(url);status.textContent="Enlace copiado.";window.MovidaVisibility?.event(slug,'share');}catch{input.hidden=false;input.focus();input.select();status.textContent="Copia el enlace seleccionado.";}}
  copy.onclick=copyLink;
- share.onclick=async()=>{try{if(navigator.share){await navigator.share({title:name+" | La Movida de SST+",text:message,url});}else await copyLink();}catch(e){if(e?.name!=="AbortError")await copyLink();}};
- root.append(card);
+ share.onclick=async()=>{try{if(navigator.share){await navigator.share({title:name+" | La Movida de SST+",text:message,url});window.MovidaVisibility?.event(slug,'share');}else await copyLink();}catch(e){if(e?.name!=="AbortError")await copyLink();}};
+ wa.addEventListener('click',()=>window.MovidaVisibility?.event(slug,'share'));root.append(card);window.MovidaVisibility?.mount(root,person,root.id==='own-profile-share');
 }
 window.MovidaProfileShare=Object.freeze({mount});
 })();
