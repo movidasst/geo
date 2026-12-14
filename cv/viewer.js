@@ -59,13 +59,13 @@ async function init(){
   if(data.updated_at){const date=new Date(data.updated_at);if(!Number.isNaN(+date))setText("updated","Actualizado el "+new Intl.DateTimeFormat("es",{dateStyle:"medium"}).format(date));}
   const slug=String(data.profile_slug||"");
   $("profile").href=slug.length<=134&&/^[a-z0-9]+(-[a-z0-9]+)*(--[a-z0-9]+)?$/.test(slug)?"../?p="+encodeURIComponent(slug):"../?cvperfil="+encodeURIComponent(token);$("profile").hidden=false;$("share").disabled=false;setText("feedback","");
-  if(data.source==="link"){$("external").href=url;$("external").hidden=false;$("externalNote").hidden=false;return;}
-  $("reader").hidden=false;$("native").href=url;
+  if(data.source==="link"){$("external").addEventListener("click",()=>window.MovidaVisibility?.event(slug,"cv"),{once:true});$("external").href=url;$("external").hidden=false;$("externalNote").hidden=false;return;}
+  $("reader").hidden=false;$("native").href=url;$("native").addEventListener("click",()=>window.MovidaVisibility?.event(slug,"cv"),{once:true});
   try{
    const result=await getResponse(url);
    const bytes=new Uint8Array(await result.arrayBuffer());
    if(bytes.byteLength>3145728||new TextDecoder().decode(bytes.slice(0,5))!=="%PDF-")throw Error("invalid_pdf");
-   raw=bytes;$("download").hidden=false;$("download").disabled=false;
+   raw=bytes;window.MovidaVisibility?.event(slug,"cv");$("download").hidden=false;$("download").disabled=false;
   }catch(e){if(e.status===404){fail("El titular retiró o actualizó este currículum.");return;}showRenderFailure();return;}
   try{
    const pdfjs=await import(lib+"legacy/build/pdf.min.mjs");
