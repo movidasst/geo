@@ -6,7 +6,9 @@
   const target = String(params.get('perfil') || '').trim();
   const cvToken = String(params.get('cvperfil') || '').trim();
   const validCv = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(cvToken);
-  if (!validCv && (!target || target.length > 180)) return;
+  const profileId=String(params.get('profesional')||'').trim();
+  const validProfile=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(profileId);
+  if (!validProfile && !validCv && (!target || target.length > 180)) return;
 
   const requestedPhoto = String(params.get('foto') || '').trim();
   if (requestedPhoto && !/^[A-Za-z0-9_-]{10,160}$/.test(requestedPhoto)) return;
@@ -36,6 +38,12 @@
         typeof map.setView !== 'function' || !document.getElementById('profile-sheet')) return false;
     finished = true;
 
+    if(validProfile){
+      const selected=globalData.find(person=>String(person.profile_share_id||'').toLowerCase()===profileId.toLowerCase());
+      if(selected){try{if(typeof switchTab==='function')switchTab('map-view');abrirPerfil(encodeURIComponent(JSON.stringify(selected)));}catch(error){console.warn('No se pudo abrir la ficha compartida',error);}}
+      else if(typeof mostrarNotificacion==='function')mostrarNotificacion('Este perfil ya no está disponible en el Directorio.','fa-info-circle');
+      return true;
+    }
     if (validCv) {
       const people = globalData.filter(person => String(person.curriculum?.token || '').toLowerCase() === cvToken.toLowerCase());
       if (people.length === 1) {
