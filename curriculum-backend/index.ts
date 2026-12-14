@@ -52,7 +52,7 @@ async function cleanup(id:unknown) {
 }
 Deno.serve(async(req:Request)=>{
  const origin=req.headers.get("origin")||"",headers:Record<string,string>={...baseHeaders,Vary:"Origin"};
- if(origins.has(origin)){headers["Access-Control-Allow-Origin"]=origin;headers["Access-Control-Allow-Methods"]="POST, OPTIONS";headers["Access-Control-Allow-Headers"]="content-type";}
+ if(origins.has(origin)){headers["Access-Control-Allow-Origin"]=origin;headers["Access-Control-Allow-Methods"]="GET, POST, OPTIONS";headers["Access-Control-Allow-Headers"]="content-type";}
  const reply=(data:unknown,status=200)=>Response.json(data,{status,headers});
  if(req.method==="GET"){
   const token=new URL(req.url).searchParams.get("cv")||"";
@@ -61,6 +61,11 @@ Deno.serve(async(req:Request)=>{
    const item=await rpc("directory_cv_open_v1",{p_token:token});
    if(item?.limited)return reply({error:"Límite temporal de consultas. Inténtalo de nuevo en un minuto."},429);
    if(!item)return reply({error:"Documento no disponible."},404);
+   if(new URL(req.url).searchParams.get("meta")==="1"){
+    const data=await rpc("directory_cv_metadata_v1",{p_token:token});
+    if(!data)return reply({error:"Documento no disponible."},404);
+    return reply(data);
+   }
    if(item.source==="link"){
     const url=safeUrl(item.external_url);if(!url)return reply({error:"Enlace no disponible."},404);
     return new Response(null,{status:303,headers:{...baseHeaders,Location:url}});
