@@ -6675,15 +6675,16 @@
 
                 const cedulaVerificacion = (data.public_id || data.documento || data.cedula || '').toString().trim();
 
-                const qrUrl = cedulaVerificacion
-                    ? construirUrlVerificacion(
-                        cedulaVerificacion,
-                        data.pais_iso2 || 'VE'
-                    )
-                    : DOMINIO_OFICIAL;
+                const slug = String(data.profile_slug || '').trim();
+                const validSlug = slug.length <= 134 && /^[a-z0-9]+(-[a-z0-9]+)*(--[a-z0-9]+)?$/.test(slug);
+                const qrUrl = validSlug
+                    ? 'https://directorio.movidasst.com/?p=' + encodeURIComponent(slug)
+                    : cedulaVerificacion
+                        ? construirUrlVerificacion(cedulaVerificacion, data.pais_iso2 || 'VE')
+                        : DOMINIO_OFICIAL;
 
                 portal.qr.innerHTML =
-                    `<img src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(qrUrl)}&color=00205b&bgcolor=ffffff&margin=6" alt="QR de verificación por cédula" style="display:block;width:100%;height:100%;object-fit:contain;" crossorigin="anonymous">`;
+                    `<img src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(qrUrl)}&color=00205b&bgcolor=ffffff&margin=6" alt="QR de acceso al perfil profesional" style="display:block;width:100%;height:100%;object-fit:contain;" crossorigin="anonymous">`;
 
                 const placeholder = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDAiIGhlaWdodD0iMzEwIiB2aWV3Qm94PSIwIDAgMjQwIDMxMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYiIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNlZWY1ZjciLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNkYmU4ZWQiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjI0MCIgaGVpZ2h0PSIzMTAiIHJ4PSIxOCIgZmlsbD0idXJsKCNiKSIvPgo8Y2lyY2xlIGN4PSIxMjAiIGN5PSIxMDUiIHI9IjQ0IiBmaWxsPSIjOWJiMWJkIi8+CjxwYXRoIGQ9Ik00NSAyODBjOC02NSA0Mi05OSA3NS05OXM2NyAzNCA3NSA5OSIgZmlsbD0iIzliYjFiZCIvPgo8Y2lyY2xlIGN4PSIxMjAiIGN5PSIxMDUiIHI9IjU1IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNiIgb3BhY2l0eT0iLjciLz4KPHRleHQgeD0iMTIwIiB5PSIyOTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjNjA3ODg3IiBsZXR0ZXItc3BhY2luZz0iMiI+Rk9UTzwvdGV4dD4KPC9zdmc+";
                 const fotoOriginal = (data.foto_url || '').toString().trim();
@@ -7596,6 +7597,18 @@
                             if (data) {
                                 currentValidatorData =
                                     data;
+
+                                // Un QR antiguo abre el mismo perfil permanente, tras consultar el registro.
+                                // El verificador manual y la credencial incrustada conservan su flujo original.
+                                const qrSlug = String(data.profile_slug || '').trim();
+                                const qrParams = new URL(window.location.href).searchParams;
+                                const legacyQr = automatico && esPublicId &&
+                                    qrParams.has('id') && qrParams.get('validar') !== '1' &&
+                                    !qrParams.has('embed') && window.__geoMiMovidaEmbedAllowed !== true;
+                                if (legacyQr && qrSlug.length <= 134 && /^[a-z0-9]+(-[a-z0-9]+)*(--[a-z0-9]+)?$/.test(qrSlug)) {
+                                    window.location.replace('https://directorio.movidasst.com/?p=' + encodeURIComponent(qrSlug));
+                                    return true;
+                                }
 
                                 renderValidator(data);
                                 changeView(
