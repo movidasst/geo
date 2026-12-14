@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#007B85">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; img-src 'self' https://www.movidasst.com https://lh3.googleusercontent.com https://drive.google.com data: blob:; connect-src https://lfdmbkzghnwvsapxypvt.supabase.co https://cdn.jsdelivr.net; worker-src blob: https://cdn.jsdelivr.net; font-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Currículum profesional | La Movida de SST+</title>
+<meta name="description" content="Visor de currículums profesionales del Directorio de La Movida de SST+.">
+<meta property="og:title" content="Currículum profesional | La Movida de SST+">
+<meta property="og:description" content="Consulta el currículum de un integrante del Directorio de Profesionales y Servicios de SST.">
+<meta property="og:image" content="https://directorio.movidasst.com/og-directorio-servicios-20261126.jpg">
+<link rel="stylesheet" href="./viewer.css?v=20261214">
+<script type="module" src="./viewer.js?v=20261214"></script>
+</head>
+<body>
+<header class="top">
+ <div class="top-inner"><a class="brand" href="https://www.movidasst.com/" aria-label="La Movida de SST+"><img src="https://www.movidasst.com/logo-horizontal-movida-sst-plus.webp" alt="La Movida de SST+" width="160" height="46"></a><a class="back" href="../">← Directorio</a></div>
+</header>
+<main class="layout">
+ <section class="intro" aria-labelledby="name">
+  <div class="eyebrow">DIRECTORIO DE PROFESIONALES Y SERVICIOS DE SST</div>
+  <div class="identity"><div class="avatar" id="avatar" aria-hidden="true">CV</div><div class="identity-text"><span class="tag">Currículum profesional</span><h1 id="name">Currículum vitae</h1><p id="profession"></p><p id="updated" class="updated"></p></div></div>
+  <div class="actions">
+   <a id="profile" class="button secondary" href="../" hidden>Ver perfil</a>
+   <button id="share" class="button secondary" type="button" disabled>Compartir enlace</button>
+   <button id="download" class="button primary" type="button" disabled hidden>Descargar PDF</button>
+   <a id="external" class="button primary" target="_blank" rel="noopener noreferrer" hidden>Abrir documento externo ↗</a>
+  </div>
+  <p id="feedback" role="status" aria-live="polite"></p>
+ </section>
+ <section class="reader" id="reader" aria-label="Visor del currículum" hidden>
+  <div class="reader-head"><strong>Documento</strong><button class="textbutton" id="full" type="button" hidden>Pantalla completa</button></div>
+  <div class="toolbar" id="toolbar" hidden>
+   <div class="tools" role="group" aria-label="Navegación de páginas"><button id="prev" type="button" aria-label="Página anterior">‹</button><span id="page" aria-live="polite">1 / 1</span><button id="next" type="button" aria-label="Página siguiente">›</button></div>
+   <div class="tools" role="group" aria-label="Ampliación"><button id="minus" type="button" aria-label="Reducir">−</button><button id="fit" type="button">Ajustar</button><button id="plus" type="button" aria-label="Ampliar">+</button></div>
+  </div>
+  <p id="renderStatus" class="status" role="status" aria-live="polite">Cargando documento…</p>
+  <div id="stage" class="stage" tabindex="0" aria-label="Página del currículum"><canvas id="canvas" hidden aria-label="Página del documento PDF"></canvas></div>
+  <div class="fallback" id="fallback" hidden><p>No se pudo mostrar la vista integrada. Puedes abrir el documento original o descargarlo.</p><a id="native" class="button secondary" target="_blank" rel="noopener noreferrer">Abrir PDF original ↗</a></div>
+ </section>
+ <section class="notice" id="externalNote" hidden><h2>Currículum alojado externamente</h2><p>El profesional comparte un enlace administrado por su proveedor de almacenamiento. Usa el botón «Abrir documento externo» para consultarlo.</p></section>
+ <section class="notice" id="unavailable" hidden><h2>Currículum no disponible</h2><p id="errorMessage">Este documento puede haber sido retirado o actualizado por su titular.</p><a class="button primary" href="../">Ir al Directorio</a><button class="button secondary" id="retry" type="button">Reintentar</button></section>
+ <p class="privacy">El currículum es publicado por su titular. Su contenido es responsabilidad del profesional. Respeta la privacidad y el uso autorizado de la información.</p>
+</main>
+<footer><a href="https://www.movidasst.com/">www.movidasst.com</a><span>De la Reacción a la Prevención</span></footer>
+</body>
+</html>
