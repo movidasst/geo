@@ -2762,6 +2762,7 @@
                             <div class="w-10"></div>
                         </div>
                         
+                        <div id="own-profile-share" class="w-full max-w-2xl"></div>
                         <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-3 md:hidden animate-pulse">⟵ Desliza para verla completa ⟶</p>
                         
                         <!-- Contenedor blindado: Evita el corte izquierdo en móviles anclando la tarjeta a la izquierda -->
@@ -4834,6 +4835,7 @@
                             <div class="mt-1.5">${chipActividadHTML(item)}</div>
                         </div>
                     </div>
+                    <div id="public-profile-share"></div>
                     <div class="space-y-2 mb-4">
                         <p class="text-xs text-slate-600 font-medium flex items-center"><i class="fa-solid fa-location-dot text-slate-400 w-5 text-center mr-2 text-sm"></i> ${escapeHTML(ubicacionIntegrante(item, true))}</p>
                         <p class="text-xs text-slate-600 font-medium flex items-center"><i class="fa-solid fa-briefcase text-slate-400 w-5 text-center mr-2 text-sm"></i> ${item._laboral_clean === 'Buscando' ? 'Buscando Oportunidades' : escapeHTML(item._laboral_clean || '')}</p>
@@ -4925,6 +4927,7 @@
                 </div>`;
             
             document.getElementById('profile-sheet-content').innerHTML = html;
+            window.MovidaProfileShare?.mount(document.getElementById('public-profile-share'),item);
 
             const usernameButton = document.getElementById('profile-whatsapp-username');
             if (usernameButton) {
@@ -6456,6 +6459,7 @@
                     currentMemberDNI = data.documento || data.cedula;
                     currentMemberCode = code;
                     currentMemberData = data;
+                    window.MovidaProfileShare?.mount(document.getElementById('own-profile-share'),data);
 
                     renderCredential(data);
                     changeView(views.portalResult);
