@@ -8,7 +8,9 @@
   const validCv = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(cvToken);
   const profileId=String(params.get('profesional')||'').trim();
   const validProfile=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(profileId);
-  if (!validProfile && !validCv && (!target || target.length > 180)) return;
+  const slug=String(params.get('p')||'').trim().toLowerCase();
+  const validSlug=slug.length<=134&&/^[a-z0-9]+(-[a-z0-9]+)*(--[a-z0-9]+)?$/.test(slug);
+  if (!validSlug && !validProfile && !validCv && (!target || target.length > 180)) return;
 
   const requestedPhoto = String(params.get('foto') || '').trim();
   if (requestedPhoto && !/^[A-Za-z0-9_-]{10,160}$/.test(requestedPhoto)) return;
@@ -38,6 +40,14 @@
         typeof map.setView !== 'function' || !document.getElementById('profile-sheet')) return false;
     finished = true;
 
+    if(validSlug){
+      const selected=globalData.find(person=>person.profile_slug===slug);
+      if(selected){
+        try{if(typeof switchTab==='function')switchTab('map-view');abrirPerfil(encodeURIComponent(JSON.stringify(selected)));document.title=String(selected._nombre_completo||'Perfil profesional')+' | La Movida de SST+';}
+        catch(error){console.warn('No se pudo abrir la ficha compartida',error);}
+      }else if(typeof mostrarNotificacion==='function')mostrarNotificacion('Este perfil no está disponible en el Directorio.','fa-info-circle');
+      return true;
+    }
     if(validProfile){
       const selected=globalData.find(person=>String(person.profile_share_id||'').toLowerCase()===profileId.toLowerCase());
       if(selected){try{if(typeof switchTab==='function')switchTab('map-view');abrirPerfil(encodeURIComponent(JSON.stringify(selected)));}catch(error){console.warn('No se pudo abrir la ficha compartida',error);}}
