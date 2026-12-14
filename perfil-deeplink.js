@@ -4,7 +4,9 @@
   'use strict';
   const params = new URLSearchParams(window.location.search);
   const target = String(params.get('perfil') || '').trim();
-  if (!target || target.length > 180) return;
+  const cvToken = String(params.get('cvperfil') || '').trim();
+  const validCv = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(cvToken);
+  if (!validCv && (!target || target.length > 180)) return;
 
   const requestedPhoto = String(params.get('foto') || '').trim();
   if (requestedPhoto && !/^[A-Za-z0-9_-]{10,160}$/.test(requestedPhoto)) return;
@@ -34,6 +36,18 @@
         typeof map.setView !== 'function' || !document.getElementById('profile-sheet')) return false;
     finished = true;
 
+    if (validCv) {
+      const people = globalData.filter(person => String(person.curriculum?.token || '').toLowerCase() === cvToken.toLowerCase());
+      if (people.length === 1) {
+        try {
+          if (typeof switchTab === 'function') switchTab('map-view');
+          abrirPerfil(encodeURIComponent(JSON.stringify(people[0])));
+        } catch (error) { console.warn('No se pudo abrir el perfil enlazado:', error); }
+      } else if (typeof mostrarNotificacion === 'function') {
+        mostrarNotificacion('El currículum ya no está publicado. Busca al profesional en el Directorio.', 'fa-info-circle');
+      }
+      return true;
+    }
     const matches = globalData.filter(person => normal(person._nombre_completo) === normal(target));
     const matched = requestedPhoto
       ? matches.filter(person => driveId(person.foto_url || person.foto) === requestedPhoto)
