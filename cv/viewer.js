@@ -2,7 +2,7 @@ const $=id=>document.getElementById(id);
 const token=new URLSearchParams(location.search).get("id")||"";
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const endpoint="https://lfdmbkzghnwvsapxypvt.supabase.co/functions/v1/drive-curriculum-api";
-const lib="https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/";
+const lib="https://cdn.jsdelivr.net/npm/pdfjs-dist@5.4.624/";
 const url=endpoint+"?cv="+encodeURIComponent(token);
 const shareUrl=location.origin+location.pathname+"?id="+encodeURIComponent(token);
 let pdf=null,raw=null,pageNo=1,zoom=1,task=null,renderId=0,personName="curriculum",resizeTimer;
@@ -10,7 +10,7 @@ function setText(id,value){$(id).textContent=value||"";}
 function fail(message){$("unavailable").hidden=false;$("reader").hidden=true;$("profile").hidden=true;$("share").disabled=true;$("download").hidden=true;$("external").hidden=true;$("externalNote").hidden=true;setText("errorMessage",message);}
 function safePhoto(raw){try{const u=new URL(raw);if(u.protocol!=="https:"||u.username||u.password||u.port)return null;if(u.hostname==="lh3.googleusercontent.com"&&/^\/d\/[A-Za-z0-9_-]+\/?$/.test(u.pathname))return u.href;if(u.hostname==="drive.google.com"){const id=u.pathname.match(/\/file\/d\/([A-Za-z0-9_-]+)/)?.[1]||u.searchParams.get("id");if(id&&/^[A-Za-z0-9_-]{10,200}$/.test(id))return "https://lh3.googleusercontent.com/d/"+id;}return null;}catch{return null;}}
 async function getResponse(address){const r=await fetch(address,{cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer",redirect:"error",signal:AbortSignal.timeout(25000)});if(!r.ok){const e=new Error("http");e.status=r.status;throw e;}return r;}
-function showRenderFailure(){setText("renderStatus","");$("toolbar").hidden=true;$("fallback").hidden=false;$("native").href=url;}
+function showRenderFailure(){setText("renderStatus","");$("toolbar").hidden=true;$("fallback").hidden=false;$("native").href=url;$("canvas").hidden=true;}
 function controls(){const total=pdf?.numPages||1;setText("page",pageNo+" / "+total);$("prev").disabled=pageNo<=1;$("next").disabled=pageNo>=total;$("minus").disabled=zoom<=.8;$("plus").disabled=zoom>=2.8;}
 async function render(){
  if(!pdf)return;
@@ -67,11 +67,11 @@ async function init(){
    raw=bytes;$("download").hidden=false;$("download").disabled=false;
   }catch(e){if(e.status===404){fail("El titular retiró o actualizó este currículum.");return;}showRenderFailure();return;}
   try{
-   const pdfjs=await import(lib+"legacy/build/pdf.mjs");
-   pdfjs.GlobalWorkerOptions.workerSrc=lib+"legacy/build/pdf.worker.mjs";
+   const pdfjs=await import(lib+"legacy/build/pdf.min.mjs");
+   pdfjs.GlobalWorkerOptions.workerSrc=lib+"legacy/build/pdf.worker.min.mjs";
    pdf=await pdfjs.getDocument({data:raw.slice(),isEvalSupported:false,useWasm:false,disableFontFace:true,enableXfa:false,stopAtErrors:false,cMapUrl:lib+"cmaps/",cMapPacked:true,standardFontDataUrl:lib+"standard_fonts/"}).promise;
    $("toolbar").hidden=false;$("full").hidden=!document.fullscreenEnabled;await render();
-  }catch{showRenderFailure();}
+  }catch(e){console.warn("Visor PDF: no se pudo inicializar el lector",e?.name||"Error");showRenderFailure();}
  }catch(e){fail(e.status===404?"El titular retiró o actualizó este currículum.":e.status===429?"Se alcanzó el límite temporal de consultas. Inténtalo en un minuto.":"No pudimos consultar el documento. Comprueba tu conexión y vuelve a intentarlo.");setText("feedback","");}
 }
 void init();
