@@ -63,7 +63,7 @@
   }
   function profileHTML(item){
     const c=item?.curriculum;if(!c||!uuid.test(String(c.token||"")))return "";
-    const url=endpoint+"?cv="+encodeURIComponent(c.token);
+    const url="https://directorio.movidasst.com/cv/?id="+encodeURIComponent(c.token);
     const label=c.source==="pdf"?"PDF":"Enlace externo";
     let date="";try{date=new Intl.DateTimeFormat("es",{month:"long",year:"numeric"}).format(new Date(c.updated_at));}catch{}
     return '<section class="sst-services-panel"><span class="sst-services-eyebrow">TRAYECTORIA PROFESIONAL</span><h3>Currículum profesional</h3><p class="sst-services-muted">'+esc(label)+(date?' · Actualizado en '+esc(date):'')+'</p><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer" class="sst-services-save inline-flex items-center gap-2"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Visualizar currículum</a></section>';
