@@ -75,7 +75,7 @@ Deno.serve(async(req:Request)=>{
    const bytes=validPdf(result.pdf);
    const again=await rpc("directory_cv_view_v1",{p_token:token});
    if(!again||again.drive_id!==item.drive_id)return reply({error:"Documento no disponible."},404);
-   return new Response(bytes,{headers:{...baseHeaders,"Content-Type":"application/pdf","Content-Disposition":'inline; filename="curriculum.pdf"',"Content-Security-Policy":"sandbox; default-src 'none'; frame-ancestors 'none'"}});
+   return new Response(bytes,{headers:{...headers,"Content-Type":"application/pdf","Content-Disposition":'inline; filename="curriculum.pdf"',"Content-Security-Policy":"sandbox; default-src 'none'; frame-ancestors 'none'"}});
   }catch{return reply({error:"Documento temporalmente no disponible."},503);}
  }
  // One-time setup, authorized by an expiring database-generated challenge.
