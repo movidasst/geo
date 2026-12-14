@@ -66,6 +66,7 @@
     <link href="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@25.12.2/build/css/intlTelInput.css">
     
+    <script src="/academic-profile.js?v=20261214-a1"></script>
     <!-- Librerías de Credencial: html2canvas & Cropper.js -->
     <script src="/vendor/qrcode-arase.js?v=20261214"></script>
     <script src="/credential-qr.js?v=20261214"></script>
@@ -2765,84 +2766,41 @@
                         </div>
                         
                         <div id="own-profile-share" class="w-full max-w-2xl"></div>
-                        <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-3 md:hidden animate-pulse">⟵ Desliza para verla completa ⟶</p>
+                        <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-3 md:hidden animate-pulse">Vista ajustada a tu pantalla</p>
                         
-                        <!-- Contenedor blindado: Evita el corte izquierdo en móviles anclando la tarjeta a la izquierda -->
-                        <div style="width: 100%; overflow-x: auto; padding-bottom: 1rem; display: block; -webkit-overflow-scrolling: touch;">
-                            <div id="credential" style="width: 600px; height: 380px; min-width: 600px; min-height: 380px; margin: 0 auto; position: relative; overflow: hidden; box-sizing: border-box; border-radius: 18px; background: #fbfdff; border: 1px solid #b9cbd5; font-family: 'Outfit', Arial, sans-serif; color: #17324d;">
-                                <div style="position:absolute;inset:0;background:linear-gradient(135deg,#ffffff 0%,#f7fbfc 52%,#eef6f7 100%);z-index:1;"></div>
-                                <div style="position:absolute;left:315px;top:94px;width:360px;height:360px;border-radius:50%;border:44px solid rgba(0,124,131,.035);z-index:2;"></div>
-                                <div style="position:absolute;left:345px;top:132px;font-size:132px;font-weight:900;line-height:1;color:rgba(0,32,91,.025);letter-spacing:-10px;z-index:2;">SST</div>
-
-                                <div style="position:absolute;top:0;left:0;width:100%;height:6px;display:flex;z-index:60;">
-                                    <div style="width:25%;height:6px;background:#007b85;"></div>
-                                    <div style="width:25%;height:6px;background:#00205b;"></div>
-                                    <div style="width:25%;height:6px;background:#70ad47;"></div>
-                                    <div style="width:25%;height:6px;background:#ffb600;"></div>
-                                </div>
-
-                                <div style="position:absolute;top:6px;left:0;width:100%;height:106px;background:linear-gradient(125deg,#001f4d 0%,#003b62 55%,#007b83 100%);z-index:10;"></div>
-                                <div style="position:absolute;top:6px;right:-42px;width:220px;height:150px;border-radius:50%;border:1px solid rgba(255,255,255,.14);z-index:11;"></div>
-                                <div style="position:absolute;top:28px;right:-8px;width:145px;height:95px;border-radius:50%;border:1px solid rgba(255,255,255,.1);z-index:11;"></div>
-                                <div style="position:absolute;top:29px;left:30px;font-size:24px;font-weight:900;color:#fff;letter-spacing:-.55px;line-height:1;z-index:20;">La Movida de SST Plus</div>
-                                <div style="position:absolute;top:60px;left:30px;font-size:10px;font-weight:800;color:#8ce6e0;letter-spacing:1.45px;line-height:1;z-index:20;">RED INTERNACIONAL DE PROFESIONALES SST</div>
-                                <div style="position:absolute;top:79px;left:30px;font-size:9px;font-weight:800;color:#fff;letter-spacing:1.2px;line-height:1;z-index:20;">CREDENCIAL DE INTEGRANTE</div>
-                                <div style="position:absolute;top:94px;left:30px;font-size:7px;font-weight:800;color:#ffd447;letter-spacing:1.25px;line-height:1;z-index:20;">DE LA REACCIÓN A LA PREVENCIÓN</div>
-
-                                <div style="position:absolute;top:13px;right:20px;width:92px;height:92px;padding:4px;box-sizing:border-box;border-radius:50%;background:#fff;border:2px solid rgba(0,123,133,.72);box-shadow:0 6px 15px rgba(0,19,48,.25);z-index:35;">
-                                    <img src="/logo-oficial-movida-sst-plus.png" style="display:block;width:100%;height:100%;object-fit:contain;border-radius:50%;" alt="Logo oficial La Movida de SST Plus">
-                                </div>
-
-                                <div style="position:absolute;top:130px;left:28px;width:128px;height:162px;padding:4px;box-sizing:border-box;border-radius:15px;background:#fff;border:1px solid #a9c4cd;box-shadow:0 6px 14px rgba(0,42,72,.12);z-index:22;">
-                                    <img id="cred-photo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDAiIGhlaWdodD0iMzEwIiB2aWV3Qm94PSIwIDAgMjQwIDMxMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYiIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNlZWY1ZjciLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNkYmU4ZWQiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjI0MCIgaGVpZ2h0PSIzMTAiIHJ4PSIxOCIgZmlsbD0idXJsKCNiKSIvPgo8Y2lyY2xlIGN4PSIxMjAiIGN5PSIxMDUiIHI9IjQ0IiBmaWxsPSIjOWJiMWJkIi8+CjxwYXRoIGQ9Ik00NSAyODBjOC02NSA0Mi05OSA3NS05OXM2NyAzNCA3NSA5OSIgZmlsbD0iIzliYjFiZCIvPgo8Y2lyY2xlIGN4PSIxMjAiIGN5PSIxMDUiIHI9IjU1IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNiIgb3BhY2l0eT0iLjciLz4KPHRleHQgeD0iMTIwIiB5PSIyOTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjNjA3ODg3IiBsZXR0ZXItc3BhY2luZz0iMiI+Rk9UTzwvdGV4dD4KPC9zdmc+" style="display:block;width:100%;height:100%;object-fit:cover;border-radius:10px;background:#edf4f6;" crossorigin="anonymous" alt="Fotografía del integrante">
-                                </div>
-                                <div style="position:absolute;top:130px;left:28px;width:128px;height:5px;border-radius:15px 15px 0 0;background:linear-gradient(90deg,#007b85 0 25%,#00205b 25% 50%,#70ad47 50% 75%,#ffb600 75% 100%);z-index:24;"></div>
-
-                                <div style="position:absolute;top:299px;left:28px;width:128px;height:42px;border-radius:13px;background:#eaf8f3;border:1px solid #8bc8ae;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;box-sizing:border-box;z-index:22;">
-                                    <span style="display:flex;align-items:center;gap:5px;font-size:8px;font-weight:900;color:#12643a;letter-spacing:.65px;"><span style="width:6px;height:6px;border-radius:50%;background:#17864b;"></span>INTEGRANTE ACTIVO</span>
-                                    <span id="cred-rank" style="display:block;width:116px;white-space:nowrap;overflow:hidden;text-align:center;font-size:7px;font-weight:900;color:#00205b;letter-spacing:.15px;line-height:1.1;">🥉 PARTICIPANTE · 0 XP</span>
-                                </div>
-
-                                <div style="position:absolute;top:128px;left:180px;font-size:8px;font-weight:900;color:#74899a;letter-spacing:1.5px;z-index:20;">PERFIL DEL INTEGRANTE</div>
-                                <div id="cred-name" style="position:absolute;top:143px;left:180px;width:256px;height:29px;white-space:nowrap;overflow:hidden;text-overflow:clip;font-size:26px;font-weight:900;color:#00205b;text-transform:uppercase;line-height:1;letter-spacing:-.6px;z-index:20;">NOMBRES</div>
-                                <div id="cred-lastname" style="position:absolute;top:173px;left:180px;width:256px;height:29px;white-space:nowrap;overflow:hidden;text-overflow:clip;font-size:26px;font-weight:900;color:#00205b;text-transform:uppercase;line-height:1;letter-spacing:-.6px;z-index:20;">APELLIDOS</div>
-
-                                <div style="position:absolute;top:211px;left:180px;width:256px;height:1px;background:linear-gradient(90deg,#007b83,#b8dadd);z-index:20;"></div>
-                                <div style="position:absolute;top:220px;left:180px;font-size:8px;font-weight:900;color:#74899a;letter-spacing:1.4px;z-index:20;">PROFESIÓN / ESPECIALIDAD</div>
-                                <div id="cred-carrera" style="position:absolute;top:234px;left:180px;width:256px;height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;font-weight:900;color:#00757d;text-transform:uppercase;line-height:1.2;letter-spacing:.35px;z-index:20;">ESPECIALIDAD</div>
-
-                                <div style="position:absolute;top:268px;left:180px;width:118px;height:52px;padding:7px 10px;box-sizing:border-box;border-radius:10px;background:#f2f7fa;border:1px solid #d8e5ea;z-index:20;">
-                                    <div style="font-size:7px;font-weight:900;color:#718596;letter-spacing:.75px;">DOCUMENTO DE IDENTIDAD</div>
-                                    <div id="cred-dni" style="margin-top:4px;font-family:'JetBrains Mono','Courier New',monospace;font-size:16px;font-weight:900;color:#17324d;line-height:1;">12345678</div>
-                                </div>
-                                <div style="position:absolute;top:268px;left:306px;width:130px;height:52px;padding:7px 10px;box-sizing:border-box;border-radius:10px;background:#f2f7fa;border:1px solid #d8e5ea;z-index:20;">
-                                    <div style="font-size:7px;font-weight:900;color:#718596;letter-spacing:1px;">NIVEL ACADÉMICO</div>
-                                    <div id="cred-grado" style="margin-top:4px;width:108px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;font-weight:900;color:#17324d;line-height:1.1;">Universitario</div>
-                                </div>
-                                <div style="position:absolute;top:327px;left:180px;font-size:7px;font-weight:900;color:#718596;letter-spacing:1.2px;z-index:20;">UBICACIÓN</div>
-                                <div style="position:absolute;top:341px;left:180px;width:8px;height:8px;border-radius:50%;background:#007b83;z-index:20;"></div>
-                                <div id="cred-estado" style="position:absolute;top:337px;left:194px;width:242px;height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px;font-weight:900;color:#17324d;line-height:1.2;z-index:20;">Miranda, Venezuela</div>
-
-                                <div style="position:absolute;top:130px;left:452px;width:120px;height:204px;border-radius:15px;background:#fff;border:1px solid #b8cdd5;box-shadow:0 5px 13px rgba(0,42,72,.08);z-index:22;"></div>
-                                <div style="position:absolute;top:130px;left:452px;width:120px;height:32px;border-radius:15px 15px 0 0;background:linear-gradient(135deg,#00205b,#007b83);z-index:23;"></div>
-                                <div style="position:absolute;top:140px;left:452px;width:120px;text-align:center;font-size:8px;font-weight:900;color:#fff;letter-spacing:.65px;z-index:24;">VERIFICAR MEMBRESÍA</div>
-                                <div id="cred-code" style="position:absolute;top:168px;left:452px;width:120px;text-align:center;font-size:9px;font-weight:900;color:#00757d;letter-spacing:.55px;z-index:24;">QR DE MEMBRESÍA</div>
-                                <div style="position:absolute;top:187px;left:462px;width:100px;height:100px;padding:4px;box-sizing:border-box;border-radius:10px;background:#fff;border:1px solid #d9e6ea;z-index:24;">
-                                    <div id="cred-qr" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;"></div>
-                                </div>
-                                <div style="position:absolute;top:295px;left:458px;width:108px;text-align:center;font-size:7px;font-weight:900;color:#718596;letter-spacing:.8px;line-height:1.35;z-index:24;">ESCANEA PARA<br>VERIFICAR CREDENCIAL</div>
-                                <div style="position:absolute;top:319px;left:476px;width:72px;height:2px;background:linear-gradient(90deg,#007b85 0 25%,#00205b 25% 50%,#70ad47 50% 75%,#ffb600 75% 100%);z-index:24;"></div>
-
-                                <div style="position:absolute;bottom:0;left:0;width:100%;height:28px;background:#00205b;z-index:40;"></div>
-                                <div style="position:absolute;bottom:10px;left:28px;font-size:6.5px;font-weight:800;color:#9edbdc;letter-spacing:.65px;z-index:41;">COMUNIDAD DE APRENDIZAJE COLABORATIVO</div>
-                                <div style="position:absolute;bottom:10px;right:28px;font-family:'JetBrains Mono','Courier New',monospace;font-size:8px;font-weight:900;color:#fff;letter-spacing:1.6px;z-index:41;">WWW.MOVIDASST.COM</div>
-                                <div style="position:absolute;bottom:0;left:0;width:100%;height:4px;display:flex;z-index:42;">
-                                    <div style="width:25%;height:4px;background:#007b85;"></div>
-                                    <div style="width:25%;height:4px;background:#00205b;"></div>
-                                    <div style="width:25%;height:4px;background:#70ad47;"></div>
-                                    <div style="width:25%;height:4px;background:#ffb600;"></div>
-                                </div>
-                            </div>
+                        <div id="credential-fit" style="width:100%;max-width:600px;position:relative;overflow:hidden;">
+                            <div id="credential" style="width:600px;height:380px;min-width:600px;min-height:380px;position:relative;overflow:hidden;box-sizing:border-box;border-radius:16px;background:#fbfdfd;border:1px solid #bdd4d1;font-family:Outfit,Arial,sans-serif;color:#173a40;transform-origin:top left;">
+  <div style="position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,#007b85 0 25%,#00205b 25% 50%,#70ad47 50% 75%,#ffb600 75%);"></div>
+  <div style="position:absolute;top:5px;left:0;right:0;height:84px;background:#e7f5f1;border-bottom:1px solid #bbdcd4;"></div>
+  <img src="https://www.movidasst.com/logo-horizontal-movida-sst-plus.webp" alt="La Movida de SST+" crossorigin="anonymous" style="position:absolute;top:19px;left:24px;width:200px;height:57px;object-fit:contain;">
+  <div style="position:absolute;left:246px;top:24px;right:20px;font-size:19px;font-weight:900;color:#007b85;line-height:1.1;">CREDENCIAL DE INTEGRANTE</div>
+  <div style="position:absolute;left:246px;top:52px;right:20px;font-size:10px;font-weight:700;color:#426669;">Red internacional de profesionales SST</div>
+  <div style="position:absolute;left:24px;top:106px;width:124px;height:157px;border:1px solid #b6d1cb;border-radius:12px;padding:4px;background:#fff;box-sizing:border-box;">
+    <img id="cred-photo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDAiIGhlaWdodD0iMzEwIiB2aWV3Qm94PSIwIDAgMjQwIDMxMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYiIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNlZWY1ZjciLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNkYmU4ZWQiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjI0MCIgaGVpZ2h0PSIzMTAiIHJ4PSIxOCIgZmlsbD0idXJsKCNiKSIvPgo8Y2lyY2xlIGN4PSIxMjAiIGN5PSIxMDUiIHI9IjQ0IiBmaWxsPSIjOWJiMWJkIi8+CjxwYXRoIGQ9Ik00NSAyODBjOC02NSA0Mi05OSA3NS05OXM2NyAzNCA3NSA5OSIgZmlsbD0iIzliYjFiZCIvPgo8Y2lyY2xlIGN4PSIxMjAiIGN5PSIxMDUiIHI9IjU1IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNiIgb3BhY2l0eT0iLjciLz4KPHRleHQgeD0iMTIwIiB5PSIyOTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjNjA3ODg3IiBsZXR0ZXItc3BhY2luZz0iMiI+Rk9UTzwvdGV4dD4KPC9zdmc+" alt="Fotografía del integrante" crossorigin="anonymous" style="width:100%;height:100%;display:block;object-fit:cover;border-radius:8px;background:#edf4f6;">
+  </div>
+  <div style="position:absolute;left:24px;top:272px;width:124px;height:57px;background:#eaf5e4;border:1px solid #c7ddbd;border-radius:9px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:3px;box-sizing:border-box;">
+    <span style="font-size:11px;font-weight:900;color:#386b35;">INTEGRANTE</span><span style="font-size:9px;color:#426669;">Participación</span><span id="cred-rank" style="font-size:9px;font-weight:800;color:#173a40;line-height:1.15;overflow-wrap:anywhere;padding:0 3px;">0 XP</span>
+  </div>
+  <div style="position:absolute;left:166px;top:106px;width:266px;font-size:9px;font-weight:800;color:#617b7a;letter-spacing:.6px;">NOMBRE DEL INTEGRANTE</div>
+  <div id="cred-name" style="position:absolute;left:166px;top:120px;width:266px;height:24px;font-size:23px;font-weight:900;color:#173a40;line-height:1.05;white-space:nowrap;overflow:hidden;">Nombres</div>
+  <div id="cred-lastname" style="position:absolute;left:166px;top:145px;width:266px;height:25px;font-size:23px;font-weight:900;color:#173a40;line-height:1.05;white-space:nowrap;overflow:hidden;">Apellidos</div>
+  <div style="position:absolute;left:166px;top:175px;width:266px;height:1px;background:#bfdad4;"></div>
+  <div id="cred-career-label" style="position:absolute;left:166px;top:183px;font-size:9px;font-weight:800;color:#617b7a;">CARRERA / ÁREA DECLARADA</div>
+  <div id="cred-carrera" style="position:absolute;left:166px;top:197px;width:266px;height:35px;font-size:15px;font-weight:900;color:#007b85;line-height:1.12;overflow:hidden;overflow-wrap:anywhere;">No informado</div>
+  <div style="position:absolute;left:166px;top:236px;font-size:9px;font-weight:800;color:#617b7a;">NIVEL ACADÉMICO DECLARADO</div>
+  <div id="cred-grado" style="position:absolute;left:166px;top:250px;width:266px;height:26px;font-size:15px;font-weight:900;color:#173a40;line-height:1.1;overflow:hidden;overflow-wrap:anywhere;">No informado</div>
+  <div id="cred-academic-note" style="position:absolute;left:166px;top:277px;width:266px;font-size:9px;line-height:1.1;color:#617b7a;">Datos declarados por el integrante</div>
+  <div id="cred-area" style="position:absolute;left:166px;top:294px;width:266px;height:19px;font-size:10px;line-height:1.15;color:#426669;overflow:hidden;"></div>
+  <div id="cred-estado" style="position:absolute;left:166px;top:315px;width:266px;height:16px;font-size:12px;font-weight:800;color:#173a40;overflow:hidden;">País</div>
+  <div id="cred-dni" hidden aria-hidden="true"></div>
+  <div style="position:absolute;left:447px;top:106px;width:128px;height:223px;border:1px solid #b6d1cb;border-radius:12px;background:white;text-align:center;box-sizing:border-box;">
+    <div style="margin-top:12px;font-size:11px;font-weight:900;color:#007b85;">PERFIL DIGITAL</div><div id="cred-code" style="font-size:9px;color:#426669;font-weight:700;margin-top:4px;">QR DE PERFIL</div>
+    <div style="width:112px;height:112px;margin:8px auto 5px;"><div id="cred-qr" style="width:100%;height:100%;"></div></div>
+    <div style="font-size:10px;font-weight:800;color:#007b85;">Escanea mi perfil</div><div style="font-size:9px;color:#426669;margin-top:5px;line-height:1.4;">Trayectoria · CV<br>Servicios profesionales</div>
+  </div>
+  <div style="position:absolute;top:337px;left:20px;right:20px;text-align:center;font-size:9px;color:#426669;">Identifica la membresía. No acredita títulos ni habilitación profesional.</div>
+  <div style="position:absolute;bottom:0;left:0;right:0;height:24px;background:#007b85;color:white;display:flex;justify-content:space-between;align-items:center;padding:0 24px;box-sizing:border-box;font-size:9px;font-weight:800;"><span>DE LA REACCIÓN A LA PREVENCIÓN</span><span>WWW.MOVIDASST.COM</span></div>
+</div>
                         </div>
 
                         <div class="mt-2 w-full max-w-2xl rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-[11px] font-medium leading-relaxed text-slate-600"><i class="fa-solid fa-circle-info mr-1 text-movida-teal"></i>Esta credencial identifica a una persona registrada como integrante de La Movida de SST Plus. No constituye licencia profesional, certificación de competencias ni autorización para ejercer.</div>
@@ -3032,7 +2990,7 @@
                                 </div>
 
                                 <div class="member-data-field">
-                                    <label for="member-degree">Grado de instrucción</label>
+                                    <label for="member-degree">Nivel de formación alcanzado (declarado)</label>
                                     <div class="member-data-select-wrap">
                                         <select id="member-degree" name="grado" required>
                                             <option value="">Selecciona tu grado académico</option>
@@ -3046,7 +3004,7 @@
                                 </div>
 
                                 <div class="member-data-field member-data-wide">
-                                    <label for="member-career">Carrera o profesión</label>
+                                    <label for="member-career">Carrera o área de formación declarada</label>
                                     <div class="member-data-select-wrap">
                               <select id="member-career" name="carrera" required>
                                   <option value="">Selecciona tu carrera</option>
@@ -3079,7 +3037,7 @@
                                 </div>
 
                                 <div class="member-data-field">
-                                    <label for="member-postgraduate">Postgrado</label>
+                                    <label for="member-postgraduate">Postgrado culminado (si aplica)</label>
                                     <div class="member-data-select-wrap">
                               <select id="member-postgraduate" name="postgrado">
                                   <option value="">Selecciona una opción</option>
@@ -3093,9 +3051,10 @@
                                 </div>
 
                                 <div class="member-data-field">
-                                    <label for="member-doctorate">Doctorado / postdoctorado</label>
+                                    <label for="member-doctorate">Doctorado / postdoctorado culminado (si aplica)</label>
                                     <input id="member-doctorate" name="doctorado" type="text" maxlength="160" placeholder="Si aplica">
                                 </div>
+<div class="member-data-field member-data-wide"><label for="academic-titulo_obtenido">Título obtenido (si aplica)</label><input id="academic-titulo_obtenido" name="titulo_obtenido" type="text" maxlength="160" placeholder="Opcional"></div><div class="member-data-field member-data-wide"><label for="academic-area_desempeno">Área de desempeño profesional</label><input id="academic-area_desempeno" name="area_desempeno" type="text" maxlength="160" placeholder="Opcional"></div><div class="member-data-field member-data-wide"><label for="academic-formacion_complementaria">Formación complementaria (cursos, diplomados)</label><input id="academic-formacion_complementaria" name="formacion_complementaria" type="text" maxlength="500" placeholder="Opcional"></div><div class="member-data-field member-data-wide"><label for="academic-estudios_en_curso">Estudios en curso</label><input id="academic-estudios_en_curso" name="estudios_en_curso" type="text" maxlength="300" placeholder="Opcional"></div><div class="member-data-field member-data-wide"><label><input type="checkbox" id="academic-confirmed"> Confirmo que el nivel, título, postgrado y doctorado declarados corresponden a estudios culminados; los estudios en curso están separados.</label><p class="member-data-help">Datos públicos declarados por ti. La Movida de SST+ no verifica documentalmente los títulos. Si no estás seguro, deja la confirmación sin marcar.</p></div>
                             </div>
 
                             <button id="btn-save-member-data" type="submit">
@@ -4109,27 +4068,7 @@
         }
 
         function normalizarNivelAcademico(item) {
-            const limpiarValorAcademico = valor => {
-                const v = normalizarTextoMetrica(valor);
-                if (!v || ['no', 'ninguna', 'ninguno', 'ninguno / no aplica', 'no aplica', 'n/a', 'na', 'sin especificar', 'no informado'].includes(v)) return '';
-                return v;
-            };
-
-            const grado = limpiarValorAcademico(item?.grado || item?.Grado);
-            const carrera = limpiarValorAcademico(item?.carrera || item?.Carrera);
-            const postgrado = limpiarValorAcademico(item?.postgrado || item?.Postgrado);
-            const doctorado = limpiarValorAcademico(item?.doctorado || item?.Doctorado || item?.DOCTORADO);
-
-            if (doctorado || grado.includes('doctorado') || grado.includes('postdoctorado')) return 'Doctorado';
-            if (postgrado || ['postgrado', 'maestria', 'especializacion', 'especialista'].some(t => grado.includes(t))) return 'Postgrado';
-            if (['tsu', 't.s.u', 'tecnico superior', 'tecnico universitario'].some(t => grado.includes(t))) return 'T.S.U.';
-            if (['bachiller', 'tecnico medio', 'tecnica media'].some(t => grado.includes(t))) return 'Bachiller';
-            if (
-                carrera ||
-                ['universitario', 'licenciado', 'licenciada', 'ingeniero', 'ingeniera', 'abogado', 'abogada', 'medico', 'medica', 'enfermero', 'enfermera', 'psicologo', 'psicologa', 'terapeuta'].some(t => grado.includes(t))
-            ) return 'Profesional';
-            if (grado) return 'Otro nivel';
-            return 'Sin especificar';
+            return window.MovidaAcademico.summary(item).group;
         }
 
         function obtenerEdadValida(valor) {
@@ -4838,6 +4777,7 @@
                         </div>
                     </div>
                     <div id="public-profile-share"></div>
+                    ${(()=>{const a=window.MovidaAcademico.summary(item);return '<section class="mb-4 rounded-xl border border-teal-100 bg-teal-50/50 p-3"><h3 class="font-bold text-sm text-movida-teal">Formación declarada</h3>'+[['Carrera o área de formación',a.career],['Título obtenido',a.title],['Nivel académico',a.level],['Postgrado',a.postgrado],['Doctorado / postdoctorado',a.doctorado],['Área de desempeño',a.area],['Formación complementaria',a.complementaria],['Estudios en curso',a.enCurso]].filter(x=>x[1]).map(x=>'<p class="text-xs mt-1"><strong>'+escapeHTML(x[0])+':</strong> '+escapeHTML(x[1])+'</p>').join('')+'<p class="text-[10px] mt-2 text-slate-500">'+(a.review?'Información pendiente de aclaración por el integrante. ':a.confirmed?'Declaración confirmada por el integrante. ':'Información declarada por el integrante. ')+'No acredita títulos ni habilitación profesional.</p></section>';})()}
                     <div class="space-y-2 mb-4">
                         <p class="text-xs text-slate-600 font-medium flex items-center"><i class="fa-solid fa-location-dot text-slate-400 w-5 text-center mr-2 text-sm"></i> ${escapeHTML(ubicacionIntegrante(item, true))}</p>
                         <p class="text-xs text-slate-600 font-medium flex items-center"><i class="fa-solid fa-briefcase text-slate-400 w-5 text-center mr-2 text-sm"></i> ${item._laboral_clean === 'Buscando' ? 'Buscando Oportunidades' : escapeHTML(item._laboral_clean || '')}</p>
@@ -6074,6 +6014,11 @@
       const postgradoActual = (data.postgrado || data.Postgrado || '').toString().trim();
       establecerValorSelectSeguro(editor.postgraduate, postgradoActual);
                 editor.doctorate.value = (data.doctorado || data.Doctorado || data.DOCTORADO || '').toString().trim();
+                document.getElementById('academic-titulo_obtenido').value=data.titulo_obtenido||'';
+                document.getElementById('academic-area_desempeno').value=data.area_desempeno||'';
+                document.getElementById('academic-formacion_complementaria').value=data.formacion_complementaria||'';
+                document.getElementById('academic-estudios_en_curso').value=data.estudios_en_curso||'';
+                document.getElementById('academic-confirmed').checked=data.academico_confirmado===true;
 
                 setEditorStatus('');
             };
@@ -6639,24 +6584,22 @@
                 portal.name.textContent = nPart;
                 portal.lastname.textContent = lPart || '—';
 
-                portal.dniDisplay.textContent =
-                    (data.documento || data.cedula || '').toString().trim() || '—';
-
-                const grado = (data.grado || "SST").toString().trim();
-                portal.grado.textContent = grado;
-                portal.grado.style.fontSize =
-                    grado.length > 18 ? '10px' :
-                    grado.length > 14 ? '11px' :
-                    '13px';
-
-                const carrera =
-                    (data.carrera || "Profesional de SST").toString().trim();
-                portal.carrera.textContent = carrera;
-                portal.carrera.style.fontSize =
-                    carrera.length > 40 ? '9px' :
-                    carrera.length > 32 ? '10px' :
-                    carrera.length > 24 ? '11px' :
-                    '13px';
+                portal.dniDisplay.textContent = '';
+                const academic=window.MovidaAcademico.summary(data);
+                document.getElementById('cred-career-label').textContent=academic.title?'TÍTULO DECLARADO':'CARRERA / ÁREA DECLARADA';
+                const carrera=academic.title||academic.career||'No informado';
+                portal.carrera.textContent=carrera;
+                portal.carrera.style.fontSize=carrera.length>72?'10px':carrera.length>48?'12px':'15px';
+                portal.grado.textContent=academic.level;
+                portal.grado.style.fontSize=academic.level.length>32?'10px':academic.level.length>23?'12px':'15px';
+                document.getElementById('cred-academic-note').textContent=academic.review?'Datos por confirmar · ver perfil':academic.confirmed?'Declaración confirmada por el integrante':'Datos declarados por el integrante';
+                document.getElementById('cred-area').textContent=academic.area?'Área: '+academic.area:'';
+                const fit=document.getElementById('credential-fit');
+                if(fit&&!window.__geoMiMovidaEmbedAllowed){
+                    const resize=()=>{const el=document.getElementById('credential');if(!el||el.parentElement!==fit)return;const scale=Math.min(1,fit.clientWidth/600);if(scale>0){el.style.transform='scale('+scale+')';fit.style.height=Math.ceil(380*scale)+'px';}};
+                    if(!fit._movidaObserver&&typeof ResizeObserver!=='undefined'){fit._movidaObserver=new ResizeObserver(resize);fit._movidaObserver.observe(fit);}
+                    requestAnimationFrame(resize);
+                }
 
                 const paisCredencial = (datosCompletos.pais_nombre || nombrePais(datosCompletos.pais_iso2 || 'VE')).toString().trim();
                 const ubicacionCredencial = paisCredencial.toUpperCase();
@@ -6673,7 +6616,7 @@
                 portal.rank.textContent = `${actividadCredencial.icono} ${actividadCredencial.nivel.toUpperCase()} · ${formatearXP(actividadCredencial.puntos)} XP${posicionCredencial}`;
                 portal.rank.style.fontSize = portal.rank.textContent.length > 34 ? '5.8px' : portal.rank.textContent.length > 27 ? '6.4px' : '7px';
 
-                portal.codeDisplay.textContent = "QR DE MEMBRESÍA";
+                portal.codeDisplay.textContent = "QR DE PERFIL";
 
                 const qrUrl = window.MovidaCredentialQR?.urlFor(data) || '';
                 portal.qr.replaceChildren();
@@ -6954,7 +6897,12 @@
                         grado,
                         carrera,
                         postgrado: postgrado || null,
-                        doctorado: doctorado || null
+                        doctorado: doctorado || null,
+                        titulo_obtenido: document.getElementById('academic-titulo_obtenido').value.trim() || null,
+                        area_desempeno: document.getElementById('academic-area_desempeno').value.trim() || null,
+                        formacion_complementaria: document.getElementById('academic-formacion_complementaria').value.trim() || null,
+                        estudios_en_curso: document.getElementById('academic-estudios_en_curso').value.trim() || null,
+                        academico_confirmado: document.getElementById('academic-confirmed').checked
                     };
                     const { data: rpcData, error } = await supabaseClient
                         .rpc('actualizar_integrante_internacional', {
