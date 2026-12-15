@@ -32,7 +32,7 @@ for(const [referrer,search,framed,allowed] of [
  ['', '?embed=mi-movida',true,false]
 ]){
  const window={},styles=[];
- const document={referrer,documentElement:{classList:{add(){}}},createElement(){return {}},head:{append(link){styles.push(link)}}};
+ const document={referrer,querySelector(){return null},documentElement:{classList:{add(){}}},createElement(){return {}},head:{append(link){styles.push(link)}}};
  runInNewContext(gate,{window,parent:framed?{}:window,location:{search},document,URL,URLSearchParams});
  assert.equal(window.__geoMiMovidaEmbedAllowed===true,allowed,referrer+' '+search);
  assert.equal(styles.length,allowed?1:0);
