@@ -7,7 +7,7 @@ function geoBaseMap(m){
 const Geo=(()=>{
 'use strict';
 const $=id=>document.getElementById(id),e=v=>escapeHTML(String(v??'')),root=$('geo-search');
-let resolve,seq=0,page=0,results=[],summary={},current='',lastFocus,selected=new Map(),timer,bulk,failed=false,chartPromise,filters={},op=0,local=new Set(),account=null;
+let resolve,seq=0,page=0,results=[],summary={},current='',lastFocus,timer,bulk,failed=false,chartPromise,filters={},op=0,local=new Set(),account=null;
 try{local=new Set(JSON.parse(localStorage.geoFav||'[]'))}catch{}
 const saved=()=>account||local;
 const ready=new Promise(r=>resolve=r);
@@ -37,9 +37,9 @@ function layout(){
  <div id="g-advanced" hidden><div class="g-grid">${Object.entries(labels).map(([k,v])=>'<label>'+v+'<input maxlength="70" name="'+k+'" '+(k==='anos'?'type="number" min="0" max="80"':'')+'></label>').join('')}<label>Modalidad<select name="modalidad"><option value="">Todas</option>${opts(modes)}</select></label></div>
  <div class="g-row">${Object.entries(checks).filter(([k])=>!['cv','ofrece','favoritos'].includes(k)).map(check).join('')}</div>
  <label>Ordenar resultados<select name="orden"><option value="">Relevancia</option><option value="experiencia">Experiencia</option><option value="recientes">Actualización reciente</option><option value="nombre">Nombre</option></select></label><fieldset><legend>Servicios que debe ofrecer</legend><div id="g-services" class="g-row"></div></fieldset></div></form></section>
- <div class="g-row g-bar"><h2 id="g-total" role="status">Buscando…</h2><div class="geo-result-actions">${btn('share','Compartir')}${btn('compare','Comparar (0)')}${btn('map','Ver mapa')}</div></div>
+ <div class="g-row g-bar"><h2 id="g-total" role="status">Buscando…</h2><div class="geo-result-actions">${btn('share','Compartir')}${btn('map','Ver mapa')}</div></div>
  <div id="geo-notice" role="status"></div><div class="g-cards" id="g-results"></div><div class="g-row g-pages" id="g-pages"></div>
- <dialog id="g-dialog"><form method="dialog"><button>Cerrar</button></form><div id="g-compare"></div></dialog>`;
+`;
  const form=$('g-form');
  form.onsubmit=ev=>{ev.preventDefault();search()};
  form.oninput=()=>{clearTimeout(timer);timer=setTimeout(()=>search(),380)};
@@ -65,14 +65,14 @@ function card(r,i){
  const pic=photo(r.foto),x=r.extra||{},t=tags(r),fav=saved().has(r.slug);
  return `<article class="g-box" data-index="${i}"><div class="g-person"><div class="g-avatar">${pic?'<img alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="'+e(pic)+'">':''}<span>${e(initials(r.nombre))}</span></div><div><h3>${e(toTitleCase(r.nombre))}</h3><p>${e(x.titular||r.carrera||r.area_desempeno||'Profesional de SST')}</p></div></div>
  <p>${e(place(r))}</p><div class="g-row g-tags">${[...t.slice(0,3),t.length>3?'+'+(t.length-3):'',modes[r.servicios?.modalidad],x.anos?x.anos+' años':'',x.proyectos?'Disponible para proyectos':'',x.empleo?'Busca empleo':'',r.cv?'CV disponible':''].filter(Boolean).map(v=>'<span class="g-tag">'+e(v)+'</span>').join('')}</div>
- <div class="g-row g-actions">${btn('open','Ver perfil','class="primary"')}${btn('save',fav?'★':'☆','aria-label="'+(fav?'Retirar favorito':'Guardar favorito')+'" title="Favorito" aria-pressed="'+fav+'"')}${btn('pick','Comparar','aria-pressed="'+selected.has(r.slug)+'"')}</div></article>`
+ <div class="g-row g-actions">${btn('open','Ver perfil','class="primary"')}${btn('save',fav?'★':'☆','aria-label="'+(fav?'Retirar favorito':'Guardar favorito')+'" title="Favorito" aria-pressed="'+fav+'"')}</div></article>`
 }
 function toggle(id){const o=$(id);o.hidden=!o.hidden;return !o.hidden}
 async function act(b){
  const a=b.dataset.act,r=results[b.closest('article')?.dataset.index],form=$('g-form');
  if(a==='filters')b.setAttribute('aria-expanded',toggle('g-advanced'));
  if(a==='open')open(r.slug);
- if(a==='reset'){form.reset();subset=null;selected.clear();root.querySelector('[data-act=compare]').textContent='Comparar (0)';history.replaceState({},'',location.pathname+'#/buscar');search()}
+ if(a==='reset'){form.reset();subset=null;history.replaceState({},'',location.pathname+'#/buscar');search()}
  if(a==='retry')search(page);
  if(a==='next'||a==='prev'){await search(page+(a==='next'?1:-1));$('g-total').scrollIntoView({block:'center'})}
  if(a==='save'){
@@ -82,10 +82,6 @@ async function act(b){
  else try{localStorage.geoFav=JSON.stringify([...set])}catch{ping('El favorito solo se conservará durante esta visita.')}
  if(!is)event('guardar',[r.slug]);b.textContent=is?'☆':'★';b.setAttribute('aria-label',is?'Guardar favorito':'Retirar favorito');b.setAttribute('aria-pressed',!is);if(filters.slugs)search()
  }
- if(a==='pick'){if(selected.has(r.slug))selected.delete(r.slug);else if(selected.size<3)selected.set(r.slug,r);else return ping('Puedes comparar hasta tres perfiles.');
- b.setAttribute('aria-pressed',selected.has(r.slug));root.querySelector('[data-act=compare]').textContent='Comparar ('+selected.size+')'}
- if(a==='compare'){if(selected.size<2)return ping('Selecciona Comparar en dos o tres tarjetas.');
- $('g-compare').innerHTML='<h2>Comparación de servicios</h2><div class="g-grid">'+[...selected.values()].map(v=>'<section><h3>'+e(v.nombre)+'</h3>'+[place(v),tags(v).join(', ')||'Sin servicios publicados',v.servicios?.descripcion,modes[v.servicios?.modalidad],v.servicios?.zona_atencion,v.extra?.especialidad].filter(Boolean).map(w=>'<p>'+e(w)+'</p>').join('')+'</section>').join('')+'</div>';$('g-dialog').showModal()}
  if(a==='share'){if(form.elements.favoritos.checked)return ping('Los favoritos son privados. Desmarca esa opción para compartir filtros.');
  const url=new URL('/',location.origin);for(let [k,v] of new FormData(form))if(v)url.searchParams.append(k,v);url.hash='/buscar';
  try{await navigator.clipboard.writeText(url.href);ping('Enlace de búsqueda copiado.')}catch{ping(url.href)}}
