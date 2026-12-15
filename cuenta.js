@@ -140,7 +140,7 @@ const GeoAccount=(()=>{
     search.onsubmit=ev=>{ev.preventDefault();list(0)};
    }
    const history=document.createElement('details');history.innerHTML='<summary>Bitácora de cambios</summary>'+(a.cambios||[]).map(v=>'<p>'+e(v.fecha)+' · '+e(v.accion)+'</p>').join('');box.append(history);
-   if(adminMode)window.GeoDesign?.admin(mount,box);
+   if(adminMode)window.GeoDesign?.admin(mount,box,{rpc,backup:a.copia,role:a.rol});
   }).catch(()=>{admin.querySelector('div').textContent='No se pudieron cargar los datos administrativos.'});
  }
 
