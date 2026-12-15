@@ -3,15 +3,8 @@
 if(!item.__full)return Geo.open(item.profile_slug);
             const paisPerfilIso2 = String(item.pais_iso2 || 'VE').trim().toUpperCase();
             const banderaPerfil = banderaPais(paisPerfilIso2);
-            let imgUrl = ''; let fotoRaw = item.foto_url || item.foto || item.Foto || item.FOTO || '';
-            
-            // Bypass universal (Sirve tanto para Google Drive viejo como para Supabase nuevo)
-            if(fotoRaw.includes('id=')) imgUrl = `https://lh3.googleusercontent.com/d/${fotoRaw.split('id=')[1].split('&')[0]}`;
-            else if(fotoRaw.includes('/d/')) imgUrl = `https://lh3.googleusercontent.com/d/${fotoRaw.split('/d/')[1].split('/')[0]}`;
-            else imgUrl = fotoRaw; // Si no es Drive, es Supabase, la lee directo.
-            
-            let colorGen = item.genero === 'Femenino' ? '#70ad47' : '#007b85';
-            let initial = item._nombre_completo.charAt(0).toUpperCase();
+            const imgUrl=Geo.photo(item.foto_url||item.foto||item.Foto||item.FOTO,480);
+            const initial=Geo.initials(item._nombre_completo);
             let email = item.correo || item.Correo || item.CORREO || '';
             const actividadPerfil = datosActividad(item);
 
@@ -88,19 +81,15 @@ if(!item.__full)return Geo.open(item.profile_slug);
                     <div class="w-12 h-1.5 bg-slate-200 rounded-full mx-auto mb-4"></div>
                     <button onclick="cerrarTodosLosPaneles()" class="absolute top-4 right-6 w-8 h-8 bg-slate-100 text-slate-500 rounded-full flex items-center justify-center active:scale-95 profile-close-btn"><i class="fa-solid fa-times"></i></button>
                     <div class="h-1.5 w-full rounded-full overflow-hidden mb-4 bg-gradient-to-r from-movida-navy via-movida-teal to-movida-green"></div>
-                    <div class="flex items-center gap-4 mb-4">
-                        <div class="relative w-16 h-16 rounded-2xl p-[2px] bg-gradient-to-tr from-movida-navy via-movida-teal to-movida-green shadow-md shrink-0 participant-avatar">
-                            <div class="w-full h-full bg-slate-100 rounded-[14px] flex items-center justify-center overflow-hidden border border-white">
-                                ${imgUrl ? `<img src="${escapeHTML(Geo.photo(imgUrl))}" loading="lazy" decoding="async" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover">` : ''}
-                                <div class="${imgUrl ? 'hidden' : 'flex'} w-full h-full items-center justify-center text-white font-bold text-xl" style="background-color:${colorGen}">${escapeHTML(initial)}</div>
-                            </div>
-                            <span class="absolute -right-2 -top-2 min-w-7 h-7 px-1.5 rounded-full bg-white border border-amber-200 shadow-md flex items-center justify-center text-base" title="${escapeHTML(actividadPerfil.nivel)} · ${formatearXP(actividadPerfil.puntos)} XP">${escapeHTML(actividadPerfil.icono)}</span>
+                    <div class="geo-identity">
+                        <div class="participant-avatar">
+                            <span aria-hidden="true">${escapeHTML(initial)}</span>
+                            ${imgUrl ? `<img src="${escapeHTML(imgUrl)}" alt="Foto de ${escapeHTML(item._nombre_completo)}" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}
                         </div>
-                        <div class="truncate pr-4">
+                        <div class="geo-name">
                             <h2 class="text-lg font-black text-movida-navy truncate leading-tight flex items-center gap-1.5">${escapeHTML(item._nombre_completo)} <span class="text-sm" title="${escapeHTML(nombrePais(paisPerfilIso2))}">${banderaPerfil}</span></h2>
                             <p class="text-xs font-bold text-slate-500 truncate mt-0.5">${escapeHTML(item._profesion_clean)}</p>
                             <p class="text-[10px] font-black text-movida-teal uppercase tracking-wide mt-0.5">${item._nivel_acad}</p>
-                            <div class="mt-1.5">${chipActividadHTML(item)}</div>
                         </div>
                     </div>
                     <div class="space-y-2 mb-4">
@@ -166,7 +155,6 @@ if(!item.__full)return Geo.open(item.profile_slug);
                                     </div>
                                 </div>
                             </div>
-                            <a href="https://estudia.movidasst.com/#/mispuntos" target="_blank" rel="noopener noreferrer" class="shrink-0 w-9 h-9 rounded-xl bg-white border border-slate-200 text-movida-teal shadow-sm flex items-center justify-center active:scale-95" title="Ver ranking y mis puntos" aria-label="Ver ranking y mis puntos"><i class="fa-solid fa-arrow-up-right-from-square text-xs"></i></a>
                         </div>
 
                         <div class="mt-3 grid grid-cols-3 gap-2">

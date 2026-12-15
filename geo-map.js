@@ -167,15 +167,6 @@ geoBaseMap(map);
             };
         }
 
-        function chipActividadHTML(item, compacto = false) {
-            if(item.actividad_oculta)return ''; const a = datosActividad(item);
-            const posicion = a.posicion ? ` · #${a.posicion}` : '';
-            const clases = compacto
-                ? 'inline-flex items-center gap-1 rounded-full border border-amber-200/80 bg-amber-50 px-2 py-1 text-[9px] font-black text-amber-800'
-                : 'inline-flex items-center gap-1.5 rounded-full border border-amber-200/80 bg-amber-50 px-2.5 py-1.5 text-[10px] font-black text-amber-800';
-            return `<span class="${clases}" title="Participación acumulada en La Movida SST"><span>${escapeHTML(a.icono)}</span><span>${escapeHTML(a.nivel)} · ${formatearXP(a.puntos)} XP${posicion}</span></span>`;
-        }
-
         function crearMarcadorActividad(item, lat, lng, pinColor) {
             const fotoRaw = String(item?.foto_url || item?.foto || '');
             const nombreMarcador = String(item?._nombre_completo || 'Profesional SST').trim();
@@ -192,8 +183,7 @@ geoBaseMap(map);
                 return L.marker([lat, lng], { icon: iconoFoto, keyboard: true, riseOnHover: true, title: `Abrir perfil de ${nombreMarcador}` });
             }
 
-            const actividad = datosActividad(item);
-            if (actividad.puntos <= 0) {
+
                 const iconoPunto = L.divIcon({
                     className: 'movida-activity-div-icon',
                     html: `<div class="member-map-touch-target" aria-label="Abrir perfil de ${escapeHTML(nombreMarcador)}"><span class="member-map-dot" style="background:${pinColor}"></span></div>`,
@@ -201,15 +191,6 @@ geoBaseMap(map);
                     iconAnchor: [23, 23]
                 });
                 return L.marker([lat, lng], { icon: iconoPunto, keyboard: true, riseOnHover: true, title: `Abrir perfil de ${nombreMarcador}` });
-            }
-
-            const icon = L.divIcon({
-                className: 'movida-activity-div-icon',
-                html: `<div class="member-map-touch-target" aria-label="Abrir perfil de ${escapeHTML(nombreMarcador)}"><div class="movida-activity-marker" style="background:${pinColor}"><span class="movida-activity-marker__badge">${escapeHTML(actividad.icono)}</span></div></div>`,
-                iconSize: [46, 46],
-                iconAnchor: [23, 23]
-            });
-            return L.marker([lat, lng], { icon, keyboard: true, riseOnHover: true, title: `Abrir perfil de ${nombreMarcador}` });
         }
 
         function colorMarcadorIntegrante(item) {
@@ -351,7 +332,6 @@ mostrarErrorVisible('Directorio','No se pudieron actualizar los datos. Intenta d
                     <div class="truncate min-w-0">
                         <p class="text-xs font-bold text-movida-navy truncate leading-tight">${escapeHTML(item._nombre_completo)}</p>
                         <p class="text-[9px] font-medium text-slate-500 truncate mt-0.5">${escapeHTML(ubicacionIntegrante(item, true))} • ${escapeHTML(item._profesion_clean || '').toLowerCase()}</p>
-                        <div class="mt-1">${chipActividadHTML(item, true)}</div>
                     </div>
                 </div>`;
             });

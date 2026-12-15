@@ -17,8 +17,9 @@ async function rpc(name,args={}){
 }
 const event=(tipo_evento,slugs)=>rpc('geo_evento',{tipo_evento,slugs}).catch(()=>{});
 function link(s){try{const url=new URL(s);if(url.protocol==='https:'&&!url.username&&!url.password)return url.href}catch{}return ''}
-function photo(s){const url=link(s);if(!url)return '';const u=new URL(url);
-if(['drive.google.com','lh3.googleusercontent.com'].includes(u.hostname)){const id=u.searchParams.get('id')||u.pathname.match(/\/d\/([\w-]+)/)?.[1];return id?'https://lh3.googleusercontent.com/d/'+encodeURIComponent(id)+'=s160':''}
+function initials(name){const words=String(name||'').trim().split(/\s+/);return ((words[0]?.[0]||'')+(words.length>1?words.at(-1)[0]:'')).toUpperCase()||'+'}
+function photo(s,size=320){const url=link(s);if(!url)return '';const u=new URL(url);
+if(['drive.google.com','lh3.googleusercontent.com'].includes(u.hostname)){const id=u.searchParams.get('id')||u.pathname.match(/\/d\/([\w-]+)/)?.[1];return id?'https://lh3.googleusercontent.com/d/'+encodeURIComponent(id)+'=s'+size:''}
 return url}
 const place=r=>[r.municipio,r.estado,r.pais_nombre||r.pais_iso2].filter(Boolean).join(', ');
 const tags=r=>(r.servicios?.categorias||[]).map(c=>c.nombre);
@@ -62,7 +63,7 @@ async function search(n=0){
 }
 function card(r,i){
  const pic=photo(r.foto),x=r.extra||{},t=tags(r),fav=saved().has(r.slug);
- return `<article class="g-box" data-index="${i}"><div class="g-person"><div class="g-avatar">${pic?'<img alt="" loading="lazy" referrerpolicy="no-referrer" src="'+e(pic)+'">':''}<span>${e(r.nombre.trim()[0]?.toUpperCase())}</span></div><div><h3>${e(toTitleCase(r.nombre))}</h3><p>${e(x.titular||r.carrera||r.area_desempeno||'Profesional de SST')}</p></div></div>
+ return `<article class="g-box" data-index="${i}"><div class="g-person"><div class="g-avatar">${pic?'<img alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="'+e(pic)+'">':''}<span>${e(initials(r.nombre))}</span></div><div><h3>${e(toTitleCase(r.nombre))}</h3><p>${e(x.titular||r.carrera||r.area_desempeno||'Profesional de SST')}</p></div></div>
  <p>${e(place(r))}</p><div class="g-row">${[...t.slice(0,3),t.length>3?'+'+(t.length-3):'',modes[r.servicios?.modalidad],x.anos?x.anos+' años':'',x.proyectos?'Disponible para proyectos':'',x.empleo?'Busca empleo':'',r.cv?'CV disponible':''].filter(Boolean).map(v=>'<span class="g-tag">'+e(v)+'</span>').join('')}</div>
  <div class="g-row g-actions">${btn('open','Ver perfil','class="primary"')}${btn('save',fav?'★ Favorito':'☆ Favorito','aria-pressed="'+fav+'"')}${btn('pick','Comparar','aria-pressed="'+selected.has(r.slug)+'"')}</div></article>`
 }
@@ -110,8 +111,6 @@ function detail(i){
  if(x.acepta_contactos){
  const block=document.createElement('div');block.innerHTML=btn('ask','Solicitar contacto')+'<p role="status"></p>';block.querySelector('button').onclick=()=>GeoAccount.contact(i.profile_slug,block.querySelector('p'));$('geo-detail').append(block)
  }
- $('geo-detail').insertAdjacentHTML('beforeend','<div class="g-row">'+btn('verify','Verificar membresía')+'</div>');
- $('geo-detail').querySelector('[data-act=verify]').onclick=()=>{cerrarTodosLosPaneles();switchTab('credencial-view');$('btn-tab-validator').click()};
  const closeBtn=sheet.querySelector('button');closeBtn.setAttribute('aria-label','Cerrar perfil');closeBtn.focus({preventScroll:true});$('profile-sheet-content').scrollTop=0;sheet.scrollTop=0;
  if(new URLSearchParams(location.search).get('p')===i.profile_slug){document.title=i._nombre_completo+' | La Movida de SST+';if(i.indexar){document.querySelector('meta[name=robots]').content='index,follow';document.querySelector('link[rel=canonical]').href=location.origin+'/?p='+encodeURIComponent(i.profile_slug);let ld=document.createElement('script');ld.id='g-schema';ld.type='application/ld+json';ld.textContent=JSON.stringify({'@context':'https://schema.org','@type':'ProfilePage',mainEntity:{'@type':'Person',name:i._nombre_completo,jobTitle:x.titular||i.carrera}});document.head.append(ld)}}
 }
@@ -171,5 +170,5 @@ function sideList(list){
 }
 const mapTools=document.createElement('div');mapTools.className='geo g-map-help';mapTools.innerHTML='<button id="g-map-reset">Vista mundial</button> Ubicaciones aproximadas';$('map-view').append(mapTools);
 $('g-map-reset').onclick=()=>{subset=null;restablecerFiltrosAvanzados();aplicarFiltrosGlobales();map?.setView([12,-45],2);$('g-map-reset').textContent='Vista mundial'};
-return {sideList,ready,init,tab,mapError,open,close,detail,photo,link,ensureMapData,inMap:i=>!subset||subset.has(i.profile_slug),findName:q=>{$('g-form').elements.q.value=q;search()},rpc,event,e,btn,printDoc,download,refresh,search,loginFav:f=>{account=f?new Set(f):null;if($('g-form'))search()},summary:()=>summary}
+return {sideList,ready,init,tab,mapError,open,close,detail,photo,initials,link,ensureMapData,inMap:i=>!subset||subset.has(i.profile_slug),findName:q=>{$('g-form').elements.q.value=q;search()},rpc,event,e,btn,printDoc,download,refresh,search,loginFav:f=>{account=f?new Set(f):null;if($('g-form'))search()},summary:()=>summary}
 })();

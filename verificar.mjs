@@ -17,3 +17,10 @@ for(const [,path] of read('sitemap.xml','utf8').matchAll(/<loc>https:\/\/directo
 assert(!read('geo-links.js','utf8').includes('typeof map'));
 assert(!read('geo-start.js','utf8').includes('maplibreGL'));
 console.log('Correctos',files.length,'scripts, QR, navegación, enlaces y mapa del sitio');
+const profile=read('geo-profile.js','utf8');
+assert(!html.includes('id="btn-tab-validator"'));
+assert(!read('directorio.js','utf8').includes('Verificar membresía'));
+assert.equal(profile.match(/actividadPerfil\.icono/g)?.length,1);
+assert(!profile.split('class="geo-activity"')[0].includes('actividadPerfil.icono'));
+assert(!profile.includes('chipActividadHTML'));
+assert(!read('geo-member.js','utf8').includes('switchHubTab'));

@@ -1,10 +1,5 @@
         function initCredenciales() {
-            const tabs = {
-                btnPortal: document.getElementById('btn-tab-portal'), btnValidador: document.getElementById('btn-tab-validator'),
-                contentPortal: document.getElementById('tab-portal'), contentValidador: document.getElementById('tab-validator')
-            };
-
-            if (!tabs.btnPortal) {
+            if (!document.getElementById('tab-portal')) {
                 console.warn("Módulo de Credenciales inactivo por falta de elementos HTML.");
                 return;
             }
@@ -148,15 +143,6 @@
                     viewToShow.classList.remove('opacity-0', 'translate-y-4'); viewToShow.classList.add('opacity-100', 'translate-y-0');
                     if(viewToShow === views.valResult && valMapInstance) setTimeout(() => valMapInstance.invalidateSize(), 200);
                 }, 10);
-            };
-
-            const switchHubTab = (tab) => {
-                tabs.btnPortal.setAttribute('aria-pressed', String(tab === 'portal'));
-                tabs.btnValidador.setAttribute('aria-pressed', String(tab !== 'portal'));
-                const activeCls = "px-6 py-3 sm:py-2.5 rounded-lg text-sm font-bold transition-all shadow-sm bg-white text-movida-teal w-full sm:w-auto text-center flex items-center justify-center gap-2 border border-slate-200/50";
-                const inactiveCls = "px-6 py-3 sm:py-2.5 rounded-lg text-sm font-bold transition-all text-slate-500 hover:text-slate-800 w-full sm:w-auto text-center flex items-center justify-center gap-2 border border-transparent";
-                if(tab === 'portal') { tabs.btnPortal.className = activeCls; tabs.btnValidador.className = inactiveCls; tabs.contentValidador.classList.add('hidden'); tabs.contentPortal.classList.remove('hidden'); } 
-                else { tabs.btnValidador.className = activeCls; tabs.btnPortal.className = inactiveCls; tabs.contentPortal.classList.add('hidden'); tabs.contentValidador.classList.remove('hidden'); }
             };
 
             const obtenerIdFotoDrive = (url) => {
@@ -1997,11 +1983,10 @@
                                     data;
 
                                 // Un QR antiguo abre el mismo perfil permanente, tras consultar el registro.
-                                // El verificador manual y la credencial incrustada conservan su flujo original.
+                                // Se conserva el flujo de la credencial incrustada.
                                 const qrSlug = String(data.profile_slug || '').trim();
                                 const qrParams = new URL(window.location.href).searchParams;
-                                const legacyQr = automatico && esPublicId &&
-                                    qrParams.has('id') && qrParams.get('validar') !== '1' &&
+                                const legacyQr = automatico &&
                                     !qrParams.has('embed') && window.__geoMiMovidaEmbedAllowed !== true;
                                 if (legacyQr && qrSlug.length <= 134 && /^[a-z0-9]+(-[a-z0-9]+)*(--[a-z0-9]+)?$/.test(qrSlug)) {
                                     window.location.replace('https://directorio.movidasst.com/?p=' + encodeURIComponent(qrSlug));
@@ -2133,8 +2118,8 @@
                 }
             };
 
-            tabs.btnPortal.addEventListener('click', () => switchHubTab('portal'));
-            tabs.btnValidador.addEventListener('click', () => switchHubTab('validator'));
+
+
 
             document.querySelectorAll('.btn-volver').forEach(btn => {
                 btn.addEventListener('click', () => {
@@ -2152,17 +2137,6 @@
                     establecerVisibilidadCodigo(false);
                     validator.input.value = ''; validator.idleState.classList.remove('hidden'); validator.errorState.classList.add('hidden');
                 });
-            });
-
-            validator.btnSubmit.addEventListener('click', () => {
-                const q = validator.input.value.replace(/\D/g, '');
-                validator.input.value = q.slice(0, 32);
-                searchValidator(validator.input.value);
-            });
-
-            validator.input.addEventListener('keypress', (e) => { if(e.key === 'Enter') validator.btnSubmit.click(); });
-            validator.input.addEventListener('input', function() {
-                this.value = this.value.replace(/\D/g, '').slice(0, 32);
             });
 
             validator.btnShare.addEventListener('click', () => {
@@ -2356,7 +2330,7 @@
                 }
 
                 switchTab('credencial-view');
-                switchHubTab('validator');
+                portal.error.textContent = 'Consultando el perfil del QR…';
                 validator.input.value = cedulaVerificacion;
 
                 /*
@@ -2380,6 +2354,7 @@
                 manageBtnState(validator.btnSubmit, false);
 
                 if (!supabaseDisponible) {
+                    portal.error.textContent="No se pudo consultar el QR. Inténtalo de nuevo.";
                     /*
                      * No se muestra “No encontrado”, porque todavía no hubo
                      * una respuesta válida de la base de datos.
@@ -2389,16 +2364,18 @@
                     return;
                 }
 
-                await searchValidator(
+                const found = await searchValidator(
                     cedulaVerificacion,
                     {
                         reintentos: 3,
                         automatico: true
                     }
                 );
+                portal.error.textContent=found ? "" : "No se pudo abrir el perfil del QR.";
             };
 
             procesarVerificacionAutomatica().catch(error => {
+                portal.error.textContent="No se pudo consultar el perfil del QR.";
                 console.error(
                     'No se pudo ejecutar la verificación automática:',
                     error

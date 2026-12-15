@@ -2114,7 +2114,7 @@
 <script>
 try {if(new URLSearchParams(location.search).get('embed')==='mi-movida'&&parent!==window&&new URL(document.referrer).origin==='https://www.movidasst.com'){window.__geoMiMovidaEmbedAllowed=true;document.documentElement.classList.add('mm-credential-embed');const link=document.createElement('link');link.rel='stylesheet';link.href='./mi-movida-credential-embed.css';document.head.append(link)}}catch{}
 if(location.search)document.querySelector('meta[name=robots]')?.setAttribute('content','noindex,follow');
-</script><link rel="stylesheet" href="./professional-services.css?v=20261126-contact2"><script src="./professional-services.js?v=20261212-cv"></script><script src="./curriculum-profesional.js?v=20261214-viewer"></script><script src="./profile-visibility.js?v=20261214-guest3"></script><script src="./geo-share.js?v=20261215d"></script><link rel="stylesheet" href="./map-layout-responsive.css?v=20261126-filtros3"><link rel="stylesheet" href="./geo-pastel-brand.css?v=20261110-social1"><link rel="stylesheet" href="./member-access.css?v=20261213-cv-pastel"><script defer src="https://www.movidasst.com/analytics.js?v=20261025-ga4com2"></script><link rel="stylesheet" href="./directorio.css?v=16"><link rel="manifest" href="./directorio.webmanifest"></head>
+</script><link rel="stylesheet" href="./professional-services.css?v=20261126-contact2"><script src="./professional-services.js?v=20261212-cv"></script><script src="./curriculum-profesional.js?v=20261214-viewer"></script><script src="./profile-visibility.js?v=20261214-guest3"></script><script src="./geo-share.js?v=20261215foto1"></script><link rel="stylesheet" href="./map-layout-responsive.css?v=20261126-filtros3"><link rel="stylesheet" href="./geo-pastel-brand.css?v=20261110-social1"><link rel="stylesheet" href="./member-access.css?v=20261213-cv-pastel"><script defer src="https://www.movidasst.com/analytics.js?v=20261025-ga4com2"></script><link rel="stylesheet" href="./directorio.css?v=17"><link rel="manifest" href="./directorio.webmanifest"></head>
 <body class="text-slate-600 antialiased selection:bg-movida-teal selection:text-white">
 
     <!-- PANTALLA DE CARGA COMPACTA E INDEPENDIENTE DE TAILWIND -->
@@ -2629,13 +2629,10 @@ if(location.search)document.querySelector('meta[name=robots]')?.setAttribute('co
                 <section id="view-home" class="w-full transition-opacity duration-300 ease-in-out transform">
                     <div class="member-access-topbar">
                         <div class="member-access-signature"><span>MI ESPACIO PROFESIONAL</span><p>Directorio de La Movida de SST+</p></div>
-                        <div class="member-access-tabs" role="group" aria-label="Elige qué deseas hacer">
-                            <button id="btn-tab-portal" type="button" aria-pressed="true" aria-controls="tab-portal"><i class="fa-solid fa-user-pen" aria-hidden="true"></i> Mi perfil y CV</button>
-                            <button id="btn-tab-validator" type="button" aria-pressed="false" aria-controls="tab-validator"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Verificar credencial</button>
-                        </div>
+
                     </div>
 
-                    <div id="tab-portal" class="member-access-portal" aria-labelledby="btn-tab-portal">
+                    <div id="tab-portal" class="member-access-portal" aria-labelledby="member-access-title">
                         <section class="member-access-story" aria-labelledby="member-access-title">
                             <span class="member-access-new"><i class="fa-solid fa-file-lines" aria-hidden="true"></i> NUEVO · Currículum profesional</span>
                             <h1 id="member-access-title">Tu perfil profesional, <em>ahora con tu CV.</em></h1>
@@ -2725,31 +2722,12 @@ if(location.search)document.querySelector('meta[name=robots]')?.setAttribute('co
                         </div>
                     </div>
 
-                    <div id="tab-validator" class="member-access-validator hidden" aria-labelledby="btn-tab-validator">
-                        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 lg:p-8 shadow-sm hover:shadow-md transition-shadow">
-                            <div class="text-center mb-6">
-                                <h2 class="text-xl font-bold text-slate-800">Verifica una credencial</h2>
-                                <p class="text-xs text-slate-500 mt-1">Confirma la autenticidad de un integrante</p>
-                            </div>
-                            
-                            <div>
-                                <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">País y documento de verificación</label>
-                                <select id="val-country" class="mb-2 w-full bg-white border border-slate-300 rounded-xl p-3 text-slate-700"><option value="VE">🇻🇪 Venezuela</option></select>
-                                <div class="relative flex gap-2">
-                                    <input type="text" id="val-input" placeholder="Documento de identidad (solo números)" inputmode="numeric" maxlength="32" autocomplete="off" class="w-full bg-white border border-slate-300 rounded-xl p-3.5 font-mono font-bold text-movida-blue outline-none focus:border-movida-teal focus:ring-4 focus:ring-movida-teal/10 transition-all">
-                                    <button id="btn-val-submit" class="bg-movida-blue text-white w-14 rounded-xl flex items-center justify-center shadow-md hover:bg-blue-900 active:scale-95 transition-transform shrink-0 relative disabled:opacity-70">
-                                        <i class="fa-solid fa-magnifying-glass text-lg btn-text"></i>
-                                    </button>
-                                </div>
-                            </div>
-
-                            <div id="val-idle" class="flex flex-col items-center justify-center p-6 mt-6 bg-white border border-slate-200 rounded-xl text-center shadow-sm">
-                                <div class="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 mb-2">
-                                    <i class="fa-solid fa-qrcode text-xl"></i>
-                                </div>
-                                <p class="text-xs text-slate-500 font-medium">Escanea el QR de membresía o ingresa el documento para verificar.</p>
-                            </div>
-
+                    <div id="tab-validator" class="member-access-validator" hidden inert>
+                        <div>
+                            <select id="val-country" hidden></select>
+                            <input id="val-input" type="hidden">
+                            <button id="btn-val-submit" hidden><span class="btn-text"></span></button>
+                            <div id="val-idle" hidden></div>
                             <div id="val-error" class="hidden flex flex-col items-center justify-center p-6 mt-6 bg-rose-50 border border-rose-100 rounded-xl text-center shadow-sm">
                                 <div class="w-12 h-12 rounded-full bg-rose-100 flex items-center justify-center text-rose-500 mb-2">
                                     <i class="fa-solid fa-circle-exclamation text-xl animate-bounce"></i>
@@ -3384,14 +3362,14 @@ if(location.search)document.querySelector('meta[name=robots]')?.setAttribute('co
     
     <script src="https://unpkg.com/leaflet.markercluster@1.4.1/dist/leaflet.markercluster.js" defer></script>
     <script src="https://unpkg.com/leaflet.heat/dist/leaflet-heat.js" defer></script>
-<script src="./geo-core.js?v=20261215d"></script>
-<script src="./geo-map.js?v=20261215d"></script>
-<script src="./geo-profile.js?v=20261215d"></script>
-<script src="./geo-metrics.js?v=20261215d"></script>
-<script src="./geo-member.js?v=20261215d"></script>
-<script src="./directorio.js?v=20261215d"></script>
-<script src="./geo-card.js?v=15"></script><script src="./cuenta.js?v=20261215d"></script>
-<script src="./geo-start.js?v=20261215d"></script>
-<script src="./geo335-patch.js?v=20261215d"></script>
-<script src="./geo-router.js?v=20261215d"></script>
-<script src="./geo-links.js?v=20261215d"></script></body></html>
+<script src="./geo-core.js?v=20261215foto1"></script>
+<script src="./geo-map.js?v=20261215foto1"></script>
+<script src="./geo-profile.js?v=20261215foto1"></script>
+<script src="./geo-metrics.js?v=20261215foto1"></script>
+<script src="./geo-member.js?v=20261215foto1"></script>
+<script src="./directorio.js?v=20261215foto1"></script>
+<script src="./geo-card.js?v=15"></script><script src="./cuenta.js?v=20261215foto1"></script>
+<script src="./geo-start.js?v=20261215foto1"></script>
+<script src="./geo335-patch.js?v=20261215foto1"></script>
+<script src="./geo-router.js?v=20261215foto1"></script>
+<script src="./geo-links.js?v=20261215foto1"></script></body></html>

@@ -24,9 +24,19 @@ main.view-hidden,.geo [hidden]{display:none!important}
 .g-line,.g-grid,.g-cards{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}
 .g-line{grid-template-columns:1fr minmax(160px,23%) 135px;gap:9px}.g-line input,.g-line select{margin:0;min-height:52px}
 .g-row,.g-person{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
-.g-row{margin-top:12px}.g-person{flex-wrap:nowrap;gap:13px;align-items:flex-start}.g-person p{font-size:14px;color:#006970;font-weight:600}
-.g-avatar{width:58px;height:58px;flex:none;display:grid;place-items:center;position:relative;border-radius:17px;background:#ddf3ef;color:#006b72;font-size:25px;font-weight:700;overflow:hidden}
-.g-avatar img{position:absolute;width:100%;height:100%;object-fit:cover}
+.g-row{margin-top:12px}
+.g-person,.geo-identity{display:flex;flex-wrap:nowrap;gap:16px;align-items:center}
+.g-person>div:last-child,.geo-name{min-width:0;overflow-wrap:anywhere}
+.g-person p{font-size:14px;color:#006970;font-weight:600}
+.g-avatar,.geo-identity .participant-avatar{--portrait:92px;flex:0 0 var(--portrait);width:var(--portrait)!important;height:var(--portrait)!important;position:relative;display:grid;place-items:center;border-radius:22px!important;overflow:hidden;background:#e0f3f0;color:#00636d;font-weight:700;font-size:27px;box-shadow:0 0 0 2px #fff,0 0 0 3px #c6e4e2,0 5px 12px #053a4f12!important}
+.g-avatar img,.geo-identity .participant-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 32%;background:#e0f3f0}
+.geo-identity{margin:18px 0 20px}
+.geo-identity .participant-avatar{--portrait:128px;font-size:34px;border-radius:26px!important}
+.geo-identity .geo-name h2,.geo-identity .geo-name p{display:block;white-space:normal;overflow-wrap:anywhere;overflow:visible;line-height:1.35}
+.geo-identity .geo-name h2{font-size:clamp(18px,4vw,23px)}
+.geo-identity .geo-name p:first-of-type{font-size:15px;margin:6px 0;color:#3f596b}
+@media(max-width:440px){.g-person{gap:13px}.g-avatar{--portrait:82px}.geo-identity{gap:12px}.geo-identity .participant-avatar{--portrait:100px}}
+@media(max-width:355px){.geo-identity{flex-direction:column;text-align:center}.g-avatar{--portrait:72px}}
 .g-tag{font-size:13px;padding:4px 9px;border-radius:8px;color:#175960;background:#edf7f5}
 .g-box{display:flex;flex-direction:column;gap:7px;min-width:0}
 .g-actions{margin-top:auto;padding-top:12px}.g-actions button,.g-actions button.primary{font-size:13px;padding:8px 11px;flex:auto}
