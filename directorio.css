@@ -60,3 +60,5 @@ main.view-hidden,.geo [hidden]{display:none!important}
 .g-map-side small{display:block;font-size:12px;font-weight:400;color:#48606f}
 @media(max-width:1049px){.g-map-side{display:none!important}}
 @media(max-width:560px){#search-view{padding-top:95px}.g-hero h1{font-size:21px}.g-bar button{flex:auto}.g-actions button{font-size:12px}.geo .g-check{padding:7px 8px}.g-map-help{bottom:188px}.geo button.primary{padding-inline:12px}}
+
+.geo .g-admin-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border:1px solid #007b85;border-radius:10px;color:#007b85;background:#fff;text-decoration:none;font-weight:700}.geo .g-admin-link:hover,.geo .g-admin-link:focus-visible{background:#e5f5f4;outline:2px solid #007b85;outline-offset:2px}
