@@ -97,9 +97,9 @@ if(!item.__full)return Geo.open(item.profile_slug);
                         <p class="text-xs text-slate-600 font-medium flex items-center"><i class="fa-solid fa-briefcase text-slate-400 w-5 text-center mr-2 text-sm"></i> ${item._laboral_clean === 'Buscando' ? 'Buscando Oportunidades' : escapeHTML(item._laboral_clean || '')}</p>
                     </div>
 <div id="geo-detail" class="geo"></div>
-                    ${window.MovidaServices?.profileHTML(item) || ''}
-                    ${window.MovidaCV?.profileHTML(item) || ''}
-                    ${(()=>{const a=window.MovidaAcademico.summary(item);return '<section class="mb-4 rounded-xl border border-teal-100 bg-teal-50/50 p-3"><h3 class="font-bold text-sm text-movida-teal">Formación declarada</h3>'+[['Carrera o área de formación',a.career],['Título obtenido',a.title],['Nivel académico',a.level],['Postgrado',a.postgrado],['Doctorado / postdoctorado',a.doctorado],['Área de desempeño',a.area],['Formación complementaria',a.complementaria],['Estudios en curso',a.enCurso]].filter(x=>x[1]).map(x=>'<p class="text-xs mt-1"><strong>'+escapeHTML(x[0])+':</strong> '+escapeHTML(x[1])+'</p>').join('')+'</section>';})()}
+                    <div data-geo-profile-section="servicios">${window.MovidaServices?.profileHTML(item) || ''}</div>
+                    <div data-geo-profile-section="cv">${window.MovidaCV?.profileHTML(item) || ''}</div>
+                    <div data-geo-profile-section="formacion">${(()=>{const a=window.MovidaAcademico.summary(item);return '<section class="mb-4 rounded-xl border border-teal-100 bg-teal-50/50 p-3"><h3 class="font-bold text-sm text-movida-teal">Formación declarada</h3>'+[['Carrera o área de formación',a.career],['Título obtenido',a.title],['Nivel académico',a.level],['Postgrado',a.postgrado],['Doctorado / postdoctorado',a.doctorado],['Área de desempeño',a.area],['Formación complementaria',a.complementaria],['Estudios en curso',a.enCurso]].filter(x=>x[1]).map(x=>'<p class="text-xs mt-1"><strong>'+escapeHTML(x[0])+':</strong> '+escapeHTML(x[1])+'</p>').join('')+'</section>';})()}
                     ${formacionAvanzadaHTML
                         ? `
                             <div class="mb-5 grid grid-cols-1 gap-2">
@@ -109,6 +109,7 @@ if(!item.__full)return Geo.open(item.profile_slug);
                         : ''
                     }
 
+                    </div>
                     <section class="member-contact-panel member-contact-feature" aria-labelledby="member-contact-title">
                         <div class="member-contact-heading">
                             <span class="member-contact-icon"><i class="fa-solid fa-comments" aria-hidden="true"></i></span>
