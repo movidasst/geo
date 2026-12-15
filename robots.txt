@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://directorio.movidasst.com/sitemap.xml
