@@ -36,7 +36,7 @@ function layout(){
  <div class="g-row"><button type="button" data-act="filters" aria-expanded="false" aria-controls="g-advanced">Filtros</button>${Object.entries(checks).filter(([k])=>['cv','ofrece','favoritos'].includes(k)).map(check).join('')}${btn('reset','Limpiar')}</div>
  <div id="g-advanced" hidden><div class="g-grid">${Object.entries(labels).map(([k,v])=>'<label>'+v+'<input maxlength="70" name="'+k+'" '+(k==='anos'?'type="number" min="0" max="80"':'')+'></label>').join('')}<label>Modalidad<select name="modalidad"><option value="">Todas</option>${opts(modes)}</select></label></div>
  <div class="g-row">${Object.entries(checks).filter(([k])=>!['cv','ofrece','favoritos'].includes(k)).map(check).join('')}</div>
- <fieldset><legend>Servicios que debe ofrecer</legend><div id="g-services" class="g-row"></div></fieldset></div></form></section>
+ <label>Ordenar resultados<select name="orden"><option value="">Relevancia</option><option value="experiencia">Experiencia</option><option value="recientes">Actualización reciente</option><option value="nombre">Nombre</option></select></label><fieldset><legend>Servicios que debe ofrecer</legend><div id="g-services" class="g-row"></div></fieldset></div></form></section>
  <div class="g-row g-bar"><h2 id="g-total" role="status">Buscando…</h2>${btn('share','Compartir búsqueda')}${btn('compare','Comparar (0)')}${btn('map','Ver en mapa')}${btn('board','Empresas y oportunidades')}</div>
  <div id="geo-notice" role="status"></div><div id="g-board" hidden></div><div class="g-cards" id="g-results"></div><div class="g-row g-pages" id="g-pages"></div>
  <dialog id="g-dialog"><form method="dialog"><button>Cerrar</button></form><div id="g-compare"></div></dialog>`;
@@ -106,15 +106,29 @@ async function open(slug){
 function detail(i){
  let x=i.extra||{},sheet=$('profile-sheet');sheet.inert=false;
  $('geo-detail').innerHTML=[['',x.titular],['Acerca de mí',x.bio],['Especialidades',x.especialidad],['Trayectoria',x.experiencia],['Experiencia',x.anos&&x.anos+' años'],['Sectores',x.sector],['Idiomas',x.idioma],['Disponibilidad',[x.proyectos&&'Proyectos',x.empleo&&'Empleo',x.viajes&&'Viajes'].filter(Boolean).join(' · ')],['Cursos aprobados en Moodle',i.cursos?.join(' · ')],['Ficha ampliada',i.actualizado&&new Date(i.actualizado).toLocaleDateString('es')]].filter(a=>a[1]).map(([k,v])=>'<h3>'+k+'</h3><p>'+e(v)+'</p>').join('')+btn('contact','Ver contacto','class="primary"')+' <a href="mailto:info@movidasst.com?subject=Revisar%20perfil%20'+encodeURIComponent(i.profile_slug)+'">Reportar perfil</a>';
+ const structured=x.trayectoria||{};
+ const groupLabels={puestos:'Experiencia laboral',estudios:'Formación',proyectos:'Proyectos',competencias:'Competencias',especialidades:'Especialidades'};
+ const fieldLabels={cargo:'Cargo',organizacion:'Organización',inicio:'Inicio',fin:'Fin',funciones:'Funciones',titulo:'Título',institucion:'Institución',fecha:'Fecha',nombre:'Proyecto',descripcion:'Descripción'};
+ for(const [key,label] of Object.entries(groupLabels)){
+ const list=structured[key];if(!Array.isArray(list)||!list.length)continue;
+ const block=document.createElement('section');block.className='g-box';
+ block.innerHTML='<h3>'+label+'</h3>'+list.map(v=>typeof v==='string'?'<p>'+e(v)+'</p>':v&&typeof v==='object'?'<div>'+Object.entries(fieldLabels).filter(([k])=>v[k]).map(([k,l])=>'<p><b>'+l+':</b> '+e(v[k])+'</p>').join('')+'</div>':'').join('');
+ $('geo-detail').append(block);
+ }
  const contact=sheet.querySelector('.member-contact-panel');$('geo-detail').querySelector('button').onclick=()=>contact.scrollIntoView({block:'center'});
  contact.addEventListener('click',ev=>{let t=ev.target.closest('a,button');if(t?.href?.startsWith('mailto:'))event('correo',[i.profile_slug]);else if(t?.id==='profile-whatsapp-username'||t?.href?.startsWith('https://wa.me'))event('whatsapp',[i.profile_slug])});
  if(x.acepta_contactos){
  const block=document.createElement('div');block.innerHTML=btn('ask','Solicitar contacto')+'<p role="status"></p>';block.querySelector('button').onclick=()=>GeoAccount.contact(i.profile_slug,block.querySelector('p'));$('geo-detail').append(block)
  }
  const closeBtn=sheet.querySelector('button');closeBtn.setAttribute('aria-label','Cerrar perfil');closeBtn.focus({preventScroll:true});$('profile-sheet-content').scrollTop=0;sheet.scrollTop=0;
- if(new URLSearchParams(location.search).get('p')===i.profile_slug){document.title=i._nombre_completo+' | La Movida de SST+';if(i.indexar){document.querySelector('meta[name=robots]').content='index,follow';document.querySelector('link[rel=canonical]').href=location.origin+'/?p='+encodeURIComponent(i.profile_slug);let ld=document.createElement('script');ld.id='g-schema';ld.type='application/ld+json';ld.textContent=JSON.stringify({'@context':'https://schema.org','@type':'ProfilePage',mainEntity:{'@type':'Person',name:i._nombre_completo,jobTitle:x.titular||i.carrera}});document.head.append(ld)}}
+ if(new URLSearchParams(location.search).get('p')===i.profile_slug){
+ document.title=i._nombre_completo+' | La Movida de SST+';
+ document.querySelector('meta[name=robots]').content='noindex,follow';
+ document.querySelector('link[rel=canonical]').href=location.origin+'/';
+ document.getElementById('g-schema')?.remove();
+ }
 }
-function close(){op++;clearTimeout(window.geoProfileTimer);let s=$('profile-sheet');if(!s.inert){s.inert=true;lastFocus?.focus({preventScroll:true});if(new URLSearchParams(location.search).has('p')){history.replaceState({},'',location.pathname+location.hash);document.title='Directorio de Profesionales y Servicios de SST | La Movida SST+';document.querySelector('link[rel=canonical]').href=location.origin+'/';document.querySelector('meta[name=robots]').content='index,follow';document.getElementById('g-schema')?.remove()}}}
+function close(){op++;clearTimeout(window.geoProfileTimer);let s=$('profile-sheet');if(!s.inert){s.inert=true;lastFocus?.focus({preventScroll:true});if(new URLSearchParams(location.search).has('p')){history.replaceState({},'',location.pathname+location.hash);document.title='Directorio de Profesionales y Servicios de SST | La Movida SST+';document.querySelector('link[rel=canonical]').href=location.origin+'/';document.querySelector('meta[name=robots]').content='index,follow,max-image-preview:large';document.getElementById('g-schema')?.remove()}}}
 document.addEventListener('keydown',ev=>{if($('profile-sheet').inert)return;if(ev.key==='Escape')cerrarTodosLosPaneles();if(ev.key==='Tab'){const els=[...$('profile-sheet').querySelectorAll('button:not(:disabled),a[href],input')].filter(n=>n.getClientRects().length);if(document.activeElement===els[ev.shiftKey?0:els.length-1]){ev.preventDefault();els[ev.shiftKey?els.length-1:0]?.focus()}}});
 function printDoc(title,html){
  const w=window.open('','_blank');if(!w)return alert('Permite abrir la ventana de impresión.');
@@ -128,16 +142,28 @@ async function refresh(){
  $('g-net').textContent=fmt(s.perfiles)+' PROFESIONALES  ·  '+Object.keys(s.paises).length+' PAÍSES';
  const p=$('g-form').elements.pais,prev=p.value;p.innerHTML='<option value="">Todos los países</option>'+opts(Object.fromEntries(Object.entries(s.paises).sort((a,b)=>String(a[1]).localeCompare(b[1],'es'))));p.value=prev;
  $('g-board').innerHTML='<h2>Empresas y oportunidades</h2><p>Envía tu publicación desde Mi perfil. Cada aviso pasa por revisión.</p>'+s.tablero.map(r=>'<section class="g-box"><b>'+e(r.tipo)+' · '+e(r.titulo)+'</b><p>'+e(r.detalle)+'</p>'+btn('board-open',e(r.nombre),'data-slug="'+e(r.slug)+'"')+'</section>').join('');
+ if(typeof GeoAccount!=='undefined')GeoAccount.publicJobs($('g-board'));
  const rows=[['Perfiles',s.perfiles],['Con fotografía',s.foto],['Con carrera',s.carrera],['Con currículum',s.cv],['Con servicios',s.servicios],['Disponibles para proyectos',s.proyectos],['Fichas ampliadas en 12 meses',s.actualizados],...Object.entries(distribution||{}),...Object.entries(s.altas||{}).sort().map(([k,n])=>['Altas '+k,n]),...Object.entries(s.oferta||{}).map(([k,n])=>['Servicio · '+k,n])];
  const html='<p>Red mundial · '+new Date().toLocaleDateString('es')+'</p>'+rows.map(([k,v])=>'<p>'+e(k)+' <b>'+(v<5?'Menos de 5':fmt(v))+'</b></p>').join('')+'<small>Se omiten meses y categorías con menos de cinco registros.</small>';
  $('geo-stats').innerHTML='<details class="g-box"><summary>Oferta, crecimiento y calidad de perfiles · Mundo</summary>'+html+'<div class="g-row">'+btn('csv','CSV para Excel')+btn('pdf','Imprimir / PDF')+'</div></details>';
  $('geo-stats').querySelector('[data-act=csv]').onclick=()=>download('directorio.csv','\uFEFFIndicador;Cantidad\r\n'+rows.filter(a=>a[1]>=5).map(([k,v])=>'"'+k.replaceAll('"','""')+'";'+v).join('\r\n'),'text/csv;charset=utf-8');
- $('geo-stats').querySelector('[data-act=pdf]').onclick=()=>printDoc('Indicadores del Directorio',html)
+ $('geo-stats').querySelector('[data-act=pdf]').onclick=()=>printDoc('Indicadores del Directorio',html);
+ const mount=document.createElement('details');mount.className='g-box';mount.innerHTML='<summary>Estadísticas por territorio, sector y especialidad</summary><p role="status">Abre para consultar.</p>'; $('geo-stats').append(mount);
+ let loaded=false;mount.addEventListener('toggle',async()=>{if(!mount.open||loaded)return;loaded=true;const status=mount.querySelector('[role=status]');status.textContent='Consultando indicadores…';
+ try{const report=await rpc('geo_informe');if(!mount.isConnected)return;const sections=[['Altas mensuales',report.altas,'mes','altas'],['Territorios',report.territorios,'region','n'],['Sectores',report.sectores,'sector','n'],['Especialidades',report.especialidades,'nombre','n'],['Demanda',report.demanda,'categoria','n']];
+ status.textContent='Datos agregados. Las categorías pequeñas pueden estar excluidas por privacidad.';
+ const rows=[];for(const [label,items,key,value] of sections){const section=document.createElement('section');section.innerHTML='<h3>'+label+'</h3>'+((items||[]).length?(items||[]).map(v=>{const name=[v.pais,v[key]].filter(Boolean).join(' · ');rows.push([label,name,v[value]]);return '<p>'+e(name)+' · '+fmt(v[value])+'</p>'}).join(''):'<p>Sin datos suficientes.</p>');mount.append(section)}
+ if(report.retencion!=null){const p=document.createElement('p');p.textContent='Retención: '+report.retencion+' %';mount.append(p)}
+ const exp=document.createElement('button');exp.type='button';exp.textContent='Descargar CSV de estadísticas';exp.onclick=()=>download('geo-estadisticas.csv','\uFEFFGrupo;Categoría;Cantidad\r\n'+rows.map(row=>row.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(';')).join('\r\n'),'text/csv;charset=utf-8');mount.append(exp);
+ }catch{loaded=false;status.textContent='No se pudieron consultar los indicadores. Cierra y vuelve a abrir esta sección.'}});
+
 }
 async function init(){
  layout();resolve();if('serviceWorker' in navigator&&location.pathname==='/'&&!window.__geoMiMovidaEmbedAllowed)navigator.serviceWorker.register('/geo-offline.js').catch(()=>{});
  const params=new URLSearchParams(location.search);
  await Promise.allSettled([refresh(),rpc('catalogo_servicios_sst').then(data=>{$('g-services').innerHTML=data.map(c=>'<label class="g-check"><input type="checkbox" name="servicios" value="'+e(c.codigo)+'">'+e(c.nombre)+'</label>').join('')})]);
+ const form=$('g-form');
+ rpc('geo_opciones').then(o=>{for(const [name,values] of [['especialidad',(o.especialidades||[]).map(v=>v.nombre)],['profesion',o.profesiones||[]],['zona',[...new Set((o.zonas||[]).flatMap(v=>[v.estado,v.municipio]).filter(Boolean))]]]){const el=form.elements[name];if(!el)continue;const list=document.createElement('datalist');list.id='geo-options-'+name;for(const v of values){const item=document.createElement('option');item.value=v;list.append(item)}el.setAttribute('list',list.id);form.append(list)}}).catch(()=>{});
  for(const el of $('g-form').elements){if(!el.name||!params.has(el.name))continue;if(el.type==='checkbox')el.checked=params.getAll(el.name).includes(el.value);else el.value=params.get(el.name);if(el.closest('#g-advanced')){$('g-advanced').hidden=false;root.querySelector('[data-act=filters]').setAttribute('aria-expanded','true')}}
  if((current==='search-view'||!current)&&!seq)search()
 }
