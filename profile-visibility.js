@@ -29,7 +29,7 @@ function mount(root,person,own=false){
  function show(d){if(!d||typeof d.likes!=="number")throw Error("Perfil no disponible");if(typeof d.liked==="boolean")liked=d.liked;count.textContent=Number(d.likes).toLocaleString("es")+" Me gusta";}
  if(!own){row.append(btn);paint();}
  const a=document.createElement("a");a.className="inline-flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-bold text-movida-teal min-h-[44px]";a.href=own?"https://www.movidasst.com/mi-movida/#/visibilidad":"https://www.movidasst.com/mi-movida/?reaccion="+encodeURIComponent(slug)+"#/visibilidad";a.target="_blank";a.rel="noopener noreferrer";a.textContent=own?"Ver mis estadísticas":"Reconocer como integrante";row.append(a);
- const p=document.createElement("p");p.className="mt-2 text-[11px] text-slate-500";p.textContent=own?"Consulta el desglose de Me gusta, visitas, CV y compartidos.":"Puedes dar o retirar tu Me gusta sin registrarte. Se guarda un identificador aleatorio en tu navegador. No es una evaluación profesional ni genera XP.";section.append(p,status);root.append(section);
+ const p=document.createElement("p");p.className="mt-2 text-[11px] text-slate-500";p.textContent=own?"Consulta el desglose de Me gusta, visitas, CV y compartidos.":"";if(own)section.append(p);section.append(status);root.append(section);
  async function refresh(){
  if(busy||!section.isConnected)return;
  busy=true;paint();
