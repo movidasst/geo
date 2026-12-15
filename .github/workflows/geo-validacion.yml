@@ -20,3 +20,5 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: node verificar.mjs
       - run: npm test
+
+      - run: node tests/geo-browser.mjs
