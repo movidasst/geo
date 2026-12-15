@@ -65,7 +65,7 @@ const GeoAccount=(()=>{
  try{await call('contactar',{slug,detalle});status.textContent='Solicitud enviada al buzón del integrante.'}catch{status.textContent='No se pudo enviar. Revisa tu perfil y el límite diario de cinco solicitudes.'}
  }
 
- const panelCall=(op,d={})=>rpc('geo_panel',{...auth(),op,d});
+ const panelCall=(op,d={})=>adminMode?rpc('geo_admin_panel',{op,d}):rpc('geo_panel',{...auth(),op,d});
  const jobFields={cargo:'Cargo',empresa:'Empresa',pais:'País',region:'Estado o región',ciudad:'Ciudad',modalidad:'Modalidad',contrato:'Tipo de contrato',experiencia:'Experiencia requerida',formacion:'Formación requerida',sector:'Sector industrial',salario:'Remuneración (opcional)',descripcion:'Descripción',cierre:'Fecha de cierre'};
  const mandatory=new Set(['cargo','empresa','pais','modalidad','contrato','experiencia','formacion','descripcion','cierre']);
  function jobInfo(j){const d=j.datos||{};return '<h3>'+e(d.cargo)+'</h3><p><b>'+e(d.empresa)+'</b> · '+e([d.ciudad,d.region,d.pais].filter(Boolean).join(', '))+'</p><p>'+e([d.modalidad,d.contrato,d.salario].filter(Boolean).join(' · '))+'</p><p style="white-space:pre-wrap">'+e(d.descripcion)+'</p><p>Formación: '+e(d.formacion)+' · Experiencia: '+e(d.experiencia)+'</p><p>Cierre: '+e(j.vence||d.cierre)+'</p>';}
@@ -86,7 +86,7 @@ const GeoAccount=(()=>{
   }).catch(()=>{if(section.isConnected)status.textContent='No se pudieron consultar las vacantes. Vuelve a abrir la búsqueda.'});
  }
  async function loadPanel(){
-  const mount=root.querySelector('#geo-panel-extra');if(!mount||!auth)return;
+  const mount=root.querySelector('#geo-panel-extra');if(!mount||(!auth&&!adminMode))return;
   const id=session;mount.textContent='Cargando bolsa de empleo y trayectoria…';
   try{const p=await panelCall('inicio');if(id!==session||!mount.isConnected)return;if(adminMode&&!['general','moderador','editor','consulta'].includes(p.rol)){logout();throw Error('Acceso restringido');}renderPanel(mount,p,id);}
   catch(err){if(id===session&&mount.isConnected){mount.textContent='No se pudo cargar la bolsa de empleo y trayectoria. ';const retry=document.createElement('button');retry.type='button';retry.textContent='Reintentar';retry.onclick=loadPanel;mount.append(retry)}}
@@ -139,17 +139,13 @@ const GeoAccount=(()=>{
   }).catch(()=>{admin.querySelector('div').textContent='No se pudieron cargar los datos administrativos.'});
  }
 
- async function loginAdmin(identity,code){
+ async function loginAdmin(){
  const id=++session;adminMode=true;auth=null;root.replaceChildren();
  try{
- const result=await rpc('geo_admin_acceso',{p_identidad:identity,p_codigo:code});
- if(id!==session)return false;
- if(!result?.ok||!result.documento||!result.pais_iso2)throw Error('Credenciales incorrectas o acceso no autorizado. Si hiciste varios intentos, inténtalo más tarde.');
- auth=()=>({p_documento:result.documento,p_codigo:code,p_pais_iso2:result.pais_iso2});
  const p=await panelCall('inicio');
  if(id!==session)return false;
  if(!['general','moderador','editor','consulta'].includes(p.rol))throw Error('Acceso no autorizado.');
- const h=document.createElement('h2');h.textContent='Administración · '+result.nombre;root.append(h);
+ const h=document.createElement('h2');h.textContent='Administración · '+(p.nombre||'Administrador');root.append(h);
  const mount=document.createElement('section');mount.id='geo-panel-extra';root.append(mount);
  renderPanel(mount,p,id);return true;
  }catch(err){if(id===session){auth=null;adminMode=false;root.replaceChildren()}throw err}
