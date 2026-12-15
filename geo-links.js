@@ -58,13 +58,6 @@ const requestedPhoto = String(params.get('foto') || '').trim();
 
     // Ante coincidencias ambiguas, ofrecer la búsqueda sin mostrar un perfil ajeno.
     Geo.findName(target);return true;
-    const search = document.getElementById('filtro-nombre');
-    if (search) {
-      if (typeof switchTab === 'function') switchTab('search-view');
-      search.value = target;
-      if (typeof buscarNombreLive === 'function') buscarNombreLive(target);
-    }
-    return true;
   }
 
   let attempts = 0;

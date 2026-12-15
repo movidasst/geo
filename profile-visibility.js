@@ -9,7 +9,7 @@ function visitor(){
  try{let v=JSON.parse(localStorage.getItem("movida_visibility_daily")||"null");if(v?.day===day&&/^[0-9a-f-]{36}$/.test(v.id))return v.id;v={day,id:crypto.randomUUID()};localStorage.setItem("movida_visibility_daily",JSON.stringify(v));return v.id;}catch{return visitorMemory||(visitorMemory=crypto.randomUUID());}
 }
 async function rpc(name,args){const r=await fetch(base+"/rest/v1/rpc/"+name,{method:"POST",headers:{apikey:key,authorization:"Bearer "+key,"content-type":"application/json"},body:JSON.stringify(args),credentials:"omit",cache:"no-store",referrerPolicy:"no-referrer",keepalive:true});if(!r.ok)throw Error("visibility unavailable");return r.json();}
-function event(slug,kind){if(!valid(slug)||!["visit","cv","share"].includes(kind))return;try{void rpc("profile_visibility_event_v1",{p_slug:slug,p_kind:kind,p_visitor:visitor()}).catch(()=>{});}catch{}}
+function event(slug,kind){if(kind==="descarga"&&valid(slug)){void rpc('geo_evento',{tipo_evento:kind,slugs:[slug]}).catch(()=>{});return;}if(!valid(slug)||!["visit","cv","share"].includes(kind))return;try{void rpc("profile_visibility_event_v1",{p_slug:slug,p_kind:kind,p_visitor:visitor()}).catch(()=>{});}catch{}}
 const guestKey="movida_guest_reaction_v1";
 const guestUuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 function guest(create=false){

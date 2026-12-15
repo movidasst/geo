@@ -57,7 +57,7 @@ async function init(){
   const photo=safePhoto(data.photo);
   if(photo){const img=new Image();img.alt="";img.referrerPolicy="no-referrer";img.onload=()=>$("avatar").replaceChildren(img);img.src=photo;}
   if(data.updated_at){const date=new Date(data.updated_at);if(!Number.isNaN(+date))setText("updated","Actualizado el "+new Intl.DateTimeFormat("es",{dateStyle:"medium"}).format(date));}
-  const slug=String(data.profile_slug||"");
+  const slug=String(data.profile_slug||"");$("download").addEventListener("click",()=>window.MovidaVisibility?.event(slug,"descarga"),{once:true});
   $("profile").href=slug.length<=134&&/^[a-z0-9]+(-[a-z0-9]+)*(--[a-z0-9]+)?$/.test(slug)?"../?p="+encodeURIComponent(slug):"../?cvperfil="+encodeURIComponent(token);$("profile").hidden=false;$("share").disabled=false;setText("feedback","");
   if(data.source==="link"){$("external").addEventListener("click",()=>window.MovidaVisibility?.event(slug,"cv"),{once:true});$("external").href=url;$("external").hidden=false;$("externalNote").hidden=false;return;}
   $("reader").hidden=false;$("native").href=url;$("native").addEventListener("click",()=>window.MovidaVisibility?.event(slug,"cv"),{once:true});

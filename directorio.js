@@ -55,6 +55,7 @@ async function search(n=0){
  results=r.items; $('g-total').textContent=fmt(r.total)+(r.total===1?' profesional':' profesionales');
  $('g-results').innerHTML=results.map(card).join('')||'<p class="g-box">'+(filters.slugs?'Guarda perfiles con el botón Favorito o revisa tus filtros.':'Prueba con otra especialidad o amplía la zona de búsqueda.')+'</p>';
  $('g-pages').innerHTML=r.total>24?(n?btn('prev','Anterior'):'')+' Página '+(n+1)+' de '+Math.ceil(r.total/24)+(24*(n+1)<r.total?btn('next','Siguiente'):''):'';
+ if(n===0&&current==='search-view'&&Object.keys(filters).length&&!filters.slugs)rpc('geo_demanda',{codigos:filters.servicios||[],vacia:r.total===0}).catch(()=>{});
  if(results.length&&current==='search-view'&&!new URLSearchParams(location.search).has('p'))event('vista_busqueda',results.map(x=>x.slug));
  }catch{if(id===seq){$('g-total').textContent='No se pudieron cargar los resultados';$('g-results').innerHTML=btn('retry','Reintentar');$('g-pages').replaceChildren()}}
  finally{if(id===seq)$('g-results').removeAttribute('aria-busy')}
@@ -72,11 +73,11 @@ async function act(b){
  if(a==='board')toggle('g-board');
  if(a==='open')open(r.slug);
  if(a==='board-open')open(b.dataset.slug);
- if(a==='reset'){form.reset();selected.clear();root.querySelector('[data-act=compare]').textContent='Comparar (0)';history.replaceState({},'',location.pathname+'#/buscar');search()}
+ if(a==='reset'){form.reset();subset=null;selected.clear();root.querySelector('[data-act=compare]').textContent='Comparar (0)';history.replaceState({},'',location.pathname+'#/buscar');search()}
  if(a==='retry')search(page);
  if(a==='next'||a==='prev'){await search(page+(a==='next'?1:-1));$('g-total').scrollIntoView({block:'center'})}
  if(a==='save'){
- const set=saved(),is=set.has(r.slug);if(!is&&set.size>=100)return ping('Máximo de 100 favoritos.');
+ if(!r)return;const set=saved(),is=set.has(r.slug);if(!is&&set.size>=100)return ping('Máximo de 100 favoritos.');
  if(is)set.delete(r.slug);else set.add(r.slug);
  if(account){b.disabled=true;try{await GeoAccount.saveFav([...set])}catch{is?set.add(r.slug):set.delete(r.slug);return ping('No se guardó el cambio. Intenta nuevamente.')}finally{b.disabled=false}}
  else try{localStorage.geoFav=JSON.stringify([...set])}catch{ping('El favorito solo se conservará durante esta visita.')}
@@ -89,7 +90,7 @@ async function act(b){
  if(a==='share'){if(form.elements.favoritos.checked)return ping('Los favoritos son privados. Desmarca esa opción para compartir filtros.');
  const url=new URL('/',location.origin);for(let [k,v] of new FormData(form))if(v)url.searchParams.append(k,v);url.hash='/buscar';
  try{await navigator.clipboard.writeText(url.href);ping('Enlace de búsqueda copiado.')}catch{ping(url.href)}}
- if(a==='map'){if(!results.length)return ping('Primero busca profesionales.');subset=new Set(results.map(r=>r.slug));restablecerFiltrosAvanzados();switchTab('map-view')}
+ if(a==='map'){if(!results.length)return ping('Primero busca profesionales.');const key=seq;b.disabled=true;try{const values=read();const ids=Object.keys(values).length?await rpc('geo_resultados_mapa',{f:values}):null;if(seq!==key)return;subset=ids?new Set(ids):null;restablecerFiltrosAvanzados();switchTab('map-view')}catch{ping('No se pudo aplicar la búsqueda al mapa. Intenta nuevamente.')}finally{b.disabled=false}}
 }
 let subset=null;
 root.addEventListener('click',ev=>{const b=ev.target.closest('button[data-act]');if(b)act(b)});
@@ -106,10 +107,15 @@ function detail(i){
  $('geo-detail').innerHTML=[['',x.titular],['Acerca de mí',x.bio],['Especialidades',x.especialidad],['Trayectoria',x.experiencia],['Experiencia',x.anos&&x.anos+' años'],['Sectores',x.sector],['Idiomas',x.idioma],['Disponibilidad',[x.proyectos&&'Proyectos',x.empleo&&'Empleo',x.viajes&&'Viajes'].filter(Boolean).join(' · ')],['Cursos aprobados en Moodle',i.cursos?.join(' · ')],['Ficha ampliada',i.actualizado&&new Date(i.actualizado).toLocaleDateString('es')]].filter(a=>a[1]).map(([k,v])=>'<h3>'+k+'</h3><p>'+e(v)+'</p>').join('')+btn('contact','Ver contacto','class="primary"')+' <a href="mailto:info@movidasst.com?subject=Revisar%20perfil%20'+encodeURIComponent(i.profile_slug)+'">Reportar perfil</a>';
  const contact=sheet.querySelector('.member-contact-panel');$('geo-detail').querySelector('button').onclick=()=>contact.scrollIntoView({block:'center'});
  contact.addEventListener('click',ev=>{let t=ev.target.closest('a,button');if(t?.href?.startsWith('mailto:'))event('correo',[i.profile_slug]);else if(t?.id==='profile-whatsapp-username'||t?.href?.startsWith('https://wa.me'))event('whatsapp',[i.profile_slug])});
+ if(x.acepta_contactos){
+ const block=document.createElement('div');block.innerHTML=btn('ask','Solicitar contacto')+'<p role="status"></p>';block.querySelector('button').onclick=()=>GeoAccount.contact(i.profile_slug,block.querySelector('p'));$('geo-detail').append(block)
+ }
+ $('geo-detail').insertAdjacentHTML('beforeend','<div class="g-row">'+btn('verify','Verificar membresía')+'</div>');
+ $('geo-detail').querySelector('[data-act=verify]').onclick=()=>{cerrarTodosLosPaneles();switchTab('credencial-view');$('btn-tab-validator').click()};
  const closeBtn=sheet.querySelector('button');closeBtn.setAttribute('aria-label','Cerrar perfil');closeBtn.focus({preventScroll:true});$('profile-sheet-content').scrollTop=0;sheet.scrollTop=0;
  if(new URLSearchParams(location.search).get('p')===i.profile_slug){document.title=i._nombre_completo+' | La Movida de SST+';if(i.indexar){document.querySelector('meta[name=robots]').content='index,follow';document.querySelector('link[rel=canonical]').href=location.origin+'/?p='+encodeURIComponent(i.profile_slug);let ld=document.createElement('script');ld.type='application/ld+json';ld.textContent=JSON.stringify({'@context':'https://schema.org','@type':'ProfilePage',mainEntity:{'@type':'Person',name:i._nombre_completo,jobTitle:x.titular||i.carrera}});document.head.append(ld)}}
 }
-function close(){op++;let s=$('profile-sheet');if(!s.inert){s.inert=true;lastFocus?.focus({preventScroll:true})}}
+function close(){op++;clearTimeout(window.geoProfileTimer);let s=$('profile-sheet');if(!s.inert){s.inert=true;lastFocus?.focus({preventScroll:true})}}
 document.addEventListener('keydown',ev=>{if($('profile-sheet').inert)return;if(ev.key==='Escape')cerrarTodosLosPaneles();if(ev.key==='Tab'){const els=[...$('profile-sheet').querySelectorAll('button:not(:disabled),a[href],input')].filter(n=>n.getClientRects().length);if(document.activeElement===els[ev.shiftKey?0:els.length-1]){ev.preventDefault();els[ev.shiftKey?els.length-1:0]?.focus()}}});
 function printDoc(title,html){
  const w=window.open('','_blank');if(!w)return alert('Permite abrir la ventana de impresión.');
@@ -130,26 +136,40 @@ async function refresh(){
  $('geo-stats').querySelector('[data-act=pdf]').onclick=()=>printDoc('Indicadores del Directorio',html)
 }
 async function init(){
- layout();resolve();
+ layout();resolve();if('serviceWorker' in navigator&&location.pathname==='/'&&!window.__geoMiMovidaEmbedAllowed)navigator.serviceWorker.register('/geo-offline.js').catch(()=>{});
  const params=new URLSearchParams(location.search);
  await Promise.allSettled([refresh(),rpc('catalogo_servicios_sst').then(data=>{$('g-services').innerHTML=data.map(c=>'<label class="g-check"><input type="checkbox" name="servicios" value="'+e(c.codigo)+'">'+e(c.nombre)+'</label>').join('')})]);
  for(const el of $('g-form').elements){if(!el.name||!params.has(el.name))continue;if(el.type==='checkbox')el.checked=params.getAll(el.name).includes(el.value);else el.value=params.get(el.name);if(el.closest('#g-advanced')){$('g-advanced').hidden=false;root.querySelector('[data-act=filters]').setAttribute('aria-expanded','true')}}
- if(current==='search-view'||!current)search()
+ if((current==='search-view'||!current)&&!seq)search()
 }
 function ensureMapData(){return bulk??=fetchYProcesarDatos().finally(()=>{bulk=null})}
 function mapError(){failed=true;if(current==='map-view'){switchTab('search-view');ping('El mapa no está disponible. Puedes consultar el listado.')}}
 function library(src){return new Promise((ok,no)=>{let s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.append(s)})}
 function tab(id){
  current=id;
- if(id==='search-view'&&seq===0&&$('g-form'))search();
+ if(id==='search-view'&&seq===0&&$('g-form')&&summary.perfiles)search();
  if(id==='dashboard-view'||id==='map-view'){
  if(id==='map-view'&&failed){setTimeout(mapError);return}
  ready.then(()=>{if(!globalData.length)ensureMapData();else if(id==='map-view')aplicarFiltrosGlobales()});
  if(id==='dashboard-view')chartPromise??=library('https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js').then(()=>library('https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0')).then(()=>{if(globalGenData)dibujarGraficos(globalGenData,globalLabData,globalEdadData)}).catch(()=>{chartPromise=null});
  }
- if(id==='map-view')$('g-map-reset').textContent=subset?'Ver toda la red · Mostrando esta página':'Vista mundial';
+ if(id==='map-view')$('g-map-reset').textContent=subset?'Quitar filtros de búsqueda':'Vista mundial';
+}
+const side=document.createElement('aside');side.className='geo g-map-side';side.hidden=true;$('map-view').append(side);
+function sideList(list){
+ if(current!=='map-view'||innerWidth<1050){side.hidden=true;return}
+ let n=0;side.hidden=false;
+ function paint(){
+ side.innerHTML='<div class="g-row"><h3>'+fmt(list.length)+' perfiles</h3>'+btn('hide','Ocultar')+'</div>'+list.slice(n,n+12).map((i,j)=>'<button data-act="profile" data-pos="'+(j+n)+'">'+e(i._nombre_completo)+'<small>'+e(i._profesion_clean)+' · '+e(place(i))+'</small></button>').join('')+'<div class="g-row">'+(n?btn('previous','Anterior'):'')+(n+12<list.length?btn('more','Siguiente'):'')+'</div>';
+ side.scrollTop=0
+ }
+ side.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;
+ if(b.dataset.act==='profile')open(list[Number(b.dataset.pos)].profile_slug);
+ if(b.dataset.act==='hide')side.hidden=true;
+ if(['more','previous'].includes(b.dataset.act)){n+=b.dataset.act==='more'?12:-12;paint()}}
+ paint()
 }
 const mapTools=document.createElement('div');mapTools.className='geo g-map-help';mapTools.innerHTML='<button id="g-map-reset">Vista mundial</button> Ubicaciones aproximadas';$('map-view').append(mapTools);
 $('g-map-reset').onclick=()=>{subset=null;restablecerFiltrosAvanzados();aplicarFiltrosGlobales();map?.setView([12,-45],2);$('g-map-reset').textContent='Vista mundial'};
-return {ready,init,tab,mapError,open,close,detail,photo,link,ensureMapData,inMap:i=>!subset||subset.has(i.profile_slug),findName:q=>{$('g-form').elements.q.value=q;search()},rpc,event,e,btn,printDoc,download,refresh,search,loginFav:f=>{account=f?new Set(f):null;if($('g-form'))search()},summary:()=>summary}
+return {sideList,ready,init,tab,mapError,open,close,detail,photo,link,ensureMapData,inMap:i=>!subset||subset.has(i.profile_slug),findName:q=>{$('g-form').elements.q.value=q;search()},rpc,event,e,btn,printDoc,download,refresh,search,loginFav:f=>{account=f?new Set(f):null;if($('g-form'))search()},summary:()=>summary}
 })();

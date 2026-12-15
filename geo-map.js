@@ -442,7 +442,7 @@ mostrarErrorVisible('Directorio','No se pudieron actualizar los datos. Intenta d
             document.getElementById('advanced-filters-sheet').classList.add('translate-y-full');
             document.getElementById('profile-sheet').classList.add('translate-y-full');
             document.getElementById('ui-backdrop').classList.add('opacity-0');
-            setTimeout(() => document.getElementById('ui-backdrop').classList.add('hidden'), 300);
+            setTimeout(() => {if(document.getElementById('ui-backdrop').classList.contains('opacity-0'))document.getElementById('ui-backdrop').classList.add('hidden')},300);
         }
 
         function restablecerFiltrosAvanzados() {
@@ -506,7 +506,7 @@ mostrarErrorVisible('Directorio','No se pudieron actualizar los datos. Intenta d
         function esRegistroBaseValido(item) {
             if (!item) return false;
             const pais = String(item.pais_iso2 || 'VE').trim();
-            return Boolean(pais && (pais !== 'VE' || String(item.estado || '').trim()));
+            return Boolean(pais);
         }
 
         function cumpleFiltrosDirectorio(item, { omitirNombre = false } = {}) {
@@ -528,7 +528,7 @@ mostrarErrorVisible('Directorio','No se pudieron actualizar los datos. Intenta d
             actualizarResumenFiltrosDirectorio();
             const registrosBaseFiltrados = globalData.filter(item => Geo.inMap(item) && cumpleFiltrosDirectorio(item));
 
-            if (!map || !markersCluster) {
+            Geo.sideList(registrosBaseFiltrados);if (!map || !markersCluster) {
                 const countEl = document.getElementById('map-visible-count');
                 if (countEl) countEl.textContent = String(registrosBaseFiltrados.length);
                 const paisesEl = document.getElementById('map-visible-countries');

@@ -219,7 +219,7 @@ Geo.detail(item);
             }
 
             document.getElementById('ui-backdrop').classList.remove('hidden');
-            setTimeout(() => { document.getElementById('ui-backdrop').classList.remove('opacity-0'); document.getElementById('profile-sheet').classList.remove('translate-y-full'); }, 10);
+            window.geoProfileTimer=setTimeout(() => { document.getElementById('ui-backdrop').classList.remove('opacity-0'); document.getElementById('profile-sheet').classList.remove('translate-y-full'); }, 10);
             
             const baseCoords = coordenadasIntegrante(item);
             if (baseCoords && map && location.hash==='#/mapa') {
