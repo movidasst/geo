@@ -65,7 +65,7 @@ window.mockRole='general';assert.equal(await window.account.loginAdmin(),true);a
 assert.equal(document.querySelector('#geo-admin-panel').open,true);
 assert.ok(calls.some(x=>x.name==='geo_admin_panel'&&x.args.op==='inicio'&&!('p_codigo' in x.args)));
 window.account.logout();assert.equal(document.getElementById('geo-cuenta').children.length,0);
-const directory=readFileSync('directorio.js','utf8');assert.ok(directory.includes('href="/admin/"'));assert.ok(!directory.includes('Empresas y oportunidades'));
+const directory=readFileSync('directorio.js','utf8');assert.ok(readFileSync('index.html','utf8').includes('href="/admin/"'));assert.ok(!directory.includes('Empresas y oportunidades'));
 const adminPage=readFileSync('admin/index.html','utf8');assert.match(adminPage,/Correo administrativo/);assert.match(adminPage,/name="clave" type="password"/);
 await window.happyDOM.abort();
 console.log('GEO: empleo, autorización de postulación, escape de texto, trayectoria y administración verificados con datos simulados.');

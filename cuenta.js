@@ -34,6 +34,7 @@ const GeoAccount=(()=>{
  root.querySelector('#g-post').onsubmit=ev=>{ev.preventDefault();update('enviar',Object.fromEntries(new FormData(ev.target)))};
  loadPanel();
  const jobs=root.querySelector('#geo-member-jobs');if(jobs)publicJobs(jobs);
+ window.GeoDesign?.account(root);
  }
  async function update(action,d){
  const id=session;root.inert=true;
@@ -46,7 +47,7 @@ const GeoAccount=(()=>{
  if(a==='sender')Geo.open(b.dataset.slug);
  if(a==='cerrar'&&confirm('¿Retirar o archivar esta solicitud?'))update('cerrar',{id:b.parentElement.dataset.id});
  if(a==='card')geoCard(data.profile_slug,root.querySelector('[role=status]'));if(a==='cv')cv();if(a==='preview')Geo.open(data.profile_slug);
- if(a==='cred')document.dispatchEvent(new Event('geo-print-credential'));
+ if(a==='cred'){window.GeoDesign?.showMemberTab('credencial');requestAnimationFrame(()=>document.dispatchEvent(new Event('geo-print-credential')));}
  if(a==='export')download('mis-datos.json',JSON.stringify({nombre:name(),correo:data.correo,grado:data.grado,carrera:data.carrera,perfil:state.datos,interacciones:state.estadisticas},null,2),'application/json');
  if(['publicado','archivado'].includes(a)&&confirm(a==='publicado'?'¿Publicar este aviso en el Directorio?':'¿Archivar esta solicitud?'))update('moderar',{id:b.parentElement.dataset.id,estado:a})
  };
@@ -119,8 +120,11 @@ const GeoAccount=(()=>{
   tf.onsubmit=ev=>{ev.preventDefault();const trayectoria={};for(const g in groups)trayectoria[g]=[...tf.querySelectorAll('fieldset[data-group='+g+']')].map(el=>Object.fromEntries([...el.querySelectorAll('[data-field]')].map(input=>[input.dataset.field,input.value.trim()]))).filter(v=>Object.values(v).some(Boolean));for(const g of ['competencias','especialidades'])trayectoria[g]=tf.elements[g].value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,60);action('trayectoria',{acepto:tf.elements.acepto.checked,trayectoria},tf.querySelector('button.primary'))};
   const preferences=document.createElement('details');preferences.className='g-box';preferences.innerHTML='<summary>Preferencias de empleo</summary><form><label>Áreas de interés<textarea name="empleos" maxlength="1000">'+e(Array.isArray(prefs.empleos)?prefs.empleos.join(', '):'')+'</textarea></label><label class="g-check"><input type="checkbox" name="alertas" '+(prefs.alertas===true?'checked':'')+'> Guardar preferencia de recibir avisos de empleo</label><p>La preferencia queda guardada; el envío automático de avisos aún no está habilitado.</p><button class="primary">Guardar preferencias</button></form>';mount.insertBefore(preferences,msg);
   const pf=preferences.querySelector('form');pf.onsubmit=ev=>{ev.preventDefault();action('preferencias',{empleos:pf.elements.empleos.value.split(',').map(v=>v.trim()).filter(Boolean),alertas:pf.elements.alertas.checked},pf.querySelector('button'))};
-  const admin=mount.querySelector('#geo-admin-panel');if(admin)panelCall('admin').then(a=>{if(id!==session||!admin.isConnected)return;const box=admin.querySelector('div');box.innerHTML='<p>Rol: '+e(a.rol)+' · Integrantes: '+e(a.folios)+' · Suspendidos: '+e(a.suspendidos)+'</p><p>Última copia GEO: '+e(a.copia||'Sin copia registrada')+'</p><h3>Moderación de vacantes</h3>';
-   for(const j of a.ofertas||[]){const item=document.createElement('article');item.className='g-box';item.innerHTML=jobInfo(j)+'<p>'+e(j.estado)+'</p>';if(['general','moderador'].includes(a.rol)){for(const estado of (j.estado==='pendiente'?['publicada','rechazada']:['cerrada'])){const button=document.createElement('button');button.type='button';button.textContent={publicada:'Aprobar',rechazada:'Rechazar',cerrada:'Cerrar'}[estado];button.onclick=()=>{const motivo=estado==='rechazada'?prompt('Motivo del rechazo'):'';if(estado==='rechazada'&&!motivo?.trim())return;if(confirm('¿Confirmar '+estado+'?'))action('moderar',{id:j.id,estado,motivo},button)};item.append(button)}}box.append(item)}
+  const admin=mount.querySelector('#geo-admin-panel');if(admin)panelCall('admin').then(a=>{if(id!==session||!admin.isConnected)return;const box=admin.querySelector('div');box.innerHTML='<div class="geo-admin-kpis"><div><span>Integrantes</span><strong>'+e(a.folios)+'</strong></div><div><span>Suspendidos</span><strong>'+e(a.suspendidos)+'</strong></div><div><span>Rol</span><strong>'+e(a.rol)+'</strong></div><div style="grid-column:1/-1"><span>Última copia GEO</span><p>'+e(a.copia||'Sin copia registrada')+'</p></div></div><section class="geo-admin-vacancies"><h3>Moderación de vacantes</h3></section>';const vacancies=box.querySelector('.geo-admin-vacancies');const filter=document.createElement('div');filter.className='geo-vacancy-filter';filter.innerHTML='<label>Estado de las ofertas<select aria-label="Estado de las ofertas"><option value="">Todas</option><option value="pendiente">Pendientes</option><option value="publicada">Publicadas</option><option value="rechazada">Rechazadas</option><option value="cerrada">Cerradas</option></select></label><p role="status"></p>';vacancies.append(filter);
+ const applyFilter=()=>{const value=filter.querySelector('select').value;let count=0;for(const item of vacancies.querySelectorAll('article[data-job-state]')){item.hidden=!!value&&item.dataset.jobState!==value;if(!item.hidden)count++;}filter.querySelector('[role=status]').textContent=count?count+' ofertas':'No hay ofertas en este estado.';};
+ filter.querySelector('select').onchange=applyFilter;
+   for(const j of a.ofertas||[]){const item=document.createElement('article');item.className='g-box';item.dataset.jobState=j.estado;item.innerHTML=jobInfo(j)+'<p>'+e(j.estado)+'</p>';if(['general','moderador'].includes(a.rol)){for(const estado of (j.estado==='pendiente'?['publicada','rechazada']:['cerrada'])){const button=document.createElement('button');button.type='button';button.textContent={publicada:'Aprobar',rechazada:'Rechazar',cerrada:'Cerrar'}[estado];button.onclick=()=>{const motivo=estado==='rechazada'?prompt('Motivo del rechazo'):'';if(estado==='rechazada'&&!motivo?.trim())return;if(confirm('¿Confirmar '+estado+'?'))action('moderar',{id:j.id,estado,motivo},button)};item.append(button)}}vacancies.append(item)}
+   applyFilter();
    if(['general','consulta','editor'].includes(a.rol)){
     const people=document.createElement('details');people.className='g-box';people.innerHTML='<summary>Gestión de integrantes</summary><form><label>Buscar por nombre, país o profesión<input name="q" maxlength="100"></label><label>Filtrar<select name="grupo"><option value="">Todos</option><option value="revisar">Formación por revisar</option><option value="duplicados">Correos duplicados</option><option value="foto">Sin foto</option><option value="cv">Con CV</option><option value="suspendidos">Suspendidos</option><option value="antiguos">Sin actualización reciente</option><option value="roles">Con rol GEO</option></select></label><button class="primary">Buscar</button></form><div></div>';box.append(people);
     const search=people.querySelector('form'),results=people.lastElementChild;let page=0,request=0;
@@ -136,6 +140,7 @@ const GeoAccount=(()=>{
     search.onsubmit=ev=>{ev.preventDefault();list(0)};
    }
    const history=document.createElement('details');history.innerHTML='<summary>Bitácora de cambios</summary>'+(a.cambios||[]).map(v=>'<p>'+e(v.fecha)+' · '+e(v.accion)+'</p>').join('');box.append(history);
+   if(adminMode)window.GeoDesign?.admin(mount,box,{rpc,backup:a.copia,role:a.rol});
   }).catch(()=>{admin.querySelector('div').textContent='No se pudieron cargar los datos administrativos.'});
  }
 

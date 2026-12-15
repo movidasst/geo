@@ -31,13 +31,13 @@ const opts=o=>Object.entries(o).map(([k,v])=>'<option value="'+e(k)+'">'+e(v)+'<
 const fmt=n=>Number(n||0).toLocaleString('es-VE');
 const ping=t=>{$('geo-notice').textContent=t};
 function layout(){
- root.innerHTML=`<section class="g-hero"><div class="g-kicker" id="g-net">LA MOVIDA DE SST+</div><h1>Encuentra profesionales y servicios de SST</h1>
+ root.innerHTML=`<section class="g-hero"><div class="g-kicker" id="g-net">LA MOVIDA DE SST+</div><h1>Encuentra profesionales y servicios de SST</h1><p class="geo-search-intro">Busca por nombre, profesión o especialidad.</p>
  <form id="g-form"><div class="g-line"><input name="q" type="search" aria-label="Nombre, profesión, especialidad o servicio" maxlength="120" placeholder="Nombre, profesión o servicio"><select name="pais" aria-label="País"><option value="">Todos los países</option></select><button class="primary">Buscar</button></div>
  <div class="g-row"><button type="button" data-act="filters" aria-expanded="false" aria-controls="g-advanced">Filtros</button>${Object.entries(checks).filter(([k])=>['cv','ofrece','favoritos'].includes(k)).map(check).join('')}${btn('reset','Limpiar')}</div>
  <div id="g-advanced" hidden><div class="g-grid">${Object.entries(labels).map(([k,v])=>'<label>'+v+'<input maxlength="70" name="'+k+'" '+(k==='anos'?'type="number" min="0" max="80"':'')+'></label>').join('')}<label>Modalidad<select name="modalidad"><option value="">Todas</option>${opts(modes)}</select></label></div>
  <div class="g-row">${Object.entries(checks).filter(([k])=>!['cv','ofrece','favoritos'].includes(k)).map(check).join('')}</div>
  <label>Ordenar resultados<select name="orden"><option value="">Relevancia</option><option value="experiencia">Experiencia</option><option value="recientes">Actualización reciente</option><option value="nombre">Nombre</option></select></label><fieldset><legend>Servicios que debe ofrecer</legend><div id="g-services" class="g-row"></div></fieldset></div></form></section>
- <div class="g-row g-bar"><h2 id="g-total" role="status">Buscando…</h2>${btn('share','Compartir búsqueda')}${btn('compare','Comparar (0)')}${btn('map','Ver en mapa')}<a class="g-admin-link" href="/admin/">Administración</a></div>
+ <div class="g-row g-bar"><h2 id="g-total" role="status">Buscando…</h2><div class="geo-result-actions">${btn('share','Compartir')}${btn('compare','Comparar (0)')}${btn('map','Ver mapa')}</div></div>
  <div id="geo-notice" role="status"></div><div class="g-cards" id="g-results"></div><div class="g-row g-pages" id="g-pages"></div>
  <dialog id="g-dialog"><form method="dialog"><button>Cerrar</button></form><div id="g-compare"></div></dialog>`;
  const form=$('g-form');
@@ -64,8 +64,8 @@ async function search(n=0){
 function card(r,i){
  const pic=photo(r.foto),x=r.extra||{},t=tags(r),fav=saved().has(r.slug);
  return `<article class="g-box" data-index="${i}"><div class="g-person"><div class="g-avatar">${pic?'<img alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="'+e(pic)+'">':''}<span>${e(initials(r.nombre))}</span></div><div><h3>${e(toTitleCase(r.nombre))}</h3><p>${e(x.titular||r.carrera||r.area_desempeno||'Profesional de SST')}</p></div></div>
- <p>${e(place(r))}</p><div class="g-row">${[...t.slice(0,3),t.length>3?'+'+(t.length-3):'',modes[r.servicios?.modalidad],x.anos?x.anos+' años':'',x.proyectos?'Disponible para proyectos':'',x.empleo?'Busca empleo':'',r.cv?'CV disponible':''].filter(Boolean).map(v=>'<span class="g-tag">'+e(v)+'</span>').join('')}</div>
- <div class="g-row g-actions">${btn('open','Ver perfil','class="primary"')}${btn('save',fav?'★ Favorito':'☆ Favorito','aria-pressed="'+fav+'"')}${btn('pick','Comparar','aria-pressed="'+selected.has(r.slug)+'"')}</div></article>`
+ <p>${e(place(r))}</p><div class="g-row g-tags">${[...t.slice(0,3),t.length>3?'+'+(t.length-3):'',modes[r.servicios?.modalidad],x.anos?x.anos+' años':'',x.proyectos?'Disponible para proyectos':'',x.empleo?'Busca empleo':'',r.cv?'CV disponible':''].filter(Boolean).map(v=>'<span class="g-tag">'+e(v)+'</span>').join('')}</div>
+ <div class="g-row g-actions">${btn('open','Ver perfil','class="primary"')}${btn('save',fav?'★':'☆','aria-label="'+(fav?'Retirar favorito':'Guardar favorito')+'" title="Favorito" aria-pressed="'+fav+'"')}${btn('pick','Comparar','aria-pressed="'+selected.has(r.slug)+'"')}</div></article>`
 }
 function toggle(id){const o=$(id);o.hidden=!o.hidden;return !o.hidden}
 async function act(b){
@@ -80,7 +80,7 @@ async function act(b){
  if(is)set.delete(r.slug);else set.add(r.slug);
  if(account){b.disabled=true;try{await GeoAccount.saveFav([...set])}catch{is?set.add(r.slug):set.delete(r.slug);return ping('No se guardó el cambio. Intenta nuevamente.')}finally{b.disabled=false}}
  else try{localStorage.geoFav=JSON.stringify([...set])}catch{ping('El favorito solo se conservará durante esta visita.')}
- if(!is)event('guardar',[r.slug]);b.textContent=is?'☆ Favorito':'★ Favorito';b.setAttribute('aria-pressed',!is);if(filters.slugs)search()
+ if(!is)event('guardar',[r.slug]);b.textContent=is?'☆':'★';b.setAttribute('aria-label',is?'Guardar favorito':'Retirar favorito');b.setAttribute('aria-pressed',!is);if(filters.slugs)search()
  }
  if(a==='pick'){if(selected.has(r.slug))selected.delete(r.slug);else if(selected.size<3)selected.set(r.slug,r);else return ping('Puedes comparar hasta tres perfiles.');
  b.setAttribute('aria-pressed',selected.has(r.slug));root.querySelector('[data-act=compare]').textContent='Comparar ('+selected.size+')'}
@@ -113,12 +113,12 @@ function detail(i){
  block.innerHTML='<h3>'+label+'</h3>'+list.map(v=>typeof v==='string'?'<p>'+e(v)+'</p>':v&&typeof v==='object'?'<div>'+Object.entries(fieldLabels).filter(([k])=>v[k]).map(([k,l])=>'<p><b>'+l+':</b> '+e(v[k])+'</p>').join('')+'</div>':'').join('');
  $('geo-detail').append(block);
  }
- const contact=sheet.querySelector('.member-contact-panel');$('geo-detail').querySelector('button').onclick=()=>contact.scrollIntoView({block:'center'});
+ const contact=sheet.querySelector('.member-contact-panel');$('geo-detail').querySelector('button').onclick=()=>(window.GeoDesign?.showProfileTab('contacto'),contact.scrollIntoView({block:'center'}));
  contact.addEventListener('click',ev=>{let t=ev.target.closest('a,button');if(t?.href?.startsWith('mailto:'))event('correo',[i.profile_slug]);else if(t?.id==='profile-whatsapp-username'||t?.href?.startsWith('https://wa.me'))event('whatsapp',[i.profile_slug])});
  if(x.acepta_contactos){
  const block=document.createElement('div');block.innerHTML=btn('ask','Solicitar contacto')+'<p role="status"></p>';block.querySelector('button').onclick=()=>GeoAccount.contact(i.profile_slug,block.querySelector('p'));$('geo-detail').append(block)
  }
- const closeBtn=sheet.querySelector('button');closeBtn.setAttribute('aria-label','Cerrar perfil');closeBtn.focus({preventScroll:true});$('profile-sheet-content').scrollTop=0;sheet.scrollTop=0;
+ const closeBtn=sheet.querySelector('button');closeBtn.setAttribute('aria-label','Cerrar perfil');window.GeoDesign?.profile();closeBtn.focus({preventScroll:true});$('profile-sheet-content').scrollTop=0;sheet.scrollTop=0;
  if(new URLSearchParams(location.search).get('p')===i.profile_slug){
  document.title=i._nombre_completo+' | La Movida de SST+';
  document.querySelector('meta[name=robots]').content='noindex,follow';
