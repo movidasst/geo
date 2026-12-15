@@ -138,24 +138,11 @@ function download(name,content,type='text/plain'){
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 }
 async function refresh(){
- const [s,distribution]=await Promise.all([rpc('geo_resumen'),rpc('geo_distribucion').catch(()=>({}))]);summary=s;
+ const s=await rpc('geo_resumen');summary=s;
  $('g-net').textContent=fmt(s.perfiles)+' PROFESIONALES  ·  '+Object.keys(s.paises).length+' PAÍSES';
  const p=$('g-form').elements.pais,prev=p.value;p.innerHTML='<option value="">Todos los países</option>'+opts(Object.fromEntries(Object.entries(s.paises).sort((a,b)=>String(a[1]).localeCompare(b[1],'es'))));p.value=prev;
  $('g-board').innerHTML='<h2>Empresas y oportunidades</h2><p>Envía tu publicación desde Mi perfil. Cada aviso pasa por revisión.</p>'+s.tablero.map(r=>'<section class="g-box"><b>'+e(r.tipo)+' · '+e(r.titulo)+'</b><p>'+e(r.detalle)+'</p>'+btn('board-open',e(r.nombre),'data-slug="'+e(r.slug)+'"')+'</section>').join('');
  if(typeof GeoAccount!=='undefined')GeoAccount.publicJobs($('g-board'));
- const rows=[['Perfiles',s.perfiles],['Con fotografía',s.foto],['Con carrera',s.carrera],['Con currículum',s.cv],['Con servicios',s.servicios],['Disponibles para proyectos',s.proyectos],['Fichas ampliadas en 12 meses',s.actualizados],...Object.entries(distribution||{}),...Object.entries(s.altas||{}).sort().map(([k,n])=>['Altas '+k,n]),...Object.entries(s.oferta||{}).map(([k,n])=>['Servicio · '+k,n])];
- const html='<p>Red mundial · '+new Date().toLocaleDateString('es')+'</p>'+rows.map(([k,v])=>'<p>'+e(k)+' <b>'+(v<5?'Menos de 5':fmt(v))+'</b></p>').join('')+'<small>Se omiten meses y categorías con menos de cinco registros.</small>';
- $('geo-stats').innerHTML='<details class="g-box"><summary>Oferta, crecimiento y calidad de perfiles · Mundo</summary>'+html+'<div class="g-row">'+btn('csv','CSV para Excel')+btn('pdf','Imprimir / PDF')+'</div></details>';
- $('geo-stats').querySelector('[data-act=csv]').onclick=()=>download('directorio.csv','\uFEFFIndicador;Cantidad\r\n'+rows.filter(a=>a[1]>=5).map(([k,v])=>'"'+k.replaceAll('"','""')+'";'+v).join('\r\n'),'text/csv;charset=utf-8');
- $('geo-stats').querySelector('[data-act=pdf]').onclick=()=>printDoc('Indicadores del Directorio',html);
- const mount=document.createElement('details');mount.className='g-box';mount.innerHTML='<summary>Estadísticas por territorio, sector y especialidad</summary><p role="status">Abre para consultar.</p>'; $('geo-stats').append(mount);
- let loaded=false;mount.addEventListener('toggle',async()=>{if(!mount.open||loaded)return;loaded=true;const status=mount.querySelector('[role=status]');status.textContent='Consultando indicadores…';
- try{const report=await rpc('geo_informe');if(!mount.isConnected)return;const sections=[['Altas mensuales',report.altas,'mes','altas'],['Territorios',report.territorios,'region','n'],['Sectores',report.sectores,'sector','n'],['Especialidades',report.especialidades,'nombre','n'],['Demanda',report.demanda,'categoria','n']];
- status.textContent='Datos agregados. Las categorías pequeñas pueden estar excluidas por privacidad.';
- const rows=[];for(const [label,items,key,value] of sections){const section=document.createElement('section');section.innerHTML='<h3>'+label+'</h3>'+((items||[]).length?(items||[]).map(v=>{const name=[v.pais,v[key]].filter(Boolean).join(' · ');rows.push([label,name,v[value]]);return '<p>'+e(name)+' · '+fmt(v[value])+'</p>'}).join(''):'<p>Sin datos suficientes.</p>');mount.append(section)}
- if(report.retencion!=null){const p=document.createElement('p');p.textContent='Retención: '+report.retencion+' %';mount.append(p)}
- const exp=document.createElement('button');exp.type='button';exp.textContent='Descargar CSV de estadísticas';exp.onclick=()=>download('geo-estadisticas.csv','\uFEFFGrupo;Categoría;Cantidad\r\n'+rows.map(row=>row.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(';')).join('\r\n'),'text/csv;charset=utf-8');mount.append(exp);
- }catch{loaded=false;status.textContent='No se pudieron consultar los indicadores. Cierra y vuelve a abrir esta sección.'}});
 
 }
 async function init(){
