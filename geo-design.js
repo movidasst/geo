@@ -76,22 +76,33 @@ function account(root){
  {key:'administracion',title:'Gestión anterior',icon:'gear',nodes:[admin]}
  ],{label:'Mi espacio profesional',initial:'trayectoria',anchor:editor});
 }
-function admin(mount,adminBox){
+function admin(mount,adminBox,options={}){
  if(!mount||!adminBox)return;const existing=controllers.get(mount);if(existing?.wrapper.parentElement===mount)return;if(existing)controllers.delete(mount);
  const main=mount.querySelector('#geo-admin-panel'),kids=[...adminBox.children];
  const kpis=adminBox.querySelector('.geo-admin-kpis'),jobs=adminBox.querySelector('.geo-admin-vacancies'),people=kids.find(n=>n.tagName==='DETAILS'&&n.textContent.includes('Gestión de integrantes')),history=kids.find(n=>n.tagName==='DETAILS'&&n.textContent.includes('Bitácora'));
  const own=mount.querySelector('#geo-create-job')?.closest('details'),others=[...mount.children].filter(n=>n.tagName==='DETAILS'&&n!==main&&n!==own);
  if(people)people.open=true;if(history)history.open=true;if(own)own.open=true;
  if(main)main.open=true;
+ const makePanel=(title)=>{const p=document.createElement('section');p.className='g-box';const h=document.createElement('h3');h.textContent=title;p.append(h);return p};
+ const backup=options.rpc?makePanel('Respaldo registrado'):null;if(backup){const p=document.createElement('p');p.textContent=options.backup?String(options.backup):'Sin copia registrada';backup.append(p);const note=document.createElement('p');note.textContent='Consulta de la última copia GEO. La restauración se realiza por separado en un entorno controlado.';backup.append(note)}
+ const specialties=options.rpc?makePanel('Catálogo de servicios y especialidades'):null,stats=options.rpc?makePanel('Indicadores agregados'):null;
+ const applications=own?.querySelector('#geo-my-apps'),appTitle=applications?.previousElementSibling;const applicationsGroup=applications?makePanel('Mis postulaciones'):null;if(applicationsGroup){if(appTitle?.tagName==='H3')appTitle.remove();applicationsGroup.append(applications);const note=document.createElement('p');note.textContent='Las candidaturas recibidas se consultan en las vacantes que gestionas.';applicationsGroup.append(note)}
  const ctl=tabs(mount,[
  {key:'resumen',title:'Resumen',icon:'chart-simple',nodes:[kpis]},
  {key:'vacantes',title:'Moderar vacantes',icon:'briefcase',nodes:[jobs]},
  {key:'publicar',title:'Publicar y gestionar',icon:'plus',nodes:[own]},
+ {key:'postulaciones',title:'Postulaciones',icon:'clipboard-list',nodes:[applicationsGroup]},
  {key:'integrantes',title:'Integrantes',icon:'users',nodes:[people]},
+ {key:'especialidades',title:'Especialidades',icon:'list-check',nodes:[specialties]},
+ {key:'estadisticas',title:'Estadísticas',icon:'chart-column',nodes:[stats]},
+ {key:'respaldos',title:'Respaldos',icon:'database',nodes:[backup]},
  {key:'bitacora',title:'Bitácora',icon:'clock-rotate-left',nodes:[history]},
  {key:'preferencias',title:'Mi trayectoria y preferencias',icon:'user-gear',nodes:others}
  ],{label:'Administración GEO',sidebar:true,initial:mount.dataset.geoActive||'resumen',anchor:main});
  if(ctl&&main){main.hidden=true;main.dataset.geoRetained='true'}
+ function queryPanel(panel,buttonKey,request,render){if(!panel)return;const status=document.createElement('p');status.setAttribute('role','status');status.textContent='Abre el módulo para consultar.';panel.append(status);let loaded=false;const load=async()=>{if(loaded)return;loaded=true;status.textContent='Consultando…';try{const value=await request();if(!panel.isConnected)return;render(value,panel);status.textContent='';}catch{loaded=false;status.textContent='No se pudo consultar. Vuelve a seleccionar el módulo.'}};const tab=ctl?.wrapper.querySelector('[data-module='+buttonKey+']');tab?.addEventListener('click',load);if(tab?.getAttribute('aria-selected')==='true')load();}
+ queryPanel(specialties,'especialidades',()=>options.rpc('geo_opciones'),(o,panel)=>{const list=document.createElement('ul');list.className='geo-admin-catalogue';const entries=o?.especialidades||[];for(const v of entries){const li=document.createElement('li');li.textContent=typeof v==='string'?v:String(v.nombre||'');list.append(li)}if(!entries.length){const li=document.createElement('li');li.textContent='No hay especialidades disponibles.';list.append(li)}panel.append(list)});
+ queryPanel(stats,'estadisticas',()=>options.rpc('geo_informe'),(o,panel)=>{for(const [key,label,field,value] of [['territorios','Territorios','region','n'],['sectores','Sectores','sector','n'],['especialidades','Especialidades','nombre','n'],['altas','Altas mensuales','mes','altas']]){const h=document.createElement('h3');h.textContent=label;panel.append(h);const list=document.createElement('ul');list.className='geo-admin-catalogue';for(const row of (o?.[key]||[])){const li=document.createElement('li');li.textContent=[row.pais,row[field],row[value]].filter(v=>v!==null&&v!==undefined&&v!=='').join(' · ');list.append(li)}if(!list.children.length){const li=document.createElement('li');li.textContent='Sin datos suficientes.';list.append(li)}panel.append(list)}});
 }
 function init(){
  if(window.__geoMiMovidaEmbedAllowed)return;
