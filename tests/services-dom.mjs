@@ -52,6 +52,8 @@ const card=app.slice(app.indexOf('<div id="credential"'),app.indexOf('<div class
 const fingerprint=createHash('sha256').update(card).digest('hex');
 const expected=JSON.parse(readFileSync('tests/credential-fingerprint.json','utf8'));
 assert.equal(fingerprint,expected.sha256);
+const liveCard=index.slice(index.indexOf('<div id="credential"'),index.indexOf('<div class="mt-2 w-full max-w-2xl rounded-xl',index.indexOf('<div id="credential"')));
+assert.equal(liveCard,card,'La credencial de producción coincide con la plantilla aprobada');
 assert.ok(!index.includes('competency-badges.js'));assert.match(app,/Directorio de Profesionales y Servicios de SST/);
 assert.match(app,/encodeURIComponent\(JSON.stringify\(item\)\)\.replace/);
 console.log('OK: catálogo, edición, recarga, borrador, publicación, retiro, errores, versiones, filtros y escape HTML. Credencial idéntica.');
