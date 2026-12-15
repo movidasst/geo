@@ -112,9 +112,14 @@ function detail(i){
  const block=document.createElement('div');block.innerHTML=btn('ask','Solicitar contacto')+'<p role="status"></p>';block.querySelector('button').onclick=()=>GeoAccount.contact(i.profile_slug,block.querySelector('p'));$('geo-detail').append(block)
  }
  const closeBtn=sheet.querySelector('button');closeBtn.setAttribute('aria-label','Cerrar perfil');closeBtn.focus({preventScroll:true});$('profile-sheet-content').scrollTop=0;sheet.scrollTop=0;
- if(new URLSearchParams(location.search).get('p')===i.profile_slug){document.title=i._nombre_completo+' | La Movida de SST+';if(i.indexar){document.querySelector('meta[name=robots]').content='index,follow';document.querySelector('link[rel=canonical]').href=location.origin+'/?p='+encodeURIComponent(i.profile_slug);let ld=document.createElement('script');ld.id='g-schema';ld.type='application/ld+json';ld.textContent=JSON.stringify({'@context':'https://schema.org','@type':'ProfilePage',mainEntity:{'@type':'Person',name:i._nombre_completo,jobTitle:x.titular||i.carrera}});document.head.append(ld)}}
+ if(new URLSearchParams(location.search).get('p')===i.profile_slug){
+ document.title=i._nombre_completo+' | La Movida de SST+';
+ document.querySelector('meta[name=robots]').content='noindex,follow';
+ document.querySelector('link[rel=canonical]').href=location.origin+'/';
+ document.getElementById('g-schema')?.remove();
+ }
 }
-function close(){op++;clearTimeout(window.geoProfileTimer);let s=$('profile-sheet');if(!s.inert){s.inert=true;lastFocus?.focus({preventScroll:true});if(new URLSearchParams(location.search).has('p')){history.replaceState({},'',location.pathname+location.hash);document.title='Directorio de Profesionales y Servicios de SST | La Movida SST+';document.querySelector('link[rel=canonical]').href=location.origin+'/';document.querySelector('meta[name=robots]').content='index,follow';document.getElementById('g-schema')?.remove()}}}
+function close(){op++;clearTimeout(window.geoProfileTimer);let s=$('profile-sheet');if(!s.inert){s.inert=true;lastFocus?.focus({preventScroll:true});if(new URLSearchParams(location.search).has('p')){history.replaceState({},'',location.pathname+location.hash);document.title='Directorio de Profesionales y Servicios de SST | La Movida SST+';document.querySelector('link[rel=canonical]').href=location.origin+'/';document.querySelector('meta[name=robots]').content='index,follow,max-image-preview:large';document.getElementById('g-schema')?.remove()}}}
 document.addEventListener('keydown',ev=>{if($('profile-sheet').inert)return;if(ev.key==='Escape')cerrarTodosLosPaneles();if(ev.key==='Tab'){const els=[...$('profile-sheet').querySelectorAll('button:not(:disabled),a[href],input')].filter(n=>n.getClientRects().length);if(document.activeElement===els[ev.shiftKey?0:els.length-1]){ev.preventDefault();els[ev.shiftKey?els.length-1:0]?.focus()}}});
 function printDoc(title,html){
  const w=window.open('','_blank');if(!w)return alert('Permite abrir la ventana de impresión.');
@@ -128,6 +133,7 @@ async function refresh(){
  $('g-net').textContent=fmt(s.perfiles)+' PROFESIONALES  ·  '+Object.keys(s.paises).length+' PAÍSES';
  const p=$('g-form').elements.pais,prev=p.value;p.innerHTML='<option value="">Todos los países</option>'+opts(Object.fromEntries(Object.entries(s.paises).sort((a,b)=>String(a[1]).localeCompare(b[1],'es'))));p.value=prev;
  $('g-board').innerHTML='<h2>Empresas y oportunidades</h2><p>Envía tu publicación desde Mi perfil. Cada aviso pasa por revisión.</p>'+s.tablero.map(r=>'<section class="g-box"><b>'+e(r.tipo)+' · '+e(r.titulo)+'</b><p>'+e(r.detalle)+'</p>'+btn('board-open',e(r.nombre),'data-slug="'+e(r.slug)+'"')+'</section>').join('');
+ if(typeof GeoAccount!=='undefined')GeoAccount.publicJobs($('g-board'));
  const rows=[['Perfiles',s.perfiles],['Con fotografía',s.foto],['Con carrera',s.carrera],['Con currículum',s.cv],['Con servicios',s.servicios],['Disponibles para proyectos',s.proyectos],['Fichas ampliadas en 12 meses',s.actualizados],...Object.entries(distribution||{}),...Object.entries(s.altas||{}).sort().map(([k,n])=>['Altas '+k,n]),...Object.entries(s.oferta||{}).map(([k,n])=>['Servicio · '+k,n])];
  const html='<p>Red mundial · '+new Date().toLocaleDateString('es')+'</p>'+rows.map(([k,v])=>'<p>'+e(k)+' <b>'+(v<5?'Menos de 5':fmt(v))+'</b></p>').join('')+'<small>Se omiten meses y categorías con menos de cinco registros.</small>';
  $('geo-stats').innerHTML='<details class="g-box"><summary>Oferta, crecimiento y calidad de perfiles · Mundo</summary>'+html+'<div class="g-row">'+btn('csv','CSV para Excel')+btn('pdf','Imprimir / PDF')+'</div></details>';
