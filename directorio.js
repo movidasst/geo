@@ -37,8 +37,8 @@ function layout(){
  <div id="g-advanced" hidden><div class="g-grid">${Object.entries(labels).map(([k,v])=>'<label>'+v+'<input maxlength="70" name="'+k+'" '+(k==='anos'?'type="number" min="0" max="80"':'')+'></label>').join('')}<label>Modalidad<select name="modalidad"><option value="">Todas</option>${opts(modes)}</select></label></div>
  <div class="g-row">${Object.entries(checks).filter(([k])=>!['cv','ofrece','favoritos'].includes(k)).map(check).join('')}</div>
  <label>Ordenar resultados<select name="orden"><option value="">Relevancia</option><option value="experiencia">Experiencia</option><option value="recientes">Actualización reciente</option><option value="nombre">Nombre</option></select></label><fieldset><legend>Servicios que debe ofrecer</legend><div id="g-services" class="g-row"></div></fieldset></div></form></section>
- <div class="g-row g-bar"><h2 id="g-total" role="status">Buscando…</h2>${btn('share','Compartir búsqueda')}${btn('compare','Comparar (0)')}${btn('map','Ver en mapa')}${btn('board','Empresas y oportunidades')}</div>
- <div id="geo-notice" role="status"></div><div id="g-board" hidden></div><div class="g-cards" id="g-results"></div><div class="g-row g-pages" id="g-pages"></div>
+ <div class="g-row g-bar"><h2 id="g-total" role="status">Buscando…</h2>${btn('share','Compartir búsqueda')}${btn('compare','Comparar (0)')}${btn('map','Ver en mapa')}<a class="g-admin-link" href="/admin/">Administración</a></div>
+ <div id="geo-notice" role="status"></div><div class="g-cards" id="g-results"></div><div class="g-row g-pages" id="g-pages"></div>
  <dialog id="g-dialog"><form method="dialog"><button>Cerrar</button></form><div id="g-compare"></div></dialog>`;
  const form=$('g-form');
  form.onsubmit=ev=>{ev.preventDefault();search()};
@@ -71,9 +71,7 @@ function toggle(id){const o=$(id);o.hidden=!o.hidden;return !o.hidden}
 async function act(b){
  const a=b.dataset.act,r=results[b.closest('article')?.dataset.index],form=$('g-form');
  if(a==='filters')b.setAttribute('aria-expanded',toggle('g-advanced'));
- if(a==='board')toggle('g-board');
  if(a==='open')open(r.slug);
- if(a==='board-open')open(b.dataset.slug);
  if(a==='reset'){form.reset();subset=null;selected.clear();root.querySelector('[data-act=compare]').textContent='Comparar (0)';history.replaceState({},'',location.pathname+'#/buscar');search()}
  if(a==='retry')search(page);
  if(a==='next'||a==='prev'){await search(page+(a==='next'?1:-1));$('g-total').scrollIntoView({block:'center'})}
@@ -141,8 +139,7 @@ async function refresh(){
  const s=await rpc('geo_resumen');summary=s;
  $('g-net').textContent=fmt(s.perfiles)+' PROFESIONALES  ·  '+Object.keys(s.paises).length+' PAÍSES';
  const p=$('g-form').elements.pais,prev=p.value;p.innerHTML='<option value="">Todos los países</option>'+opts(Object.fromEntries(Object.entries(s.paises).sort((a,b)=>String(a[1]).localeCompare(b[1],'es'))));p.value=prev;
- $('g-board').innerHTML='<h2>Empresas y oportunidades</h2><p>Envía tu publicación desde Mi perfil. Cada aviso pasa por revisión.</p>'+s.tablero.map(r=>'<section class="g-box"><b>'+e(r.tipo)+' · '+e(r.titulo)+'</b><p>'+e(r.detalle)+'</p>'+btn('board-open',e(r.nombre),'data-slug="'+e(r.slug)+'"')+'</section>').join('');
- if(typeof GeoAccount!=='undefined')GeoAccount.publicJobs($('g-board'));
+
 
 }
 async function init(){
