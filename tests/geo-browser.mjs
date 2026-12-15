@@ -25,7 +25,7 @@ const production=readFileSync('index.html','utf8')
 const server=http.createServer((req,res)=>{const path=new URL(req.url,'http://localhost').pathname;
  if(path==='/real'){res.setHeader('Content-Type','text/html');res.end(production);return}
  if(path==='/'){res.setHeader('Content-Type','text/html');res.end(page);return}
- const file=path.slice(1);if(/^[a-zA-Z0-9_/-]+\\.(css|js)$/.test(file)&&existsSync(file)){res.setHeader('Content-Type',file.endsWith('.css')?'text/css':'text/javascript');res.end(readFileSync(file));return}res.statusCode=404;res.end();});
+ const file=path.slice(1);if(/^[a-zA-Z0-9_/-]+\.(css|js)$/.test(file)&&existsSync(file)){res.setHeader('Content-Type',file.endsWith('.css')?'text/css':'text/javascript');res.end(readFileSync(file));return}res.statusCode=404;res.end();});
 
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const folder=mkdtempSync(join(tmpdir(),'geo-chrome-'));
@@ -54,7 +54,7 @@ try{
  for(const [width,height] of [[320,640],[360,720],[390,844],[640,720],[768,1024],[1024,768],[1280,720],[1440,900],[1920,1080]]){
   await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});
   await send('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/real'});
-  let ready=false;for(let i=0;i<80;i++){try{ready=await evaluate("document.readyState==='complete'&&document.querySelectorAll('#g-results article').length===6");if(ready)break}catch{}await delay(100)}
+  let ready=false;for(let i=0;i<80;i++){try{ready=await evaluate("document.readyState!=='loading'&&document.querySelectorAll('#g-results article').length===6");if(ready)break}catch{}await delay(100)}
   assert.ok(ready,'HTML real cargado '+width);
   const info=await evaluate(`(()=>{const rect=n=>{const r=n.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,w:r.width,h:r.height}};const nav=document.querySelector('#bottom-nav'),main=document.querySelector('#search-view'),header=document.querySelector('body>header');const controls=[...document.querySelectorAll('#g-form .g-line>*')];const cards=[...document.querySelectorAll('#g-results article')];return {width:innerWidth,height:innerHeight,scroll:main.scrollWidth,client:main.clientWidth,nav:rect(nav),buttons:[...nav.querySelectorAll('.nav-item')].map(rect),header:rect(header),admin:rect(header.querySelector('.geo-header-admin')),hero:rect(document.querySelector('.g-hero')),controls:controls.map(rect),cards:cards.map(rect),transform:getComputedStyle(nav).transform,comparison:!!document.querySelector('[data-act=compare],[data-act=pick],#g-dialog')}})()`);
   const bounds=r=>r.left>=-1&&r.right<=width+1;
