@@ -47,7 +47,7 @@
         function ubicacionIntegrante(item, incluirBandera = false) {
             const iso2 = String(item?.pais_iso2 || 'VE').toUpperCase();
             const pais = item?.pais_nombre || nombrePais(iso2);
-            const partes = iso2 === 'VE' ? [item?.municipio, item?.estado, pais] : [pais];
+            const partes = [item?.municipio, item?.estado, pais];
             return `${incluirBandera ? `${banderaPais(iso2)} ` : ''}${partes.filter(Boolean).join(', ')}`;
         }
 
