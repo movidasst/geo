@@ -18,6 +18,7 @@ var Geo={
   if(name==='geo_ficha')return {};
   if(name==='geo_cuenta')return {datos:{favoritos:[]}};
   if(name==='geo_ofertas')return [mockJob];
+  if(name==='geo_admin_acceso')return args.p_codigo==='TEST1'?{ok:true,documento:'SIMULADO',pais_iso2:'VE',nombre:'Administrador de prueba'}:{ok:false};
   if(name==='geo_panel'){
    if(args.op==='inicio')return {rol:mockRole,mias:[],enviadas:[],trayectoria:{},preferencias:{}};
    if(args.op==='admin')return {rol:mockRole,folios:100,suspendidos:0,ofertas:[mockJob],cambios:[]};
@@ -57,5 +58,15 @@ assert.match(document.getElementById('geo-admin-panel').textContent,/Moderación
 const search=document.querySelector('#geo-admin-panel form');submit(search);await flush();
 assert.match(document.getElementById('geo-admin-panel').textContent,/Corregir formación declarada/);
 assert.match(document.getElementById('geo-admin-panel').textContent,/Controles de visibilidad/);
+window.account.logout();
+await assert.rejects(()=>window.account.loginAdmin('prueba@example.invalid','ERROR'),/Credenciales/);
+assert.equal(document.getElementById('geo-cuenta').children.length,0);
+window.mockRole='integrante';await assert.rejects(()=>window.account.loginAdmin('prueba@example.invalid','TEST1'),/Acceso no autorizado/);
+window.mockRole='general';assert.equal(await window.account.loginAdmin('prueba@example.invalid','TEST1'),true);await flush();
+assert.equal(document.querySelector('#geo-admin-panel').open,true);
+assert.ok(calls.some(x=>x.name==='geo_admin_acceso'&&x.args.p_identidad==='prueba@example.invalid'));
+window.account.logout();assert.equal(document.getElementById('geo-cuenta').children.length,0);
+const directory=readFileSync('directorio.js','utf8');assert.ok(directory.includes('href="/admin/"'));assert.ok(!directory.includes('Empresas y oportunidades'));
+const adminPage=readFileSync('admin/index.html','utf8');assert.match(adminPage,/Cédula o correo registrado/);assert.match(adminPage,/name="clave" type="password"/);
 await window.happyDOM.abort();
 console.log('GEO: empleo, autorización de postulación, escape de texto, trayectoria y administración verificados con datos simulados.');
