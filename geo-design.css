@@ -133,3 +133,14 @@ body.geo-redesign{font-family:var(--geo-font)!important;background:var(--geo-bg)
 }
 @media(max-width:380px){.geo-redesign #bottom-nav .nav-item span{font-size:10px!important}.geo-redesign .geo-header-admin{width:36px;height:36px;flex-basis:36px}.geo-redesign .g-avatar{--portrait:76px}.geo-redesign .geo-module-nav button{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.geo-redesign *{scroll-behavior:auto!important}}
+
+.geo-redesign .registration-entry-content{position:relative;padding-right:clamp(120px,23%,200px)!important;min-height:118px}
+.geo-redesign .geo-registration-art{position:absolute;right:0;top:0;width:clamp(105px,23%,180px);height:auto}
+.geo-redesign .geo-module-area{min-width:0;width:100%}.geo-redesign .geo-module-panel>form{max-width:100%}
+.geo-redesign .geo-module-panel>details>summary{font-size:16px}
+.geo-redesign .geo-module-panel .geo>p{line-height:1.6}
+.geo-redesign #geo-cuenta .geo-admin-vacancies>article,.geo-redesign #geo-my-jobs>article,.geo-redesign #geo-member-jobs>section{margin-bottom:12px}
+.geo-redesign .geo-admin-vacancies>h3{font-size:19px;margin-bottom:6px}
+.geo-redesign #geo-cuenta .geo-module-panel form>label{margin:12px 0}
+.geo-redesign .geo-module-panel #credential-fit~div{margin-inline:auto}
+@media(max-width:450px){.geo-redesign .registration-entry-content{padding-right:0!important}.geo-redesign .geo-registration-art{position:static;float:right;width:96px;margin-left:8px}.geo-redesign .g-actions button{min-height:44px}}
