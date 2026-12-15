@@ -4,7 +4,7 @@ const $=id=>document.getElementById(id);
 const icon=(name)=>{const i=document.createElement('i');i.className='fa-solid fa-'+name;i.setAttribute('aria-hidden','true');return i};
 let counter=0;const controllers=new WeakMap();
 function tabs(host,groups,{label='Secciones',initial,sidebar=false,profile=false,anchor=null}={}){
- if(!host||controllers.has(host))return controllers.get(host);
+ if(!host)return;const existing=controllers.get(host);if(existing?.wrapper.parentElement===host)return existing;if(existing)controllers.delete(host);
  const valid=groups.filter(g=>g.nodes.some(Boolean));if(!valid.length)return;
  const wrapper=document.createElement('div');wrapper.className=sidebar?'geo-admin-layout':'geo-modules';
  const nav=document.createElement('div');nav.className='geo-module-nav';nav.setAttribute('role','tablist');nav.setAttribute('aria-label',label);
@@ -77,7 +77,7 @@ function account(root){
  ],{label:'Mi espacio profesional',initial:'trayectoria',anchor:editor});
 }
 function admin(mount,adminBox){
- if(!mount||!adminBox||controllers.has(mount))return;
+ if(!mount||!adminBox)return;const existing=controllers.get(mount);if(existing?.wrapper.parentElement===mount)return;if(existing)controllers.delete(mount);
  const main=mount.querySelector('#geo-admin-panel'),kids=[...adminBox.children];
  const kpis=adminBox.querySelector('.geo-admin-kpis'),jobs=adminBox.querySelector('.geo-admin-vacancies'),people=kids.find(n=>n.tagName==='DETAILS'&&n.textContent.includes('Gestión de integrantes')),history=kids.find(n=>n.tagName==='DETAILS'&&n.textContent.includes('Bitácora'));
  const own=mount.querySelector('#geo-create-job')?.closest('details'),others=[...mount.children].filter(n=>n.tagName==='DETAILS'&&n!==main&&n!==own);
