@@ -2,7 +2,7 @@ const GeoAccount=(()=>{
  const {rpc,e,btn,download,printDoc}=Geo,root=document.getElementById('geo-cuenta');
  let session=0,auth,data,state,adminMode=false;
  const fields={titular:'Titular profesional',bio:'Acerca de mí',especialidad:'Especialidades técnicas',sector:'Sectores industriales',idioma:'Idiomas',anos:'Años de experiencia',experiencia:'Trayectoria · cargo, organización, fechas y funciones'};
- const checks={acepta_contactos:'Recibir solicitudes privadas de otros integrantes',empleo:'Busco empleo',proyectos:'Disponible para proyectos',viajes:'Disponibilidad para viajar',cursos:'Publicar mis cursos aprobados en Moodle',sin_correo:'Ocultar correo en las fichas de GEO',sin_foto:'Ocultar fotografía en GEO',sin_actividad:'Ocultar actividad en GEO',pausa:'Pausar mi ficha en las búsquedas y enlaces de GEO'};
+ const checks={acepta_contactos:'Recibir solicitudes privadas de otros integrantes',empleo:'Busco empleo',proyectos:'Disponible para proyectos',viajes:'Disponibilidad para viajar',cursos:'Publicar mis cursos aprobados en Moodle'};
  const actions={vista_busqueda:'Apariciones en resultados',whatsapp:'Clics en WhatsApp',correo:'Clics en correo',guardar:'Acciones de guardar',copiar:'Copias de enlace',compartir:'Acciones de compartir',descarga:'Descargas de PDF'};
  const examples=['Higiene ocupacional','Ergonomía','Seguridad ocupacional','Seguridad de procesos','Gestión de SST','Salud ocupacional','Emergencias','Riesgos psicosociales','Seguridad vial','Protección radiológica','Investigación de accidentes','Formación'];
  const call=(accion,d={})=>rpc('geo_cuenta',{...auth(),accion,d});
