@@ -34,9 +34,9 @@ function layout(){
  root.innerHTML=`<section class="g-hero"><div class="g-kicker" id="g-net">LA MOVIDA DE SST+</div><h1>Encuentra profesionales y servicios de SST</h1><p class="geo-search-intro">Busca por nombre, profesión o especialidad.</p>
  <form id="g-form"><div class="g-line"><input name="q" type="search" aria-label="Nombre, profesión, especialidad o servicio" maxlength="120" placeholder="Nombre, profesión o servicio"><select name="pais" aria-label="País"><option value="">Todos los países</option></select><button class="primary">Buscar</button></div>
  <div class="g-row"><button type="button" data-act="filters" aria-expanded="false" aria-controls="g-advanced">Filtros</button>${Object.entries(checks).filter(([k])=>['cv','ofrece','favoritos'].includes(k)).map(check).join('')}${btn('reset','Limpiar')}</div>
- <div id="g-advanced" hidden><div class="g-grid">${Object.entries(labels).map(([k,v])=>'<label>'+v+'<input maxlength="70" name="'+k+'" '+(k==='anos'?'type="number" min="0" max="80"':'')+'></label>').join('')}<label>Modalidad<select name="modalidad"><option value="">Todas</option>${opts(modes)}</select></label></div>
+ <div id="g-advanced" hidden><div class="g-grid">${Object.entries(labels).map(([k,v])=>'<label>'+v+'<input maxlength="70" name="'+k+'" '+(k==='anos'?'type="number" min="0" max="80"':'')+'></label>').join('')}<label>Título principal confirmado por el integrante<select name="tipo_titulo"><option value="">Todos</option>${Formacion.tipos.map(v=>'<option>'+e(v)+'</option>').join('')}</select></label><label>Postgrado confirmado por el integrante<select name="posgrado"><option value="">Todos</option>${Formacion.niveles.map(v=>'<option>'+e(v)+'</option>').join('')}</select></label><label>Modalidad<select name="modalidad"><option value="">Todas</option>${opts(modes)}</select></label></div>
  <div class="g-row">${Object.entries(checks).filter(([k])=>!['cv','ofrece','favoritos'].includes(k)).map(check).join('')}</div>
- <label>Ordenar resultados<select name="orden"><option value="">Relevancia</option><option value="experiencia">Experiencia</option><option value="recientes">Actualización reciente</option><option value="nombre">Nombre</option></select></label><fieldset><legend>Servicios que debe ofrecer</legend><div id="g-services" class="g-row"></div></fieldset></div></form></section>
+ <details><summary>Estadísticas de títulos declarados</summary><p id="g-titulos"></p></details><label>Ordenar resultados<select name="orden"><option value="">Relevancia</option><option value="experiencia">Experiencia</option><option value="recientes">Actualización reciente</option><option value="nombre">Nombre</option></select></label><fieldset><legend>Servicios que debe ofrecer</legend><div id="g-services" class="g-row"></div></fieldset></div></form></section>
  <div class="g-row g-bar"><h2 id="g-total" role="status">Buscando…</h2><div class="geo-result-actions">${btn('share','Compartir')}${btn('map','Ver mapa')}</div></div>
  <div id="geo-notice" role="status"></div><div class="g-cards" id="g-results"></div><div class="g-row g-pages" id="g-pages"></div>
 `;
@@ -63,7 +63,7 @@ async function search(n=0){
 }
 function card(r,i){
  const pic=photo(r.foto),x=r.extra||{},t=tags(r),fav=saved().has(r.slug);
- return `<article class="g-box" data-index="${i}"><div class="g-person"><div class="g-avatar">${pic?'<img alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="'+e(pic)+'">':''}<span>${e(initials(r.nombre))}</span></div><div><h3>${e(toTitleCase(r.nombre))}</h3><p>${e(x.titular||r.carrera||r.area_desempeno||'Profesional de SST')}</p></div></div>
+ return `<article class="g-box" data-index="${i}"><div class="g-person"><div class="g-avatar">${pic?'<img alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="'+e(pic)+'">':''}<span>${e(initials(r.nombre))}</span></div><div><h3>${e(toTitleCase(r.nombre))}</h3><p>${e(r.titulo_principal||x.titular||r.carrera||r.area_desempeno||'Profesional de SST')}</p></div></div>
  <p>${e(place(r))}</p><div class="g-row g-tags">${[...t.slice(0,3),t.length>3?'+'+(t.length-3):'',modes[r.servicios?.modalidad],x.anos?x.anos+' años':'',x.proyectos?'Disponible para proyectos':'',x.empleo?'Busca empleo':'',r.cv?'CV disponible':''].filter(Boolean).map(v=>'<span class="g-tag">'+e(v)+'</span>').join('')}</div>
  <div class="g-row g-actions">${btn('open','Ver perfil','class="primary"')}${btn('save',fav?'★':'☆','aria-label="'+(fav?'Retirar favorito':'Guardar favorito')+'" title="Favorito" aria-pressed="'+fav+'"')}</div></article>`
 }
@@ -133,6 +133,7 @@ function download(name,content,type='text/plain'){
 }
 async function refresh(){
  const s=await rpc('geo_resumen');summary=s;
+ $('g-titulos').textContent='Perfiles públicos por título principal · '+(Object.entries(s.titulos||{}).map(([k,v])=>k+' ('+fmt(v)+')').join(' · ')||'Aún no hay declaraciones en el nuevo formato.')+' Las cifras incluyen solo declaraciones del nuevo formulario.';
  $('g-net').textContent=fmt(s.perfiles)+' PROFESIONALES  ·  '+Object.keys(s.paises).length+' PAÍSES';
  const p=$('g-form').elements.pais,prev=p.value;p.innerHTML='<option value="">Todos los países</option>'+opts(Object.fromEntries(Object.entries(s.paises).sort((a,b)=>String(a[1]).localeCompare(b[1],'es'))));p.value=prev;
 

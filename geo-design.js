@@ -58,7 +58,7 @@ function member(){
  {key:'foto',title:'Mi fotografía',icon:'camera',nodes:[photo]},
  {key:'cv',title:'Mi currículum',icon:'file-lines',nodes:[$('member-cv-editor')]},
  {key:'servicios',title:'Mis servicios',icon:'briefcase',nodes:[$('member-services-editor')]},
- {key:'credencial',title:'Mi credencial',icon:'id-card',nodes:[fitHint?.tagName==='P'?fitHint:null,fit,note,download,$('portal-download-status')]},
+ {key:'credencial',title:'Mi credencial',icon:'id-card',nodes:[fitHint?.tagName==='P'?fitHint:null,fit,note,$('revisar-formacion'),download,$('portal-download-status')]},
  {key:'seguridad',title:'Acceso y clave',icon:'lock',nodes:[$('member-code-change')]}
  ],{label:'Mi perfil',initial:'inicio',anchor:account});
 }

@@ -444,11 +444,11 @@
       const postgradoActual = (data.postgrado || data.Postgrado || '').toString().trim();
       establecerValorSelectSeguro(editor.postgraduate, postgradoActual);
                 editor.doctorate.value = (data.doctorado || data.Doctorado || data.DOCTORADO || '').toString().trim();
-                document.getElementById('academic-titulo_obtenido').value=data.titulo_obtenido||'';
+                
                 document.getElementById('academic-area_desempeno').value=data.area_desempeno||'';
                 document.getElementById('academic-formacion_complementaria').value=data.formacion_complementaria||'';
                 document.getElementById('academic-estudios_en_curso').value=data.estudios_en_curso||'';
-                document.getElementById('academic-confirmed').checked=data.academico_confirmado===true;
+                Formacion.iniciar(data);
 
                 setEditorStatus('');
             };
@@ -1018,14 +1018,28 @@
 
                 portal.dniDisplay.textContent = '';
                 const academic=window.MovidaAcademico.summary(data);
-                document.getElementById('cred-career-label').textContent=academic.title?'TÍTULO DECLARADO':'CARRERA / ÁREA DECLARADA';
-                const carrera=academic.title||academic.career||'No informado';
-                portal.carrera.textContent=carrera;
-                portal.carrera.style.fontSize=carrera.length>72?'10px':carrera.length>48?'12px':'15px';
-                portal.grado.textContent=academic.level;
-                portal.grado.style.fontSize=academic.level.length>32?'10px':academic.level.length>23?'12px':'15px';
-                document.getElementById('cred-academic-note').textContent=academic.review?'Datos por confirmar · ver perfil':academic.confirmed?'Declaración confirmada por el integrante':'Datos declarados por el integrante';
-                document.getElementById('cred-area').textContent=academic.area?'Área: '+academic.area:'';
+                const conTitulo=!!academic.title;
+                const estudiante=academic.tipo==='Sin título profesional';
+                document.getElementById('cred-career-label').textContent=conTitulo?'TÍTULO PROFESIONAL DECLARADO':estudiante?'ÁREA DE FORMACIÓN · SIN TÍTULO PROFESIONAL':'CARRERA / ÁREA DECLARADA';
+                const segundo=conTitulo?(academic.pos||academic.area||academic.tipo||academic.level):academic.level;
+                document.getElementById('cred-nivel-label').textContent=conTitulo&&academic.pos?'POSTGRADO DECLARADO':conTitulo&&academic.area?'ÁREA DE DESEMPEÑO':conTitulo&&academic.tipo?'TIPO DE TÍTULO':'NIVEL ACADÉMICO DECLARADO';
+                function ajustarLinea(el,valor){
+                    el.textContent=valor;el.style.fontSize='15px';el.title=valor;
+                    for(let size=14;size>=9&&el.scrollHeight>el.clientHeight;size--)el.style.fontSize=size+'px';
+                    if(el.clientHeight&&el.scrollHeight>el.clientHeight){
+                        let corto=valor;
+                        while(corto.length&&el.scrollHeight>el.clientHeight){corto=corto.slice(0,-1);el.textContent=corto+'…'}
+                    }
+                }
+                const pintar=()=>{ajustarLinea(portal.carrera,academic.title||academic.career||'No informado');ajustarLinea(portal.grado,segundo)};
+                portal.carrera._ajuste?.disconnect();
+                if(typeof ResizeObserver!=='undefined'){
+                    portal.carrera._ajuste=new ResizeObserver(pintar);
+                    portal.carrera._ajuste.observe(portal.carrera);
+                }
+                pintar();requestAnimationFrame(pintar);
+                document.getElementById('cred-academic-note').textContent=academic.confirmed?'Declaración personal · Sin verificación documental':'Formación pendiente de confirmación';
+                document.getElementById('cred-area').textContent=academic.area&&segundo!==academic.area?'Área · '+academic.area:'';
                 const fit=document.getElementById('credential-fit');
                 if(fit&&!window.__geoMiMovidaEmbedAllowed){
                     const resize=()=>{const el=document.getElementById('credential');if(!el||el.parentElement!==fit)return;const scale=Math.min(1,fit.clientWidth/600);if(scale>0){el.style.transform='scale('+scale+')';fit.style.height=Math.ceil(380*scale)+'px';}};
@@ -1300,12 +1314,14 @@
                     editor.degree.focus();
                     return;
                 }
-                if (carrera.length < 2) {
+                if (carrera.length < 2 && (carrera || currentMemberData.carrera)) {
                     setEditorStatus('Ingresa la carrera o profesión.', 'error');
                     editor.career.focus();
                     return;
                 }
 
+                const formacion=Formacion.leer();
+                if(!formacion){setEditorStatus('Completa el título y confirma tu declaración.','error');return}
                 manageBtnState(editor.btnSave, true);
                 setEditorStatus('Guardando cambios en Supabase...');
 
@@ -1330,11 +1346,11 @@
                         carrera,
                         postgrado: postgrado || null,
                         doctorado: doctorado || null,
-                        titulo_obtenido: document.getElementById('academic-titulo_obtenido').value.trim() || null,
+                        ...formacion,
                         area_desempeno: document.getElementById('academic-area_desempeno').value.trim() || null,
                         formacion_complementaria: document.getElementById('academic-formacion_complementaria').value.trim() || null,
                         estudios_en_curso: document.getElementById('academic-estudios_en_curso').value.trim() || null,
-                        academico_confirmado: document.getElementById('academic-confirmed').checked
+                        
                     };
                     const { data: rpcData, error } = await supabaseClient
                         .rpc('actualizar_integrante_internacional', {
@@ -2079,8 +2095,8 @@
                 
                 if (validator.cedula) validator.cedula.textContent = (d.documento || d.cedula || '').toString();
                 
-                validator.grado.textContent = d.grado || '-';
-                validator.carrera.textContent = d.carrera || '-';
+                const resumen=MovidaAcademico.summary(d);validator.grado.textContent=resumen.level;
+                validator.carrera.textContent=resumen.title||resumen.career||'-';
                 validator.ubicacion.textContent = ubicacionIntegrante(d, true);
 
                 let fotoData = d.foto_url || d.foto || '';
@@ -2129,6 +2145,9 @@
                     servicesEditor?.reset();
                     cvEditor?.reset();
                     if (editor.form) editor.form.reset();
+                    document.getElementById('formacion-v2').replaceChildren();
+                    document.getElementById('revisar-formacion').hidden=true;
+                    Formacion.leer=()=>null;
                     setEditorStatus('');
                     if (codeChange.form) codeChange.form.reset();
                     setCodeChangeStatus('');

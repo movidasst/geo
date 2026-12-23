@@ -12,7 +12,7 @@ async function geoCard(slug,status){
  const img=async src=>{const i=new Image();i.crossOrigin='anonymous';i.src=src;await i.decode();return i};
  try{const logo=await img('https://www.movidasst.com/logo-horizontal-movida-sst-plus.webp');ctx.drawImage(logo,74,44,310,310*logo.height/logo.width)}catch{draw('La Movida de SST+',102,40,'#007b85')}
  draw('DIRECTORIO PROFESIONAL',213,26,'#007b85');draw(name,296,55);
- draw(person.extra?.titular||person.carrera||'Profesional de SST',365,34);
+ draw(person.titulo_principal||person.extra?.titular||person.carrera||'Profesional de SST',365,34);
  draw([person.estado,person.pais_nombre].filter(Boolean).join(', '),418,29,'#376577');
  const qr=MovidaCredentialQR.makeImage(url);await qr.decode();ctx.drawImage(qr,888,150,260,260);
  draw('Consulta mi perfil y mis servicios',527,32,'#007b85');draw('directorio.movidasst.com',590,33);

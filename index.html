@@ -67,7 +67,7 @@
     
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@25.12.2/build/css/intlTelInput.css">
     
-    <script src="/academic-profile.js?v=20261214-a1"></script>
+    <script src="/formacion.js?v=20261223"></script><script src="/academic-profile.js?v=20261223"></script>
     <!-- Librerías de Credencial: html2canvas & Cropper.js -->
     <script src="/vendor/qrcode-arase.js?v=20261214"></script>
     <script src="/credential-qr.js?v=20261214"></script>
@@ -2765,7 +2765,7 @@ if(location.search)document.querySelector('meta[name=robots]')?.setAttribute('co
   <div style="position:absolute;left:166px;top:175px;width:266px;height:1px;background:#bfdad4;"></div>
   <div id="cred-career-label" style="position:absolute;left:166px;top:183px;font-size:9px;font-weight:800;color:#617b7a;">CARRERA / ÁREA DECLARADA</div>
   <div id="cred-carrera" style="position:absolute;left:166px;top:197px;width:266px;height:35px;font-size:15px;font-weight:900;color:#007b85;line-height:1.12;overflow:hidden;overflow-wrap:anywhere;">No informado</div>
-  <div style="position:absolute;left:166px;top:236px;font-size:9px;font-weight:800;color:#617b7a;">NIVEL ACADÉMICO DECLARADO</div>
+  <div id="cred-nivel-label" style="position:absolute;left:166px;top:236px;font-size:9px;font-weight:800;color:#617b7a;">NIVEL ACADÉMICO DECLARADO</div>
   <div id="cred-grado" style="position:absolute;left:166px;top:250px;width:266px;height:26px;font-size:15px;font-weight:900;color:#173a40;line-height:1.1;overflow:hidden;overflow-wrap:anywhere;">No informado</div>
   <div id="cred-academic-note" style="position:absolute;left:166px;top:277px;width:266px;font-size:9px;line-height:1.1;color:#617b7a;">Datos declarados por el integrante</div>
   <div id="cred-area" style="position:absolute;left:166px;top:294px;width:266px;height:19px;font-size:10px;line-height:1.15;color:#426669;overflow:hidden;"></div>
@@ -2776,7 +2776,7 @@ if(location.search)document.querySelector('meta[name=robots]')?.setAttribute('co
     <div style="width:112px;height:112px;margin:8px auto 5px;"><div id="cred-qr" style="width:100%;height:100%;"></div></div>
     <div style="font-size:10px;font-weight:800;color:#007b85;">Escanea mi perfil</div><div style="font-size:9px;color:#426669;margin-top:5px;line-height:1.4;">Trayectoria · CV<br>Servicios profesionales</div>
   </div>
-  <div style="position:absolute;top:337px;left:20px;right:20px;text-align:center;font-size:9px;color:#426669;">Identifica la membresía. No acredita títulos ni habilitación profesional.</div>
+  <div style="position:absolute;top:337px;left:20px;right:20px;text-align:center;font-size:9px;color:#426669;">La Movida de SST+ identifica la membresía. No verifica los títulos declarados ni habilita el ejercicio profesional.</div>
   <div style="position:absolute;bottom:0;left:0;right:0;height:24px;background:#007b85;color:white;display:flex;justify-content:space-between;align-items:center;padding:0 24px;box-sizing:border-box;font-size:9px;font-weight:800;"><span>DE LA REACCIÓN A LA PREVENCIÓN</span><span>WWW.MOVIDASST.COM</span></div>
 </div>
                         </div>
@@ -2807,7 +2807,7 @@ if(location.search)document.querySelector('meta[name=robots]')?.setAttribute('co
                         <section id="member-services-editor" aria-label="Mis servicios profesionales"></section>
                         <section id="member-cv-editor" aria-label="Mi currículum profesional"></section>
 
-                        <form id="member-data-editor" novalidate>
+                        <button id="revisar-formacion" type="button" hidden>Revisar el título de mi credencial</button><form id="member-data-editor" novalidate>
                             <div class="member-data-heading">
                                 <div class="member-data-heading-icon"><i class="fa-solid fa-user-pen"></i></div>
                                 <div>
@@ -2975,7 +2975,7 @@ if(location.search)document.querySelector('meta[name=robots]')?.setAttribute('co
                                             <option value="Primaria">Primaria</option>
                                             <option value="Bachiller">Bachiller</option>
                                             <option value="TSU">TSU (Técnico Superior Universitario)</option>
-                                            <option value="Universitario">Universitario (Lic./Ing.)</option>
+                                            <option value="Universitario">Universitario</option>
                                             <option value="Postgrado">Postgrado</option>
                                         </select>
                                     </div>
@@ -3032,7 +3032,7 @@ if(location.search)document.querySelector('meta[name=robots]')?.setAttribute('co
                                     <label for="member-doctorate">Doctorado / postdoctorado culminado (si aplica)</label>
                                     <input id="member-doctorate" name="doctorado" type="text" maxlength="160" placeholder="Si aplica">
                                 </div>
-<div class="member-data-field member-data-wide"><label for="academic-titulo_obtenido">Título obtenido (si aplica)</label><input id="academic-titulo_obtenido" name="titulo_obtenido" type="text" maxlength="160" placeholder="Opcional"></div><div class="member-data-field member-data-wide"><label for="academic-area_desempeno">Área de desempeño profesional</label><input id="academic-area_desempeno" name="area_desempeno" type="text" maxlength="160" placeholder="Opcional"></div><div class="member-data-field member-data-wide"><label for="academic-formacion_complementaria">Formación complementaria (cursos, diplomados)</label><input id="academic-formacion_complementaria" name="formacion_complementaria" type="text" maxlength="500" placeholder="Opcional"></div><div class="member-data-field member-data-wide"><label for="academic-estudios_en_curso">Estudios en curso</label><input id="academic-estudios_en_curso" name="estudios_en_curso" type="text" maxlength="300" placeholder="Opcional"></div><div class="member-data-field member-data-wide"><label><input type="checkbox" id="academic-confirmed"> Confirmo que el nivel, título, postgrado y doctorado declarados corresponden a estudios culminados; los estudios en curso están separados.</label><p class="member-data-help">Datos públicos declarados por ti. La Movida de SST+ no verifica documentalmente los títulos. Si no estás seguro, deja la confirmación sin marcar.</p></div>
+<div class="member-data-wide" id="formacion-v2"></div><div class="member-data-field member-data-wide"><label for="academic-area_desempeno">Área de desempeño profesional</label><input id="academic-area_desempeno" name="area_desempeno" type="text" maxlength="160" placeholder="Opcional"></div><div class="member-data-field member-data-wide"><label for="academic-formacion_complementaria">Formación complementaria (cursos, diplomados)</label><input id="academic-formacion_complementaria" name="formacion_complementaria" type="text" maxlength="500" placeholder="Opcional"></div><div class="member-data-field member-data-wide"><label for="academic-estudios_en_curso">Estudios en curso</label><input id="academic-estudios_en_curso" name="estudios_en_curso" type="text" maxlength="300" placeholder="Opcional"></div><div class="member-data-field member-data-wide"><label><input type="checkbox" id="academic-confirmed"> Confirmo que el nivel, título, postgrado y doctorado declarados corresponden a estudios culminados; los estudios en curso están separados.</label><p class="member-data-help">Datos públicos declarados por ti. La Movida de SST+ no verifica documentalmente los títulos. Confirma al cambiar tu formación. Puedes actualizar tus datos de contacto por separado.</p></div>
                             </div>
 
                             <button id="btn-save-member-data" type="submit">
@@ -3181,11 +3181,11 @@ if(location.search)document.querySelector('meta[name=robots]')?.setAttribute('co
                                 <div class="w-full border-t border-slate-200 my-5"></div>
                                 <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm w-full space-y-3.5 text-xs text-left">
                                     <div>
-                                        <span class="text-slate-400 block font-bold uppercase tracking-wider text-[0.62rem] mb-0.5">Grado de Instrucción</span>
+                                        <span class="text-slate-400 block font-bold uppercase tracking-wider text-[0.62rem] mb-0.5">Nivel declarado</span>
                                         <span id="val-grado" class="font-extrabold text-sm text-slate-800">-</span>
                                     </div>
                                     <div>
-                                        <span class="text-slate-400 block font-bold uppercase tracking-wider text-[0.62rem] mb-0.5">Especialidad / Área</span>
+                                        <span class="text-slate-400 block font-bold uppercase tracking-wider text-[0.62rem] mb-0.5">Título o área declarada</span>
                                         <span id="val-carrera" class="font-extrabold text-sm text-slate-800">-</span>
                                     </div>
                                 </div>
@@ -3358,13 +3358,13 @@ if(location.search)document.querySelector('meta[name=robots]')?.setAttribute('co
     
     <script src="https://unpkg.com/leaflet.markercluster@1.4.1/dist/leaflet.markercluster.js" defer></script>
     <script src="https://unpkg.com/leaflet.heat/dist/leaflet-heat.js" defer></script>
-<script src="./geo-design.js?v=20261215d1"></script><script src="./geo-core.js?v=20261215foto1"></script>
+<script src="./geo-design.js?v=20261223"></script><script src="./geo-core.js?v=20261215foto1"></script>
 <script src="./geo-map.js?v=20261215foto1"></script>
-<script src="./geo-profile.js?v=20261215d1"></script>
+<script src="./geo-profile.js?v=20261223"></script>
 <script src="./geo-metrics.js?v=20261215foto1"></script>
-<script src="./geo-member.js?v=20261215foto1"></script>
-<script src="./directorio.js?v=20261215d2"></script>
-<script src="./geo-card.js?v=15"></script><script src="./cuenta.js?v=20261215d1"></script>
+<script src="./geo-member.js?v=20261223"></script>
+<script src="./directorio.js?v=20261223"></script>
+<script src="./geo-card.js?v=20261223"></script><script src="./cuenta.js?v=20261215d1"></script>
 <script src="./geo-start.js?v=20261215foto1"></script>
 <script src="./geo335-patch.js?v=20261215foto1"></script>
 <script src="./geo-router.js?v=20261215foto1"></script>

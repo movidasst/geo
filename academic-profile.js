@@ -6,7 +6,10 @@ const absent=v=>["","no","ninguno","ninguna","no aplica","ninguno / no aplica","
 const val=v=>absent(v)?"":clean(v);
 function summary(d={}){
  const base=val(d.grado), g=norm(base), pg=val(d.postgrado), p=norm(pg), doc=val(d.doctorado), t=norm(doc);
- const title=val(d.titulo_obtenido), career=val(d.carrera), confirmed=d.academico_confirmado===true;
+ const confirmed=d.academico_confirmado===true, career=val(d.carrera);
+ const tipo=confirmed?(d.tipo_titulo||d.formacion_v2?.titulos?.[0]?.tipo):'';
+ const title=confirmed&&tipo!=='Sin título profesional'?val(d.titulo_obtenido):'';
+ const posts=confirmed?(d.postgrados||d.formacion_v2?.postgrados||[]):[];
  let baseLabel=base, level="", group="Otro nivel", review=false;
  if(["tsu","t.s.u.","tecnico superior universitario"].includes(g)){baseLabel="Técnico Superior Universitario";group="T.S.U.";}
  else if(["bachiller","bachiller- tecnico","bachiller tecnico","tecnico medio"].includes(g)){group="Bachiller";}
@@ -25,7 +28,9 @@ function summary(d={}){
  if(doc&&!["doctorado","post doctorado","postdoctorado"].includes(t))review=true;
  if(pg&&!["maestria","master","magister","especializacion","postgrado"].includes(p))review=true;
  if(["primaria","bachiller","bachiller- tecnico"].includes(g)&&(/ingenier|licenci|medic/.test(norm(career))||doctoral||["maestria","master","magister","especializacion"].includes(p)))review=true;
- return {title,career,base:baseLabel,level:level||"No informado",group,postgrado:pg,doctorado:doc,area:val(d.area_desempeno),complementaria:val(d.formacion_complementaria),enCurso:val(d.estudios_en_curso),confirmed,review};
+ if(posts.length){group=posts.some(x=>x.includes('doctorado')||x==='Doctorado')?'Doctorado':'Postgrado';level=['Postdoctorado','Doctorado','Maestría','Especialización','Otro postgrado'].find(x=>posts.includes(x))||level;review=false}
+ const pos=posts.length?posts.join(' · '):group==='Doctorado'||group==='Postgrado'?level:'';
+ return {tipo,posts,pos,title,career,base:baseLabel,level:level||"No informado",group,postgrado:pg,doctorado:doc,area:val(d.area_desempeno),complementaria:val(d.formacion_complementaria),enCurso:val(d.estudios_en_curso),confirmed,review};
 }
 window.MovidaAcademico=Object.freeze({summary});
 })();
